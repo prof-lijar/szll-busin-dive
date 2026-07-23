@@ -102,13 +102,16 @@ docker exec -i szll_db psql -U postgres -d accessibility_db < db_backup/backup.s
 ### 3. Run Backend (Port 5000)
 ```bash
 cd backend
-.venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 uvicorn app.main:app --reload --port 5000
 ```
 
 ### 4. Run Frontend (Port 4000)
 ```bash
 cd frontend
+npm install
 npm run dev
 ```
 
