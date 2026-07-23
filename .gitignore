@@ -1,0 +1,42 @@
+# Environment variables files (SECURITY: Never commit actual secrets)
+.env
+.env.*
+*.env
+
+# Allow ONLY the environment template file
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.so
+.pytest_cache/
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database / Storage
+postgres_data/
+*.sqlite3
+*.db
+
+# Data files (Team imports processed dump from db_backup/backup.sql)
+datasets/*
+!datasets/.gitkeep
+
+# Operating System / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
