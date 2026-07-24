@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import StatusBadge from "../ui/StatusBadge"
 import { PLACES, VERIFY_TARGETS, getPlace, getRegion } from "../../data/mockData"
-import { formatMessage, useLocale } from "../../i18n/LocaleContext"
+import { enumLabel, formatMessage, pickLocalized, useLocale } from "../../i18n/LocaleContext"
 
 const emptyForm = {
   entranceWidth: "",
@@ -23,14 +23,14 @@ const priorityStyle = {
 }
 
 export default function VerifyView() {
-  const { t } = useLocale()
+  const { locale, t } = useLocale()
   const v = t.verifyPage
   const [selectedId, setSelectedId] = useState(VERIFY_TARGETS[0]?.id ?? null)
   const [form, setForm] = useState(emptyForm)
   const [submitted, setSubmitted] = useState(false)
 
   const selected = useMemo(
-    () => VERIFY_TARGETS.find((v) => v.id === selectedId) ?? null,
+    () => VERIFY_TARGETS.find((item) => item.id === selectedId) ?? null,
     [selectedId],
   )
   const place = selected ? getPlace(selected.placeId) : null
@@ -85,9 +85,15 @@ export default function VerifyView() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-semibold">{target?.name}</p>
+                        <p className="text-sm font-semibold text-[var(--color-ink)]">
+                          {pickLocalized(target, "name", locale)}
+                        </p>
                         <p className="mt-0.5 text-[11px] text-[var(--color-ink-soft)]">
-                          {getRegion(target?.regionId)?.name} · 담당 {item.assigned}
+                          {enumLabel(t, "region", target?.regionId, getRegion(target?.regionId)?.name)}{" "}
+                          ·{" "}
+                          {formatMessage(v.assignee, {
+                            name: pickLocalized(item, "assigned", locale),
+                          })}
                         </p>
                       </div>
                       <span
@@ -97,11 +103,13 @@ export default function VerifyView() {
                       </span>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <p className="text-xs text-[var(--color-ink-soft)]">{item.reason}</p>
+                      <p className="text-xs text-[var(--color-ink-soft)]">
+                        {pickLocalized(item, "reason", locale)}
+                      </p>
                       {target ? <StatusBadge status={target.status} size="sm" /> : null}
                     </div>
                     <p className="mt-2 text-[11px] font-medium text-[var(--color-ink-soft)]">
-                      마감 {item.due}
+                      {formatMessage(v.due, { date: item.due })}
                     </p>
                   </button>
                 </li>
@@ -110,7 +118,7 @@ export default function VerifyView() {
           </ul>
 
           <div className="mt-3 rounded-xl bg-[var(--color-sand)] px-3 py-2 text-xs text-[var(--color-ink-soft)]">
-            등록 목적지 {PLACES.length}곳 중 UNKNOWN/재검증 대상이 우선 노출됩니다.
+            {formatMessage(v.listHint, { n: PLACES.length })}
           </div>
         </article>
 
@@ -120,13 +128,15 @@ export default function VerifyView() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                    검증 입력
+                    {v.formTitle}
                   </p>
-                  <h3 className="mt-1 font-display text-xl font-bold">{place.name}</h3>
+                  <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
+                    {pickLocalized(place, "name", locale)}
+                  </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[var(--color-ink-soft)]">
-                    <span>{selected.reason}</span>
+                    <span>{pickLocalized(selected, "reason", locale)}</span>
                     <span aria-hidden>·</span>
-                    <span>현재 판정</span>
+                    <span>{v.currentVerdict}</span>
                     <StatusBadge status={place.status} size="sm" />
                   </div>
                 </div>
@@ -134,56 +144,61 @@ export default function VerifyView() {
 
               <form onSubmit={handleSubmit} className="mt-5 grid gap-3 sm:grid-cols-2">
                 <Field
-                  label="출입폭 (cm)"
+                  label={v.entranceWidth}
                   value={form.entranceWidth}
-                  onChange={(v) => updateField("entranceWidth", v)}
+                  onChange={(val) => updateField("entranceWidth", val)}
                   type="number"
                 />
                 <Field
-                  label="문턱 (cm)"
+                  label={v.doorThreshold}
                   value={form.doorThreshold}
-                  onChange={(v) => updateField("doorThreshold", v)}
+                  onChange={(val) => updateField("doorThreshold", val)}
                   type="number"
                 />
                 <SelectField
-                  label="경사로"
+                  label={v.ramp}
                   value={form.ramp}
-                  onChange={(v) => updateField("ramp", v)}
+                  onChange={(val) => updateField("ramp", val)}
+                  options={v}
                 />
                 <SelectField
-                  label="엘리베이터"
+                  label={v.elevator}
                   value={form.elevator}
-                  onChange={(v) => updateField("elevator", v)}
+                  onChange={(val) => updateField("elevator", val)}
+                  options={v}
                 />
                 <SelectField
-                  label="장애인 화장실"
+                  label={v.restroom}
                   value={form.restroom}
-                  onChange={(v) => updateField("restroom", v)}
+                  onChange={(val) => updateField("restroom", val)}
+                  options={v}
                 />
                 <SelectField
-                  label="장애인 주차"
+                  label={v.parking}
                   value={form.parking}
-                  onChange={(v) => updateField("parking", v)}
+                  onChange={(val) => updateField("parking", val)}
+                  options={v}
                 />
                 <SelectField
-                  label="충전시설"
+                  label={v.charging}
                   value={form.charging}
-                  onChange={(v) => updateField("charging", v)}
+                  onChange={(val) => updateField("charging", val)}
+                  options={v}
                 />
                 <Field
-                  label="테이블 높이 (cm)"
+                  label={v.tableHeight}
                   value={form.tableHeight}
-                  onChange={(v) => updateField("tableHeight", v)}
+                  onChange={(val) => updateField("tableHeight", val)}
                   type="number"
                 />
                 <label className="flex flex-col gap-1">
                   <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-                    최종 판정
+                    {v.finalVerdict}
                   </span>
                   <select
                     value={form.verdict}
                     onChange={(e) => updateField("verdict", e.target.value)}
-                    className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+                    className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
                   >
                     <option value="PASS">PASS</option>
                     <option value="UNKNOWN">UNKNOWN</option>
@@ -193,14 +208,14 @@ export default function VerifyView() {
 
                 <label className="sm:col-span-2 flex flex-col gap-1">
                   <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-                    현장 메모
+                    {v.memo}
                   </span>
                   <textarea
                     value={form.memo}
                     onChange={(e) => updateField("memo", e.target.value)}
                     rows={3}
-                    placeholder="측정 환경, 임시 장애물, 사진 촬영 여부 등"
-                    className="rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+                    placeholder={v.memoPlaceholder}
+                    className="rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
                   />
                 </label>
 
@@ -209,23 +224,21 @@ export default function VerifyView() {
                     type="submit"
                     className="rounded-xl bg-[var(--color-sea)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-sea-deep)]"
                   >
-                    검증 결과 기록
+                    {v.submit}
                   </button>
                   {submitted ? (
                     <p className="text-sm font-medium text-[var(--color-pass)]">
-                      로컬 UI에 기록됨 · 판정 {form.verdict}
+                      {formatMessage(v.saved, { verdict: form.verdict })}
                     </p>
                   ) : (
-                    <p className="text-xs text-[var(--color-ink-soft)]">
-                      제출해도 서버로 전송되지 않습니다.
-                    </p>
+                    <p className="text-xs text-[var(--color-ink-soft)]">{v.noServer}</p>
                   )}
                 </div>
               </form>
             </>
           ) : (
             <div className="flex h-full min-h-64 items-center justify-center text-sm text-[var(--color-ink-soft)]">
-              검증 대상을 선택하세요.
+              {v.pickTarget}
             </div>
           )}
         </article>
@@ -244,13 +257,13 @@ function Field({ label, value, onChange, type = "text" }) {
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+        className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
       />
     </label>
   )
 }
 
-function SelectField({ label, value, onChange }) {
+function SelectField({ label, value, onChange, options }) {
   return (
     <label className="flex flex-col gap-1">
       <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
@@ -259,12 +272,12 @@ function SelectField({ label, value, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+        className="h-10 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
       >
-        <option value="">선택</option>
-        <option value="true">있음</option>
-        <option value="false">없음</option>
-        <option value="null">확인불가</option>
+        <option value="">{options.select}</option>
+        <option value="true">{options.yes}</option>
+        <option value="false">{options.no}</option>
+        <option value="null">{options.unknown}</option>
       </select>
     </label>
   )

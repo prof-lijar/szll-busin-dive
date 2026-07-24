@@ -1,3 +1,5 @@
+import { enumLabel, useLocale } from "../../i18n/LocaleContext"
+
 const STYLES = {
   PASS: {
     box: "bg-[var(--color-pass-bg)] text-[var(--color-pass)] ring-[var(--color-pass)]/20",
@@ -52,40 +54,41 @@ const STYLES = {
   low: {
     box: "bg-[#e4f6ec] text-[#1a7f4b] ring-[#1a7f4b]/20",
     dot: "bg-[#1a7f4b]",
-    label: "낮은 격차",
   },
   medium: {
     box: "bg-[#fff3d6] text-[#9a6b12] ring-[#9a6b12]/20",
     dot: "bg-[#9a6b12]",
-    label: "보통 격차",
   },
   high: {
     box: "bg-[#ffe8d6] text-[#c45c1a] ring-[#c45c1a]/20",
     dot: "bg-[#c45c1a]",
-    label: "높은 격차",
   },
   critical: {
     box: "bg-[#fdecea] text-[#b42318] ring-[#b42318]/20",
     dot: "bg-[#b42318]",
-    label: "매우 높은 격차",
   },
   check: {
     box: "bg-[#e8eef1] text-[#5b6b75] ring-slate-300/50",
     dot: "bg-[#5b6b75]",
-    label: "데이터 확인 필요",
   },
 }
 
+const GAP_STATUSES = new Set(["low", "medium", "high", "critical", "check"])
+
 export default function StatusBadge({ status, label, size = "md" }) {
+  const { t } = useLocale()
   const meta = STYLES[status] ?? STYLES.UNKNOWN
   const padding = size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs"
+  const resolvedLabel =
+    label ??
+    (GAP_STATUSES.has(status) ? enumLabel(t, "gap", status, status) : (meta.label ?? status))
 
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-md font-semibold tracking-wide ring-1 ring-inset ${padding} ${meta.box}`}
     >
       <span className={`size-1.5 shrink-0 rounded-full ${meta.dot}`} />
-      {label ?? meta.label}
+      {resolvedLabel}
     </span>
   )
 }

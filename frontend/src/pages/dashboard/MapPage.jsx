@@ -6,7 +6,7 @@ import CellDetailPanel from "../../components/dashboard/map/CellDetailPanel"
 import CellList from "../../components/dashboard/map/CellList"
 import { MAP_GRID_META } from "../../data/mapGridMock"
 import { fetchGapMapCells, requestFieldVerification } from "../../api/mapGridApi"
-import { formatMessage, useLocale } from "../../i18n/LocaleContext"
+import { enumLabel, formatMessage, useLocale } from "../../i18n/LocaleContext"
 
 const initialFilters = {
   region: "songjeong",
@@ -75,7 +75,7 @@ export default function MapPage() {
   const regionLabel =
     meta.regionId === "songjeong"
       ? t.mapPage.regionSongjeong
-      : meta.regionLabel ?? t.mapPage.regionSongjeong
+      : enumLabel(t, "region", meta.regionId, t.mapPage.regionSongjeong)
 
   return (
     <AdminLayout

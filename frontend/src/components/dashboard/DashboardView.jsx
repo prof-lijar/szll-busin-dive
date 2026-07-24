@@ -16,7 +16,7 @@ import {
   getPlace,
   restaurantsOnly,
 } from "../../data/mockData"
-import { useLocale } from "../../i18n/LocaleContext"
+import { enumLabel, formatMessage, localizePlace, useLocale } from "../../i18n/LocaleContext"
 
 const initialFilters = {
   region: "all",
@@ -26,7 +26,7 @@ const initialFilters = {
 }
 
 export default function DashboardView() {
-  const { t } = useLocale()
+  const { locale, t } = useLocale()
   const d = t.demandPage
   const [filters, setFilters] = useState(initialFilters)
   const [selectedPlaceId, setSelectedPlaceId] = useState("p1")
@@ -81,9 +81,14 @@ export default function DashboardView() {
           hint={d.cancelHint}
           tone="accent"
         />
-        <StatCard label="피크 시간" value={DURIBAL_STATS.peakHour} hint="수요 집중" tone="default" />
         <StatCard
-          label="장소 PASS"
+          label={d.peak}
+          value={formatMessage(t.common.peakHour, { h: DURIBAL_STATS.peakHour })}
+          hint={d.peakHint}
+          tone="default"
+        />
+        <StatCard
+          label={d.placePass}
           value={`${passCount}`}
           hint={`UNKNOWN ${unknownCount} · FAIL ${failCount}`}
           tone="pass"
@@ -104,12 +109,23 @@ export default function DashboardView() {
             <article className="panel rounded-2xl p-4 shadow-sm">
               <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.hourly}</h3>
               <p className="mb-3 text-xs text-[var(--color-ink-soft)]">{d.hourlyHint}</p>
-              <BarChart data={HOURLY_DEMAND} unit="건" />
+              <BarChart data={HOURLY_DEMAND} unit={d.unitCount} />
             </article>
             <article className="panel rounded-2xl p-4 shadow-sm">
               <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.wheelchair}</h3>
               <p className="mb-3 text-xs text-[var(--color-ink-soft)]">{d.wheelchairHint}</p>
-              <BarChart data={WHEELCHAIR_DEMAND} unit="%" />
+              <BarChart
+                data={WHEELCHAIR_DEMAND.map((item, index) => ({
+                  ...item,
+                  label: enumLabel(
+                    t,
+                    "wheelchairShort",
+                    ["manual", "power", "scooter"][index],
+                    item.label,
+                  ),
+                }))}
+                unit="%"
+              />
             </article>
           </div>
         </div>
@@ -144,10 +160,13 @@ export default function DashboardView() {
                   >
                     <span>
                       <span className="block text-sm font-semibold text-[var(--color-ink)]">
-                        {place.name}
+                        {localizePlace(place, locale).name}
                       </span>
                       <span className="text-[11px] text-[var(--color-ink-soft)]">
-                        수요 {place.duribalDemand} · {place.category}
+                        {formatMessage(d.demandLine, {
+                          n: place.duribalDemand,
+                          category: enumLabel(t, "category", place.category, place.category),
+                        })}
                       </span>
                     </span>
                     <StatusBadge status={place.status} size="sm" />

@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react"
 import { MapContainer, TileLayer, Marker, Popup, useMap, CircleMarker } from "react-leaflet"
 import L from "leaflet"
 import { BUSAN_CENTER } from "../../data/mockData"
+import { enumLabel, localizeOrigin, localizePlace, useLocale } from "../../i18n/LocaleContext"
 
 const TYPE_EMOJI = {
   restaurant: "🍽",
@@ -51,6 +52,7 @@ export default function BusanMap({
   destination,
   className = "",
 }) {
+  const { locale, t } = useLocale()
   const focus = useMemo(() => {
     if (destination) return [destination.lat, destination.lng]
     if (selectedId) {
@@ -82,14 +84,16 @@ export default function BusanMap({
             pathOptions={{ color: "#e26d2a", fillColor: "#e26d2a", fillOpacity: 0.85, weight: 2 }}
           >
             <Popup>
-              <strong>출발지</strong>
+              <strong>{t.common.origin}</strong>
               <br />
-              {origin.name}
+              {localizeOrigin(origin, locale)?.name}
             </Popup>
           </CircleMarker>
         ) : null}
 
-        {places.map((place) => (
+        {places.map((place) => {
+          const loc = localizePlace(place, locale)
+          return (
           <Marker
             key={place.id}
             position={[place.lat, place.lng]}
@@ -100,20 +104,23 @@ export default function BusanMap({
           >
             <Popup>
               <div className="min-w-40 text-sm">
-                <strong>{place.name}</strong>
-                <div className="text-xs opacity-80">{place.category}</div>
-                <div className="mt-1 text-xs">{place.address}</div>
+                <strong>{loc.name}</strong>
+                <div className="text-xs opacity-80">
+                  {enumLabel(t, "category", place.category, place.category)}
+                </div>
+                <div className="mt-1 text-xs">{loc.address}</div>
               </div>
             </Popup>
           </Marker>
-        ))}
+          )
+        })}
       </MapContainer>
 
       <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex flex-wrap gap-2 rounded-xl bg-white/95 px-3 py-2 text-[11px] shadow-sm">
-        <Legend swatch="bg-[#0f6b6a]" label="음식점" />
-        <Legend swatch="bg-[#2f6fed]" label="화장실" />
-        <Legend swatch="bg-[#5b4b8a]" label="주차" />
-        <Legend swatch="bg-[#e26d2a]" label="충전" />
+        <Legend swatch="bg-[#0f6b6a]" label={t.citizenPage.layerRestaurant} />
+        <Legend swatch="bg-[#2f6fed]" label={t.citizenPage.layerRestroom} />
+        <Legend swatch="bg-[#5b4b8a]" label={t.citizenPage.layerParking} />
+        <Legend swatch="bg-[#e26d2a]" label={t.citizenPage.layerCharging} />
       </div>
     </div>
   )

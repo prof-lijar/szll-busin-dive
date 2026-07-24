@@ -11,10 +11,16 @@ import {
   restaurantsOnly,
   supportNear,
 } from "../../data/mockData"
-import { formatMessage, useLocale } from "../../i18n/LocaleContext"
+import {
+  enumLabel,
+  formatMessage,
+  localizeOrigin,
+  localizePlace,
+  useLocale,
+} from "../../i18n/LocaleContext"
 
 export default function CitizenView() {
-  const { t } = useLocale()
+  const { locale, t } = useLocale()
   const c = t.citizenPage
   const [wheelchair, setWheelchair] = useState("power")
   const [needs, setNeeds] = useState(["stepFree", "restroom"])
@@ -46,9 +52,13 @@ export default function CitizenView() {
     return merged
   }, [restaurants, layerTypes, selectedId])
 
-  const destination = PLACES.find((p) => p.id === selectedId) ?? restaurants[0] ?? null
-  const origin = ORIGINS.find((o) => o.id === originId)
-  const nearby = supportNear(destination)
+  const destinationRaw = PLACES.find((p) => p.id === selectedId) ?? restaurants[0] ?? null
+  const destination = localizePlace(destinationRaw, locale)
+  const origin = localizeOrigin(
+    ORIGINS.find((o) => o.id === originId),
+    locale,
+  )
+  const nearby = supportNear(destinationRaw)
 
   function toggleNeed(id) {
     setNeeds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -120,7 +130,7 @@ export default function CitizenView() {
                       : "bg-[var(--color-sand)] text-[var(--color-ink-soft)] hover:bg-[var(--color-sea-mist)]"
                   }`}
                 >
-                  {w.label}
+                  {enumLabel(t, "wheelchair", w.id, w.label)}
                 </button>
               ))}
             </div>
@@ -143,7 +153,7 @@ export default function CitizenView() {
                         : "bg-white text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
                     }`}
                   >
-                    {f.label}
+                    {enumLabel(t, "facilityNeed", f.id, f.label)}
                   </button>
                 )
               })}
@@ -196,7 +206,9 @@ export default function CitizenView() {
               </span>
             </div>
             <ul className="flex gap-2 overflow-x-auto pb-1">
-              {restaurants.map((place) => (
+              {restaurants.map((place) => {
+                const loc = localizePlace(place, locale)
+                return (
                 <li key={place.id} className="shrink-0">
                   <button
                     type="button"
@@ -208,15 +220,16 @@ export default function CitizenView() {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-semibold text-[var(--color-ink)]">{place.name}</span>
+                      <span className="text-sm font-semibold text-[var(--color-ink)]">{loc.name}</span>
                       <StatusBadge status={place.status} size="sm" />
                     </div>
                     <p className="mt-1 truncate text-[11px] text-[var(--color-ink-soft)]">
-                      {place.address}
+                      {loc.address}
                     </p>
                   </button>
                 </li>
-              ))}
+                )
+              })}
               {restaurants.length === 0 ? (
                 <li className="rounded-xl bg-[var(--color-sand)] px-4 py-3 text-sm text-[var(--color-ink-soft)]">
                   {c.noResults}
@@ -233,14 +246,21 @@ export default function CitizenView() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                      {c.selectedPlace} · {getRegion(destination.regionId)?.name}
+                      {c.selectedPlace} ·{" "}
+                      {enumLabel(
+                        t,
+                        "region",
+                        destination.regionId,
+                        getRegion(destination.regionId)?.name,
+                      )}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
                       {destination.name}
                     </h3>
                     <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{destination.address}</p>
                     <p className="text-xs text-[var(--color-ink-soft)]">
-                      {destination.category} · 운영 {destination.hours}
+                      {enumLabel(t, "category", destination.category, destination.category)} ·{" "}
+                      {formatMessage(t.common.hours, { hours: destination.hours })}
                     </p>
                   </div>
                   <StatusBadge status={destination.status} />
@@ -249,7 +269,9 @@ export default function CitizenView() {
                 <ul className="mt-4 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white/80 px-3">
                   {FACILITY_NEEDS.map((f) => (
                     <li key={f.id} className="flex items-center justify-between py-2.5 text-sm">
-                      <span className="text-[var(--color-ink-soft)]">{f.label}</span>
+                      <span className="text-[var(--color-ink-soft)]">
+                        {enumLabel(t, "facilityNeed", f.id, f.label)}
+                      </span>
                       <StatusBadge status={destination.facilities[f.id] ?? "UNKNOWN"} size="sm" />
                     </li>
                   ))}
@@ -268,7 +290,9 @@ export default function CitizenView() {
                       {c.nearbyEmpty}
                     </li>
                   ) : (
-                    nearby.map((s) => (
+                    nearby.map((s) => {
+                      const loc = localizePlace(s, locale)
+                      return (
                       <li key={s.id}>
                         <button
                           type="button"
@@ -276,15 +300,16 @@ export default function CitizenView() {
                           className="flex w-full items-center justify-between rounded-xl bg-[var(--color-sand)] px-3 py-2 text-left text-sm"
                         >
                           <span>
-                            <span className="font-semibold text-[var(--color-ink)]">{s.name}</span>
+                            <span className="font-semibold text-[var(--color-ink)]">{loc.name}</span>
                             <span className="mt-0.5 block text-[11px] text-[var(--color-ink-soft)]">
-                              {s.category}
+                              {enumLabel(t, "category", s.category, s.category)}
                             </span>
                           </span>
                           <StatusBadge status={s.status} size="sm" />
                         </button>
                       </li>
-                    ))
+                      )
+                    })
                   )}
                 </ul>
               </article>
@@ -302,11 +327,14 @@ export default function CitizenView() {
                     onChange={(e) => setOriginId(e.target.value)}
                     className="h-10 w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)]"
                   >
-                    {ORIGINS.map((o) => (
+                    {ORIGINS.map((o) => {
+                      const loc = localizeOrigin(o, locale)
+                      return (
                       <option key={o.id} value={o.id}>
-                        {o.name} · {o.address}
+                        {loc.name} · {loc.address}
                       </option>
-                    ))}
+                      )
+                    })}
                   </select>
                 </label>
 

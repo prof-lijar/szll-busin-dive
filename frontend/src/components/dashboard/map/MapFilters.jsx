@@ -4,11 +4,14 @@ import {
   TIME_OPTIONS,
   WHEELCHAIR_OPTIONS,
 } from "../../../data/mapGridMock"
+import { enumLabel, useLocale } from "../../../i18n/LocaleContext"
 
 const selectClass =
   "h-9 rounded-lg border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
 
 export default function MapFilters({ filters, onChange, periodLabel }) {
+  const { t } = useLocale()
+
   function set(key, value) {
     onChange({ ...filters, [key]: value })
   }
@@ -25,7 +28,7 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-36 flex-col gap-1">
           <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            지역
+            {t.common.region}
           </span>
           <select
             className={selectClass}
@@ -34,7 +37,7 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
           >
             {REGION_OPTIONS.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.label}
+                {enumLabel(t, "region", r.id, r.label)}
               </option>
             ))}
           </select>
@@ -42,20 +45,20 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
 
         <label className="flex min-w-44 flex-col gap-1">
           <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            기간
+            {t.common.period}
           </span>
           <input
             type="text"
             readOnly
             value={periodLabel}
             className={`${selectClass} bg-[#f7faf9] text-[var(--color-ink-soft)]`}
-            title="mock 기간"
+            title={t.common.periodMock}
           />
         </label>
 
         <label className="flex min-w-32 flex-col gap-1">
           <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            휠체어 유형
+            {t.common.wheelchairType}
           </span>
           <select
             className={selectClass}
@@ -64,7 +67,7 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
           >
             {WHEELCHAIR_OPTIONS.map((w) => (
               <option key={w.id} value={w.id}>
-                {w.label}
+                {enumLabel(t, "wheelchairShort", w.id, w.label)}
               </option>
             ))}
           </select>
@@ -72,16 +75,16 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
 
         <label className="flex min-w-32 flex-col gap-1">
           <span className="text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            시간대
+            {t.common.timeSlot}
           </span>
           <select
             className={selectClass}
             value={filters.timeSlot}
             onChange={(e) => set("timeSlot", e.target.value)}
           >
-            {TIME_OPTIONS.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
+            {TIME_OPTIONS.map((slot) => (
+              <option key={slot.id} value={slot.id}>
+                {enumLabel(t, "timeSlotShort", slot.id, slot.label)}
               </option>
             ))}
           </select>
@@ -90,7 +93,7 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
 
       <div className="mt-4">
         <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-          시설 유형
+          {t.common.facilityType}
         </p>
         <div className="flex flex-wrap gap-2">
           {FACILITY_TYPES.map((f) => {
@@ -106,7 +109,7 @@ export default function MapFilters({ filters, onChange, periodLabel }) {
                     : "bg-white text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
                 }`}
               >
-                {f.label}
+                {enumLabel(t, "facilityMap", f.id, f.label)}
               </button>
             )
           })}

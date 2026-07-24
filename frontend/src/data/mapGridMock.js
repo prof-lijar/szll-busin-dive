@@ -107,10 +107,8 @@ function buildCells() {
   return presets.map(([row, col, gap, quality, completed, canceled, demandNorm, demandGrade, supply]) => {
     const id = `SJ-R${row}C${col}`
     const zoneNo = row * 8 + col + 1
-    const ns = row < 2 ? "북쪽" : row < 4 ? "중앙" : "남쪽"
-    const ew = col < 3 ? "서쪽" : col < 5 ? "중심" : "동쪽"
-    const displayName = `송정 ${ns}·${ew} ${zoneNo}번 구역`
-    const shortName = `${zoneNo}번`
+    const ns = row < 2 ? "north" : row < 4 ? "mid" : "south"
+    const ew = col < 3 ? "west" : col < 5 ? "center" : "east"
     const chargingKnown = !["missing", "empty"].includes(quality) && gap !== "check"
     const rawCharging = chargingKnown ? (row + col) % 3 : null
     // 0은 “없음이 확인됨”이 아니라 원천 부재로 취급 → null
@@ -157,20 +155,20 @@ function buildCells() {
                 : 0.6
 
     const missingEvidence = []
-    if (facilities.charging == null) missingEvidence.push("충전 시설 원천 데이터")
-    if (facilities.restroom == null) missingEvidence.push("화장실 POI")
-    if (quality === "stale") missingEvidence.push("최근 30일 운행 갱신")
-    if (quality === "conflicting") missingEvidence.push("수요·공급 소스 불일치")
-    if (quality === "error") missingEvidence.push("격자 집계 파이프라인 오류")
+    if (facilities.charging == null) missingEvidence.push("chargingSource")
+    if (facilities.restroom == null) missingEvidence.push("restroomPoi")
+    if (quality === "stale") missingEvidence.push("staleTrips")
+    if (quality === "conflicting") missingEvidence.push("supplyMismatch")
+    if (quality === "error") missingEvidence.push("pipelineError")
 
     return {
       id,
-      displayName,
-      shortName,
+      ns,
+      ew,
+      zoneNo,
       row,
       col,
       regionId: "songjeong",
-      regionLabel: "송정동",
       gridSizeM: 250,
       gapLevel: gap,
       dataQuality: quality,
@@ -200,7 +198,6 @@ function buildCells() {
 
 export const MAP_GRID_META = {
   regionId: "songjeong",
-  regionLabel: "송정동",
   gridSizeM: 250,
   cols: 8,
   rows: 6,
