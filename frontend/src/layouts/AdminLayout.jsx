@@ -37,7 +37,9 @@ export default function AdminLayout({ title, subtitle, headerActions, children }
           onMenu={() => setMobileOpen(true)}
           actions={headerActions}
         />
-        <main className="min-h-0 flex-1 overflow-auto px-4 py-3 sm:px-6 sm:py-4">{children}</main>
+        <main className="min-h-0 flex-1 overflow-auto px-4 py-3 text-[var(--color-ink)] sm:px-6 sm:py-4">
+          {children}
+        </main>
       </div>
     </div>
   )

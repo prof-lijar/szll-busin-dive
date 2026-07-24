@@ -16,6 +16,7 @@ import {
   getPlace,
   restaurantsOnly,
 } from "../../data/mockData"
+import { useLocale } from "../../i18n/LocaleContext"
 
 const initialFilters = {
   region: "all",
@@ -25,6 +26,8 @@ const initialFilters = {
 }
 
 export default function DashboardView() {
+  const { t } = useLocale()
+  const d = t.demandPage
   const [filters, setFilters] = useState(initialFilters)
   const [selectedPlaceId, setSelectedPlaceId] = useState("p1")
 
@@ -56,10 +59,10 @@ export default function DashboardView() {
       <section className="panel rounded-2xl p-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold tracking-tight">정책·수요 대시보드</h2>
-            <p className="text-sm text-[var(--color-ink-soft)]">
-              완료된 두리발 운행 목적지 수요·시간대·휠체어 유형·취소 건수를 장소 판단에 활용합니다.
-            </p>
+            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--color-ink)]">
+              {d.heading}
+            </h2>
+            <p className="text-sm text-[var(--color-ink-soft)]">{d.lead}</p>
           </div>
           <FilterBar filters={filters} onChange={setFilters} />
         </div>
@@ -67,15 +70,15 @@ export default function DashboardView() {
 
       <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
-          label="완료 운행"
+          label={d.completed}
           value={DURIBAL_STATS.completedTrips.toLocaleString()}
-          hint="두리발 누적 (모의)"
+          hint={d.completedHint}
           tone="sea"
         />
         <StatCard
-          label="취소 건수"
+          label={d.cancel}
           value={DURIBAL_STATS.cancelCount}
-          hint="재배치·이탈 신호"
+          hint={d.cancelHint}
           tone="accent"
         />
         <StatCard label="피크 시간" value={DURIBAL_STATS.peakHour} hint="수요 집중" tone="default" />
@@ -99,13 +102,13 @@ export default function DashboardView() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <article className="panel rounded-2xl p-4 shadow-sm">
-              <h3 className="font-display text-base font-bold">시간대별 목적지 수요</h3>
-              <p className="mb-3 text-xs text-[var(--color-ink-soft)]">완료 운행 패턴 (모의)</p>
+              <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.hourly}</h3>
+              <p className="mb-3 text-xs text-[var(--color-ink-soft)]">{d.hourlyHint}</p>
               <BarChart data={HOURLY_DEMAND} unit="건" />
             </article>
             <article className="panel rounded-2xl p-4 shadow-sm">
-              <h3 className="font-display text-base font-bold">휠체어 유형 수요</h3>
-              <p className="mb-3 text-xs text-[var(--color-ink-soft)]">운행 데이터 비중</p>
+              <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.wheelchair}</h3>
+              <p className="mb-3 text-xs text-[var(--color-ink-soft)]">{d.wheelchairHint}</p>
               <BarChart data={WHEELCHAIR_DEMAND} unit="%" />
             </article>
           </div>
@@ -117,14 +120,14 @@ export default function DashboardView() {
           </div>
 
           <article className="panel rounded-2xl p-4 shadow-sm">
-            <h3 className="font-display text-base font-bold">판정 분포</h3>
-            <p className="mb-3 text-xs text-[var(--color-ink-soft)]">필터된 음식점</p>
+            <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.statusDist}</h3>
+            <p className="mb-3 text-xs text-[var(--color-ink-soft)]">{d.statusHint}</p>
             <SegmentChart segments={statusSegments} />
           </article>
 
           <article className="panel rounded-2xl p-4 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-base font-bold">음식점 목록</h3>
+              <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{d.listTitle}</h3>
               <span className="font-num text-xs text-[var(--color-ink-soft)]">{filtered.length}</span>
             </div>
             <ul className="max-h-52 space-y-2 overflow-y-auto pr-1">
@@ -140,7 +143,9 @@ export default function DashboardView() {
                     }`}
                   >
                     <span>
-                      <span className="block text-sm font-semibold">{place.name}</span>
+                      <span className="block text-sm font-semibold text-[var(--color-ink)]">
+                        {place.name}
+                      </span>
                       <span className="text-[11px] text-[var(--color-ink-soft)]">
                         수요 {place.duribalDemand} · {place.category}
                       </span>

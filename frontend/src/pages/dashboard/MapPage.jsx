@@ -4,7 +4,6 @@ import MapFilters from "../../components/dashboard/map/MapFilters"
 import GridMap from "../../components/dashboard/map/GridMap"
 import CellDetailPanel from "../../components/dashboard/map/CellDetailPanel"
 import CellList from "../../components/dashboard/map/CellList"
-import StatusBadge from "../../components/ui/StatusBadge"
 import { MAP_GRID_META } from "../../data/mapGridMock"
 import { fetchGapMapCells, requestFieldVerification } from "../../api/mapGridApi"
 import { formatMessage, useLocale } from "../../i18n/LocaleContext"
@@ -25,7 +24,6 @@ export default function MapPage() {
   const [meta, setMeta] = useState(MAP_GRID_META)
   const [periodLabel, setPeriodLabel] = useState("2026-07-01 ~ 2026-07-20")
   const [verifyMsg, setVerifyMsg] = useState("")
-  const [previewState, setPreviewState] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -55,12 +53,10 @@ export default function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.region, filters.wheelchair, filters.timeSlot])
 
-  const visibleState = previewState ?? pageState
-
   const displayCells = useMemo(() => {
-    if (visibleState === "empty") return []
+    if (pageState === "empty") return []
     return cells
-  }, [cells, visibleState])
+  }, [cells, pageState])
 
   const selected = displayCells.find((c) => c.id === selectedId) ?? null
 
@@ -89,27 +85,6 @@ export default function MapPage() {
         grid: meta.gridSizeM ?? 250,
         version: meta.dataVersion ?? "-",
       })}
-      headerActions={
-        <div className="flex items-center gap-2">
-          <StatusBadge status={visibleState} size="sm" />
-          <select
-            className="hidden h-8 rounded-lg border border-[var(--color-line)] bg-white px-2 text-xs sm:block"
-            value={previewState ?? pageState}
-            onChange={(e) => {
-              const v = e.target.value
-              if (["loading", "success", "empty", "error"].includes(v)) {
-                setPreviewState(v)
-              }
-            }}
-            title={t.mapPage.loadingHint}
-          >
-            <option value="loading">loading</option>
-            <option value="success">success</option>
-            <option value="empty">empty</option>
-            <option value="error">error</option>
-          </select>
-        </div>
-      }
     >
       <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
         <MapFilters filters={filters} onChange={setFilters} periodLabel={periodLabel} />
@@ -129,16 +104,16 @@ export default function MapPage() {
               selectedId={selectedId}
               onSelect={setSelectedId}
               activeFacilityTypes={filters.facilityTypes}
-              pageState={visibleState}
+              pageState={pageState}
             />
-            {visibleState === "success" ? (
+            {pageState === "success" ? (
               <CellList cells={displayCells} selectedId={selectedId} onSelect={setSelectedId} />
             ) : null}
           </div>
 
           <div className="lg:sticky lg:top-4 lg:self-start">
             <CellDetailPanel
-              cell={visibleState === "success" ? selected : null}
+              cell={pageState === "success" ? selected : null}
               onRequestVerify={handleVerify}
             />
           </div>

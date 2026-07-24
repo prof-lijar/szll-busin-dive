@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import StatusBadge from "../ui/StatusBadge"
 import { PLACES, VERIFY_TARGETS, getPlace, getRegion } from "../../data/mockData"
+import { formatMessage, useLocale } from "../../i18n/LocaleContext"
 
 const emptyForm = {
   entranceWidth: "",
@@ -22,6 +23,8 @@ const priorityStyle = {
 }
 
 export default function VerifyView() {
+  const { t } = useLocale()
+  const v = t.verifyPage
   const [selectedId, setSelectedId] = useState(VERIFY_TARGETS[0]?.id ?? null)
   const [form, setForm] = useState(emptyForm)
   const [submitted, setSubmitted] = useState(false)
@@ -51,19 +54,19 @@ export default function VerifyView() {
     <div className="flex h-full flex-col gap-4">
       <section className="panel rounded-2xl p-5 shadow-sm">
         <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-accent)] uppercase">
-          Field Verification
+          {v.eyebrow}
         </p>
-        <h2 className="mt-1 font-display text-2xl font-bold">현장 검증</h2>
-        <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-          검증 대상을 고르고 측정값을 입력하세요. (UI 전용 · 저장 API 없음)
-        </p>
+        <h2 className="mt-1 font-display text-2xl font-bold text-[var(--color-ink)]">{v.heading}</h2>
+        <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{v.lead}</p>
       </section>
 
       <section className="grid min-h-0 flex-1 gap-4 xl:grid-cols-[0.9fr_1.1fr]">
         <article className="panel flex min-h-0 flex-col rounded-2xl p-4 shadow-sm">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold">검증 대상 목록</h3>
-            <span className="text-xs text-[var(--color-ink-soft)]">{VERIFY_TARGETS.length}건</span>
+            <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{v.listTitle}</h3>
+            <span className="text-xs text-[var(--color-ink-soft)]">
+              {formatMessage(v.count, { n: VERIFY_TARGETS.length })}
+            </span>
           </div>
           <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
             {VERIFY_TARGETS.map((item) => {

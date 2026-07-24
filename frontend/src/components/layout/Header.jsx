@@ -1,7 +1,7 @@
 import { useLocale } from "../../i18n/LocaleContext"
 
 export default function Header({ title, subtitle, onMenu, actions }) {
-  const { locale, toggleLocale, t } = useLocale()
+  const { locale, setLocale, t } = useLocale()
 
   return (
     <header className="shrink-0 border-b border-[var(--color-line)] bg-white/90 backdrop-blur-md">
@@ -26,17 +26,34 @@ export default function Header({ title, subtitle, onMenu, actions }) {
         </div>
         <div className="flex items-center gap-2">
           {actions}
-          <button
-            type="button"
-            onClick={toggleLocale}
-            className="rounded-lg border border-[var(--color-line)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--color-ink)]"
+          <div
+            className="inline-flex overflow-hidden rounded-lg border border-[var(--color-line)] bg-white"
+            role="group"
+            aria-label="Language"
             title="KO / EN"
           >
-            {locale === "ko" ? "EN" : "KO"}
-          </button>
-          <div className="hidden items-center gap-2 rounded-xl border border-[var(--color-line)] bg-white px-3 py-1.5 sm:flex">
-            <span className="size-2 rounded-full bg-[var(--color-pass)]" />
-            <span className="text-xs font-medium text-[var(--color-ink-soft)]">{t.admin}</span>
+            <button
+              type="button"
+              onClick={() => setLocale("ko")}
+              className={`px-2.5 py-1.5 text-xs font-bold transition ${
+                locale === "ko"
+                  ? "bg-[var(--color-sea-deep)] text-white"
+                  : "text-[var(--color-ink)] hover:bg-[var(--color-sand)]"
+              }`}
+            >
+              KO
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              className={`px-2.5 py-1.5 text-xs font-bold transition ${
+                locale === "en"
+                  ? "bg-[var(--color-sea-deep)] text-white"
+                  : "text-[var(--color-ink)] hover:bg-[var(--color-sand)]"
+              }`}
+            >
+              EN
+            </button>
           </div>
         </div>
       </div>

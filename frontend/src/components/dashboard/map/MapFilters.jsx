@@ -6,7 +6,7 @@ import {
 } from "../../../data/mapGridMock"
 
 const selectClass =
-  "h-9 rounded-lg border border-[var(--color-line)] bg-white px-3 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+  "h-9 rounded-lg border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
 
 export default function MapFilters({ filters, onChange, periodLabel }) {
   function set(key, value) {

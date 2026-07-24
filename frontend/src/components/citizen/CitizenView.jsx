@@ -11,8 +11,11 @@ import {
   restaurantsOnly,
   supportNear,
 } from "../../data/mockData"
+import { formatMessage, useLocale } from "../../i18n/LocaleContext"
 
 export default function CitizenView() {
+  const { t } = useLocale()
+  const c = t.citizenPage
   const [wheelchair, setWheelchair] = useState("power")
   const [needs, setNeeds] = useState(["stepFree", "restroom"])
   const [query, setQuery] = useState("")
@@ -80,22 +83,22 @@ export default function CitizenView() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-sea)] uppercase">
-              Citizen Journey
+              {c.eyebrow}
             </p>
-            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">어디로 가시나요?</h2>
-            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-              휠체어·필요 시설을 고른 뒤 음식점/목적지를 검색하거나 지도에서 선택하세요.
-            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+              {c.heading}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{c.lead}</p>
           </div>
           <label className="w-full max-w-md">
             <span className="mb-1 block text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-              음식점·장소 검색
+              {c.searchLabel}
             </span>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="예: 송정, 국밥, 광안리…"
-              className="h-11 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 text-sm outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
+              placeholder={c.searchPlaceholder}
+              className="h-11 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)] focus:ring-2 focus:ring-[var(--color-sea)]/15"
             />
           </label>
         </div>
@@ -103,7 +106,7 @@ export default function CitizenView() {
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div>
             <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-              내 휠체어 유형
+              {c.wheelchairLabel}
             </p>
             <div className="flex flex-wrap gap-2">
               {WHEELCHAIR_TYPES.map((w) => (
@@ -124,7 +127,7 @@ export default function CitizenView() {
           </div>
           <div>
             <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-              필요한 편의시설
+              {c.needsLabel}
             </p>
             <div className="flex flex-wrap gap-2">
               {FACILITY_NEEDS.map((f) => {
@@ -153,10 +156,10 @@ export default function CitizenView() {
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             {[
-              { id: "restaurant", label: "음식점" },
-              { id: "restroom", label: "화장실" },
-              { id: "parking", label: "주차" },
-              { id: "charging", label: "충전" },
+              { id: "restaurant", label: c.layerRestaurant },
+              { id: "restroom", label: c.layerRestroom },
+              { id: "parking", label: c.layerParking },
+              { id: "charging", label: c.layerCharging },
             ].map((layer) => (
               <button
                 key={layer.id}
@@ -172,7 +175,7 @@ export default function CitizenView() {
               </button>
             ))}
             <span className="self-center text-xs text-[var(--color-ink-soft)]">
-              검색 결과 {restaurants.length}곳 · 지도 마커 {mapPlaces.length}
+              {formatMessage(c.resultCount, { count: restaurants.length, markers: mapPlaces.length })}
             </span>
           </div>
 
@@ -187,7 +190,7 @@ export default function CitizenView() {
 
           <article className="panel rounded-2xl p-4 shadow-sm">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="font-display text-base font-bold">검색·선택 가능 목적지</h3>
+              <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{c.destinations}</h3>
               <span className="font-num text-sm font-semibold text-[var(--color-ink-soft)]">
                 {restaurants.length}
               </span>
@@ -205,7 +208,7 @@ export default function CitizenView() {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-semibold">{place.name}</span>
+                      <span className="text-sm font-semibold text-[var(--color-ink)]">{place.name}</span>
                       <StatusBadge status={place.status} size="sm" />
                     </div>
                     <p className="mt-1 truncate text-[11px] text-[var(--color-ink-soft)]">
@@ -216,7 +219,7 @@ export default function CitizenView() {
               ))}
               {restaurants.length === 0 ? (
                 <li className="rounded-xl bg-[var(--color-sand)] px-4 py-3 text-sm text-[var(--color-ink-soft)]">
-                  조건에 맞는 음식점이 없습니다. 필요 시설을 줄여보세요.
+                  {c.noResults}
                 </li>
               ) : null}
             </ul>
@@ -230,9 +233,11 @@ export default function CitizenView() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                      선택 장소 · {getRegion(destination.regionId)?.name}
+                      {c.selectedPlace} · {getRegion(destination.regionId)?.name}
                     </p>
-                    <h3 className="mt-1 font-display text-xl font-bold">{destination.name}</h3>
+                    <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
+                      {destination.name}
+                    </h3>
                     <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{destination.address}</p>
                     <p className="text-xs text-[var(--color-ink-soft)]">
                       {destination.category} · 운영 {destination.hours}
@@ -256,11 +261,11 @@ export default function CitizenView() {
               </article>
 
               <article className="panel rounded-2xl p-4 shadow-sm">
-                <h3 className="font-display text-base font-bold">주변 지원시설</h3>
+                <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{c.nearby}</h3>
                 <ul className="mt-3 space-y-2">
                   {nearby.length === 0 ? (
                     <li className="rounded-xl bg-[var(--color-sand)] px-3 py-3 text-sm text-[var(--color-ink-soft)]">
-                      근처 화장실·주차·충전 예시 데이터가 없습니다.
+                      {c.nearbyEmpty}
                     </li>
                   ) : (
                     nearby.map((s) => (
@@ -271,7 +276,7 @@ export default function CitizenView() {
                           className="flex w-full items-center justify-between rounded-xl bg-[var(--color-sand)] px-3 py-2 text-left text-sm"
                         >
                           <span>
-                            <span className="font-semibold">{s.name}</span>
+                            <span className="font-semibold text-[var(--color-ink)]">{s.name}</span>
                             <span className="mt-0.5 block text-[11px] text-[var(--color-ink-soft)]">
                               {s.category}
                             </span>
@@ -285,19 +290,17 @@ export default function CitizenView() {
               </article>
 
               <article className="panel rounded-2xl p-4 shadow-sm">
-                <h3 className="font-display text-base font-bold">여정 미리보기</h3>
-                <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-                  MVP · preview_only (실시간 경로 탐색은 다음 단계)
-                </p>
+                <h3 className="font-display text-base font-bold text-[var(--color-ink)]">{c.previewTitle}</h3>
+                <p className="mt-1 text-xs text-[var(--color-ink-soft)]">{c.previewHint}</p>
 
                 <label className="mt-3 block">
                   <span className="mb-1 block text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-                    출발지 선택
+                    {c.originLabel}
                   </span>
                   <select
                     value={originId}
                     onChange={(e) => setOriginId(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm outline-none focus:border-[var(--color-sea)]"
+                    className="h-10 w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-sea)]"
                   >
                     {ORIGINS.map((o) => (
                       <option key={o.id} value={o.id}>
@@ -309,32 +312,33 @@ export default function CitizenView() {
 
                 <div className="mt-3 rounded-xl bg-[var(--color-sea-deep)] p-4 text-white">
                   <p className="text-[11px] font-semibold tracking-[0.12em] text-white/70 uppercase">
-                    목적지
+                    {c.destLabel}
                   </p>
                   <p className="mt-1 font-display text-lg font-bold">{destination.name}</p>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
                     <div className="rounded-lg bg-white/10 px-3 py-2">
-                      <p className="text-[10px] text-white/70">두리발 목적지 수요</p>
+                      <p className="text-[10px] text-white/70">{c.demandLabel}</p>
                       <p className="font-num text-xl font-bold">{destination.duribalDemand ?? "—"}</p>
                     </div>
                     <div className="rounded-lg bg-white/10 px-3 py-2">
-                      <p className="text-[10px] text-white/70">예상 하차 후 도보</p>
-                      <p className="font-num text-xl font-bold">{destination.duribalWalkMin ?? "—"}분</p>
+                      <p className="text-[10px] text-white/70">{c.walkLabel}</p>
+                      <p className="font-num text-xl font-bold">
+                        {destination.duribalWalkMin ?? "—"}
+                        {c.walkUnit}
+                      </p>
                     </div>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-white/75">
-                    운행·수요 패턴 데이터로 장소 판단을 보조합니다. 앱 내 실제 예약 연동은 없습니다.
-                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-white/75">{c.demandNote}</p>
                 </div>
 
                 {previewOpen ? (
                   <div className="mt-3 rounded-xl border border-dashed border-[var(--color-sea)] bg-[var(--color-sea-mist)] px-3 py-3 text-sm">
-                    <p className="font-semibold text-[var(--color-sea-deep)]">미리보기</p>
+                    <p className="font-semibold text-[var(--color-sea-deep)]">{c.previewBox}</p>
                     <p className="mt-1 text-[var(--color-ink-soft)]">
                       {origin?.name} → {destination.name}
                     </p>
                     <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-                      접근 가능 여부 요약: <strong>{destination.status}</strong> · 좌표{" "}
+                      {c.accessSummary}: <strong>{destination.status}</strong> ·{" "}
                       <span className="font-num">
                         {destination.lat.toFixed(4)}, {destination.lng.toFixed(4)}
                       </span>
@@ -348,46 +352,42 @@ export default function CitizenView() {
                     onClick={() => setPreviewOpen(true)}
                     className="rounded-xl bg-[var(--color-sea)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-sea-deep)]"
                   >
-                    여정 미리보기
+                    {c.previewCta}
                   </button>
                   <button
                     type="button"
                     onClick={pickAlternative}
                     className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[var(--color-ink)] ring-1 ring-[var(--color-line)]"
                   >
-                    다른 장소 보기
+                    {c.altCta}
                   </button>
                   <button
                     type="button"
                     onClick={() => setVerifyRequested(true)}
                     className="rounded-xl bg-[var(--color-unknown-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--color-unknown)]"
                   >
-                    정보 검증 요청
+                    {c.verifyCta}
                   </button>
                   <button
                     type="button"
                     onClick={handleCallDuribal}
                     className="rounded-xl bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white"
                   >
-                    두리발 호출 (UI만)
+                    {c.callCta}
                   </button>
                 </div>
 
                 {verifyRequested ? (
-                  <p className="mt-2 text-sm font-medium text-[var(--color-pass)]">
-                    검증 요청이 대기열에 추가되었습니다. (프론트 목업)
-                  </p>
+                  <p className="mt-2 text-sm font-medium text-[var(--color-pass)]">{c.verifyQueued}</p>
                 ) : null}
                 {callToast ? (
-                  <p className="mt-2 text-sm font-medium text-[var(--color-accent)]">
-                    호출 UI만 동작합니다. 실제 예약 API는 연동되지 않았습니다.
-                  </p>
+                  <p className="mt-2 text-sm font-medium text-[var(--color-accent)]">{c.callToast}</p>
                 ) : null}
               </article>
             </>
           ) : (
             <article className="panel flex min-h-64 items-center justify-center rounded-2xl p-6 text-sm text-[var(--color-ink-soft)] shadow-sm">
-              지도 또는 목록에서 목적지를 선택하세요.
+              {c.pickPlace}
             </article>
           )}
         </div>

@@ -166,7 +166,7 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           collapsed ? "h-0 overflow-hidden p-0 opacity-0" : "px-4 py-3 opacity-100"
         }`}
       >
-        {t.adminConsole}
+        {t.brandSubtitle}
       </div>
     </>
   )

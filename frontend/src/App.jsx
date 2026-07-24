@@ -5,6 +5,7 @@ import CitizenView from "./components/citizen/CitizenView"
 import DashboardView from "./components/dashboard/DashboardView"
 import VerifyView from "./components/verify/VerifyView"
 import AdminLayout from "./layouts/AdminLayout"
+import { useLocale } from "./i18n/LocaleContext"
 
 function LegacyShell({ title, subtitle, children }) {
   return (
@@ -16,6 +17,7 @@ function LegacyShell({ title, subtitle, children }) {
 
 function Routes() {
   const { path } = useRouter()
+  const { t } = useLocale()
 
   if (path === "/" || path === "") {
     return <Navigate to="/dashboard/map" />
@@ -30,17 +32,17 @@ function Routes() {
         <PrioritiesPlaceholderPage />
       </Route>
       <Route path="/dashboard/demand">
-        <LegacyShell title="수요 대시보드" subtitle="두리발 운행 패턴 · mock">
+        <LegacyShell title={t.demandPage.title} subtitle={t.demandPage.subtitle}>
           <DashboardView />
         </LegacyShell>
       </Route>
       <Route path="/citizen">
-        <LegacyShell title="시민 여정" subtitle="목적지 검색 · 접근성 확인">
+        <LegacyShell title={t.citizenPage.title} subtitle={t.citizenPage.subtitle}>
           <CitizenView />
         </LegacyShell>
       </Route>
       <Route path="/verify">
-        <LegacyShell title="현장 검증" subtitle="검증 대상 · 입력 UI">
+        <LegacyShell title={t.verifyPage.title} subtitle={t.verifyPage.subtitle}>
           <VerifyView />
         </LegacyShell>
       </Route>
