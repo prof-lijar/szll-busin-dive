@@ -354,7 +354,7 @@ const messages = {
       demandLabel: "두리발 목적지 수요",
       walkLabel: "예상 하차 후 도보",
       walkUnit: "분",
-      pickPlace: "지도에서 장소를 선택하면 아래에 정보가 표시됩니다.",
+      pickPlace: "지도에서 장소를 선택하면 오른쪽에 정보가 표시됩니다.",
     },
     verifyPage: {
       title: "시설 분석",
@@ -556,7 +556,7 @@ const messages = {
       demandLabel: "Duribal destination demand",
       walkLabel: "Est. walk after drop-off",
       walkUnit: "min",
-      pickPlace: "Select a place on the map to see details below.",
+      pickPlace: "Select a place on the map to see details on the right.",
     },
     verifyPage: {
       title: "Facility analysis",

@@ -33,17 +33,17 @@ function MapFocus({ center, zoom }) {
   return null
 }
 
-function MapResizeFix() {
+function MapResizeFix({ layoutKey }) {
   const map = useMap()
   useEffect(() => {
-    const timer = window.setTimeout(() => map.invalidateSize(), 80)
+    const timer = window.setTimeout(() => map.invalidateSize(), 320)
     const onResize = () => map.invalidateSize()
     window.addEventListener("resize", onResize)
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener("resize", onResize)
     }
-  }, [map])
+  }, [map, layoutKey])
   return null
 }
 
@@ -55,6 +55,7 @@ export default function BusanMap({
   className = "",
   scrollWheelZoom = true,
   showLegend = true,
+  layoutKey,
 }) {
   const { locale, t } = useLocale()
   const c = t.citizenPage
@@ -82,7 +83,7 @@ export default function BusanMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <MapResizeFix />
+        <MapResizeFix layoutKey={layoutKey} />
         <MapFocus center={focusCenter} zoom={focusZoom} />
 
         {places.map((place) => {
