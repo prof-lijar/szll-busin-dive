@@ -210,8 +210,10 @@
   top: 0;
   right: 0;
   height: 100vh;
+  height: 100dvh; /* avoids mobile URL-bar height jump */
   width: 100%;
   max-width: 400px;
+  padding-bottom: env(safe-area-inset-bottom);
   background-color: #ffffff;
   z-index: 9999;
   box-shadow: -10px 0 35px rgba(0, 0, 0, 0.08);

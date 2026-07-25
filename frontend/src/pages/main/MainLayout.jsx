@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "../../components/router/Router"
 import {
   Bot,
@@ -27,18 +27,29 @@ export default function MainLayout({ children, bucketList = [], onToggleBucketLi
   const [showDrawer, setShowDrawer] = useState(false)
   const [selectedLanguage, setSelectedLanguage] = useState("EN")
 
+  // shortLabel keeps the 5-item bottom tab bar from overflowing at 320-375px
   const navItems = [
-    { id: "guide", label: "Boogi AI Guide", route: "/main/guide", icon: Bot },
-    { id: "home", label: "Home", route: "/main/home", icon: Home },
-    { id: "explore", label: "Explore", route: "/main/explore", icon: Compass },
-    { id: "planner", label: "AI Planner", route: "/main/planner", icon: Sparkles },
-    { id: "community", label: "Community", route: "/main/community", icon: Users }
+    { id: "guide", label: "Boogi AI Guide", shortLabel: "Boogi", route: "/main/guide", icon: Bot },
+    { id: "home", label: "Home", shortLabel: "Home", route: "/main/home", icon: Home },
+    { id: "explore", label: "Explore", shortLabel: "Explore", route: "/main/explore", icon: Compass },
+    { id: "planner", label: "AI Planner", shortLabel: "Planner", route: "/main/planner", icon: Sparkles },
+    { id: "community", label: "Community", shortLabel: "Social", route: "/main/community", icon: Users }
   ]
 
   const isCurrentRoute = (route) => path === route || (route !== "/main/home" && path.startsWith(route))
 
+  // Lock background scroll while the drawer is open (the page itself scrolls now)
+  useEffect(() => {
+    if (!showDrawer) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [showDrawer])
+
   return (
-    <div className="min-h-screen w-full bg-[#F8FAFC] font-sans flex flex-col relative overflow-x-hidden">
+    <div className="min-h-[100svh] w-full bg-[#F8FAFC] font-sans flex flex-col relative overflow-x-hidden">
       
       {/* DESKTOP GLASSMORPHISM HEADER BAR */}
       <header className="hidden md:flex items-center justify-between px-8 py-3.5 bg-white/95 backdrop-blur-md border-b border-slate-200/80 z-50 shadow-xs sticky top-0 transition-all">
@@ -146,19 +157,23 @@ export default function MainLayout({ children, bucketList = [], onToggleBucketLi
       </header>
 
       {/* MOBILE TOP BAR HEADER */}
-      <header className="md:hidden sticky top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 flex justify-between items-center z-45 shadow-xs">
-        <div className="flex items-center gap-2.5" onClick={() => navigate("/main/home")}>
-          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white text-sm shadow-sm">
+      <header className="md:hidden sticky top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 flex justify-between items-center gap-2 z-45 shadow-xs">
+        <div
+          className="flex items-center gap-2.5 min-w-0 cursor-pointer"
+          onClick={() => navigate("/main/home")}
+        >
+          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white text-sm shadow-sm flex-shrink-0">
             <Compass className="w-4 h-4" />
           </div>
-          <span className="font-extrabold text-base text-slate-900 tracking-tight font-display">
+          <span className="font-extrabold text-base text-slate-900 tracking-tight font-display truncate">
             Explore Busan
           </span>
         </div>
 
         <button
           onClick={() => setShowDrawer(true)}
-          className="relative p-2 bg-blue-50 border border-blue-100 rounded-xl cursor-pointer text-blue-700"
+          aria-label="Open bucket list"
+          className="relative flex-shrink-0 w-11 h-11 flex items-center justify-center bg-blue-50 border border-blue-100 rounded-xl cursor-pointer text-blue-700"
         >
           <FolderHeart className="w-5 h-5" />
           {bucketList.length > 0 && (
@@ -171,13 +186,17 @@ export default function MainLayout({ children, bucketList = [], onToggleBucketLi
 
       {/* MAIN VIEW CONTENT WRAPPER */}
       <main className="flex-grow w-full">
-        <div className="max-w-[1440px] mx-auto p-4 md:p-8 min-h-[calc(100vh-80px)]">
+        {/* pb clears the fixed mobile tab bar + iOS home indicator; reset at md */}
+        <div className="max-w-[1440px] mx-auto px-3 py-4 sm:px-6 md:p-8 min-h-[calc(100svh-80px)] pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-8">
           {children}
         </div>
       </main>
 
       {/* MOBILE STICKY BOTTOM TAB BAR */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/96 border-t border-slate-200 p-[8px_4px_24px] flex justify-around items-center shadow-lg z-[100] backdrop-blur-md">
+      <nav
+        aria-label="Main navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 flex items-stretch shadow-lg z-[100] backdrop-blur-md pt-2 px-1 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+      >
         {navItems.map((tab) => {
           const IconComp = tab.icon
           const active = isCurrentRoute(tab.route)
@@ -185,25 +204,27 @@ export default function MainLayout({ children, bucketList = [], onToggleBucketLi
             <button
               key={tab.id}
               onClick={() => navigate(tab.route)}
-              className="bg-none border-none cursor-pointer flex flex-col items-center gap-1 p-[4px_10px] relative focus:outline-none"
+              aria-current={active ? "page" : undefined}
+              aria-label={tab.label}
+              className="flex-1 min-w-0 bg-none border-none cursor-pointer flex flex-col items-center justify-end gap-1 px-0.5 py-1 min-h-[44px] relative focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded-xl"
             >
               {tab.id === "planner" ? (
-                <div className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-md bg-gradient-to-tr from-blue-600 to-teal-500 text-white -mt-[20px] border-2 border-white">
+                <div className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-md bg-gradient-to-tr from-blue-600 to-teal-500 text-white -mt-5 border-2 border-white flex-shrink-0">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
               ) : (
-                <IconComp className={`w-5 h-5 ${active ? "text-blue-600" : "text-slate-400"}`} />
+                <IconComp className={`w-5 h-5 flex-shrink-0 ${active ? "text-blue-600" : "text-slate-400"}`} />
               )}
               <span
-                className="text-[10px] font-bold tracking-tight transition-colors mt-0.5"
+                className="text-[10px] leading-tight font-bold tracking-tight transition-colors mt-0.5 w-full truncate text-center"
                 style={{ color: active ? "#1A6FEB" : "#64748B" }}
               >
-                {tab.label}
+                {tab.shortLabel}
               </span>
             </button>
           )
         })}
-      </div>
+      </nav>
 
       {/* BUCKET LIST SIDE-OVER DRAWER MODAL */}
       {showDrawer && (

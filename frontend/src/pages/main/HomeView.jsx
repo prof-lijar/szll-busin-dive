@@ -221,36 +221,41 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
   }
 
   return (
-    <div className="pb-24 md:pb-12 flex flex-col gap-10 animate-fadeInUp max-w-[1400px] mx-auto">
+    <div className="flex flex-col gap-6 sm:gap-8 lg:gap-10 animate-fadeInUp max-w-[1400px] mx-auto">
       
       {/* 1. HERO SPLIT SEARCH BANNER */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-sm border border-slate-150 bg-white">
-        
+      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl sm:rounded-[32px] overflow-hidden shadow-sm border border-slate-150 bg-white">
+
         {/* Left Side: Search & Branding */}
-        <div className="lg:col-span-5 flex flex-col justify-center p-8 md:p-12 hero-curved-left relative">
+        <div className="lg:col-span-5 flex flex-col justify-center p-5 sm:p-8 md:p-12 hero-curved-left relative">
           <div className="z-20 relative">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold mb-4">
-              <BadgeCheck className="w-4 h-4 text-blue-600" /> Barrier-Free Busan Travel Platform
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[11px] sm:text-xs font-bold mb-3 sm:mb-4">
+              <BadgeCheck className="w-4 h-4 text-blue-600 flex-shrink-0" />
+              <span>Barrier-Free Busan Travel Platform</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-[1.1] mb-3 explore-busan-brand">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-[1.1] mb-2 sm:mb-3 explore-busan-brand">
               Explore Busan
             </h1>
-            <p className="text-slate-500 text-xs md:text-sm leading-relaxed mb-8 max-w-md">
+            <p className="text-slate-500 text-[13px] md:text-sm leading-relaxed mb-5 sm:mb-8 max-w-md">
               Discover verified step-free ocean walkways, accessible cafés, and wheelchair-friendly cultural spots.
             </p>
 
             {/* Search Pill Bar */}
-            <div className="flex items-center bg-white rounded-2xl p-2 pl-4 border border-slate-200 gap-2.5 shadow-sm mb-4 max-w-md focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
-              <Search className="w-4 h-4 text-slate-400 flex-shrink-0" />
-              <input
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search locations or facilities…"
-                className="border-none outline-none flex-grow text-xs md:text-sm text-slate-800 bg-transparent font-medium"
-              />
+            <div className="flex flex-col sm:flex-row sm:items-center bg-white rounded-2xl p-2 border border-slate-200 gap-2 sm:gap-2.5 shadow-sm mb-4 max-w-md focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+              <div className="flex items-center gap-2.5 flex-grow min-w-0 px-2 sm:pl-2">
+                <Search className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                <label htmlFor="home-search" className="sr-only">Search locations or facilities</label>
+                <input
+                  id="home-search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search locations or facilities…"
+                  className="border-none outline-none w-full min-w-0 text-sm text-slate-800 bg-transparent font-medium py-2 sm:py-0"
+                />
+              </div>
               <button
                 onClick={() => navigate(`/main/explore?view=split`)}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold border-none rounded-xl py-2.5 px-5 flex items-center gap-1.5 cursor-pointer text-xs md:text-sm shadow-sm transition-all flex-shrink-0"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold border-none rounded-xl py-3 sm:py-2.5 px-5 flex items-center justify-center gap-1.5 cursor-pointer text-sm shadow-sm transition-all flex-shrink-0 w-full sm:w-auto"
               >
                 <Sparkles className="w-3.5 h-3.5" /> Search
               </button>
@@ -275,7 +280,7 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
         </div>
 
         {/* Right Side: Ocean Hero Image & Live Weather Tag */}
-        <div className="lg:col-span-7 h-[320px] lg:h-[420px] relative bg-slate-100">
+        <div className="lg:col-span-7 h-[200px] sm:h-[280px] lg:h-[420px] relative bg-slate-100">
           <img
             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=800&fit=crop&auto=format"
             alt="Sunny Busan Coastline Gwangalli Beach"
@@ -284,16 +289,17 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
           <div className="absolute inset-0 bg-gradient-to-r from-sky-50/20 via-transparent to-transparent" />
 
           {/* Translucent weather badge overlay */}
-          <div className="absolute bottom-5 right-5 weather-badge-overlay rounded-2xl p-3.5 px-5 text-white flex items-center gap-4 shadow-md backdrop-blur-md">
-            <div>
+          <div className="absolute bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 weather-badge-overlay rounded-2xl p-3 sm:p-3.5 sm:px-5 text-white flex items-center justify-between sm:justify-start gap-3 sm:gap-4 shadow-md backdrop-blur-md">
+            <div className="min-w-0">
               <div className="text-[10px] text-white/70 font-bold uppercase tracking-wider leading-none">Today in Busan</div>
               <div className="text-sm font-extrabold flex items-center gap-1.5 mt-1 leading-none">
                 <span>22°C</span> · <span>Sunny</span>
               </div>
             </div>
-            <div className="w-[1px] h-6 bg-white/20" />
-            <div className="text-[10.5px] font-extrabold text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 rounded-lg py-1 px-2.5 flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Air Quality Good
+            <div className="w-[1px] h-6 bg-white/20 flex-shrink-0" />
+            <div className="text-[10.5px] font-extrabold text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 rounded-lg py-1 px-2.5 flex items-center gap-1 flex-shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+              <span className="whitespace-nowrap">Air Quality Good</span>
             </div>
           </div>
         </div>
@@ -301,8 +307,8 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
       </div>
 
       {/* 2. UPCOMING ACCESSIBLE EVENTS CAROUSEL SECTION */}
-      <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-150 relative">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm border border-slate-150 relative">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-600 uppercase tracking-wider mb-1">
               <Calendar className="w-4 h-4" /> Recommended Activities
@@ -316,13 +322,15 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveEventIndex((prev) => (prev === 0 ? events.length - 1 : prev - 1))}
-              className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center cursor-pointer text-slate-700 shadow-2xs transition-colors"
+              aria-label="Previous event"
+              className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center cursor-pointer text-slate-700 shadow-2xs transition-colors flex-shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => setActiveEventIndex((prev) => (prev + 1) % events.length)}
-              className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center cursor-pointer text-slate-700 shadow-2xs transition-colors"
+              aria-label="Next event"
+              className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center cursor-pointer text-slate-700 shadow-2xs transition-colors flex-shrink-0"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -330,18 +338,19 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
         </div>
 
         {/* Event Active Slide Banner */}
-        <div className="relative rounded-2xl overflow-hidden h-[300px] md:h-[360px] bg-slate-900 shadow-inner group">
+        {/* min-h + flex-end lets the slide grow instead of clipping wrapped badges on narrow screens */}
+        <div className="relative rounded-2xl overflow-hidden min-h-[300px] md:min-h-[360px] bg-slate-900 shadow-inner group flex flex-col justify-end">
           <img
             src={events[activeEventIndex].image}
             alt={events[activeEventIndex].title}
-            className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+            className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 
           {/* Slide Content */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="relative p-5 sm:p-6 md:p-10 pt-14 text-white flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
             <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-3">
                 <span className="bg-blue-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                   <ShieldCheck className="w-3.5 h-3.5" /> {events[activeEventIndex].badge}
                 </span>
@@ -353,17 +362,17 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
                 </span>
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-extrabold leading-tight mb-2 font-display">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight mb-2 font-display">
                 {events[activeEventIndex].title}
               </h3>
-              <p className="text-xs md:text-sm text-slate-200 line-clamp-2 leading-relaxed">
+              <p className="text-[13px] md:text-sm text-slate-200 line-clamp-3 sm:line-clamp-2 leading-relaxed">
                 {events[activeEventIndex].description}
               </p>
             </div>
 
             <button
               onClick={() => navigate("/main/explore?view=split")}
-              className="bg-white text-slate-900 hover:bg-blue-50 border-none font-extrabold rounded-2xl py-3 px-6 text-xs md:text-sm cursor-pointer shadow-lg transition-all flex items-center gap-2 flex-shrink-0 self-start md:self-auto"
+              className="bg-white text-slate-900 hover:bg-blue-50 border-none font-extrabold rounded-2xl py-3 px-6 text-[13px] md:text-sm cursor-pointer shadow-lg transition-all flex items-center justify-center gap-2 flex-shrink-0 w-full md:w-auto self-stretch md:self-auto"
             >
               <span>Explore Event Locations</span>
               <ArrowRight className="w-4 h-4 text-blue-600" />
@@ -372,12 +381,14 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
 
           {/* Slide Indicator Dots */}
           <div className="absolute top-4 right-4 flex gap-1.5 z-10">
-            {events.map((_, idx) => (
+            {events.map((event, idx) => (
               <button
                 key={idx}
                 onClick={() => setActiveEventIndex(idx)}
-                className={`h-2 rounded-full border-none cursor-pointer transition-all ${
-                  idx === activeEventIndex ? "w-6 bg-white" : "w-2 bg-white/40"
+                aria-label={`Show event: ${event.title}`}
+                aria-current={idx === activeEventIndex ? "true" : undefined}
+                className={`h-2.5 rounded-full border-none cursor-pointer transition-all ${
+                  idx === activeEventIndex ? "w-6 bg-white" : "w-2.5 bg-white/40"
                 }`}
               />
             ))}
@@ -409,7 +420,7 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
         </div>
 
         {/* 3 Route Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {popularRoutes.map((route) => (
             <div
               key={route.id}
@@ -476,8 +487,8 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
       </div>
 
       {/* 4. CURATED VIBES ROW */}
-      <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-150 flex items-center gap-3">
-        <div className="flex-1 flex gap-5 overflow-x-auto no-scrollbar items-center py-1">
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-sm border border-slate-150 flex items-center gap-3">
+        <div className="flex-1 min-w-0 flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar items-center py-1 px-1 snap-x snap-mandatory scroll-px-1">
           {vibes.map((vibe, idx) => {
             const VibeIcon = vibe.icon
             const active = idx === selectedVibe
@@ -485,12 +496,21 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
               <div
                 key={vibe.label}
                 onClick={() => setSelectedVibe(idx)}
-                className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer relative pb-1"
+                role="button"
+                tabIndex={0}
+                aria-pressed={active}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    setSelectedVibe(idx)
+                  }
+                }}
+                className="flex-shrink-0 snap-start flex flex-col items-center gap-2 cursor-pointer relative pb-1 w-[72px]"
               >
                 <div className={`category-circle-btn ${active ? "active" : ""}`}>
                   <VibeIcon className={`w-5 h-5 ${active ? "text-white" : "text-slate-600"}`} />
                 </div>
-                <span className={`text-[11.5px] font-bold tracking-tight ${active ? "text-blue-600" : "text-slate-600"}`}>
+                <span className={`text-[11.5px] font-bold tracking-tight w-full text-center leading-tight ${active ? "text-blue-600" : "text-slate-600"}`}>
                   {vibe.label}
                 </span>
                 {active && (
@@ -526,7 +546,7 @@ export default function HomeView({ bucketList = [], onToggleBucketList }) {
         </div>
 
         {/* 5-Column Responsive Destinations Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
           {places.map((place) => {
             const isFav = isInBucketList(place.id)
             return (

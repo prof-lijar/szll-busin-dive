@@ -3,7 +3,21 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // The /main pages were authored against Tailwind v4 class names.
+      // This project is on v3.4, so these tokens are defined here to keep
+      // shadow-xs / shadow-2xs / blur-xs / slate-150 / *-4.5 / z-45 working.
+      boxShadow: {
+        xs: '0 1px 2px rgba(15, 34, 41, 0.04)',
+        '2xs': '0 1px 1px rgba(15, 34, 41, 0.03)',
+      },
+      blur: { xs: '2px' },
+      backdropBlur: { xs: '2px' },
+      spacing: { 4.5: '1.125rem' },
+      zIndex: { 45: '45' },
       colors: {
+        // Flat key on purpose: a nested `slate: {150}` under extend would
+        // replace the whole default slate palette in v3.
+        'slate-150': '#eef2f7',
         brand: {
           dark: '#0b1120',
           card: 'rgba(15, 23, 42, 0.85)',
