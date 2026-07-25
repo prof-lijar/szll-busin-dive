@@ -4,17 +4,23 @@ import PrioritiesPlaceholderPage from "./pages/dashboard/PrioritiesPlaceholderPa
 import CitizenView from "./components/citizen/CitizenView"
 import VerifyView from "./components/verify/VerifyView"
 import AdminLayout from "./layouts/AdminLayout"
+import { useLocale } from "./i18n/LocaleContext"
 
-function LegacyShell({ children, flush = false }) {
+function LegacyShell({ title, subtitle, flush = false, children }) {
   return (
-    <AdminLayout flush={flush}>
-      {flush ? children : <div className="mx-auto max-w-[1600px]">{children}</div>}
+    <AdminLayout title={title} subtitle={subtitle} flush={flush}>
+      {flush ? (
+        <div className="h-full min-h-0">{children}</div>
+      ) : (
+        <div className="mx-auto max-w-[1600px]">{children}</div>
+      )}
     </AdminLayout>
   )
 }
 
 function Routes() {
   const { path } = useRouter()
+  const { t } = useLocale()
 
   if (path === "/" || path === "") {
     return <Navigate to="/dashboard/map" />
@@ -29,12 +35,16 @@ function Routes() {
         <PrioritiesPlaceholderPage />
       </Route>
       <Route path="/citizen">
-        <LegacyShell flush>
+        <LegacyShell title={t.citizenPage.title} subtitle={t.citizenPage.subtitle}>
           <CitizenView />
         </LegacyShell>
       </Route>
       <Route path="/verify">
-        <LegacyShell>
+        <LegacyShell
+          title={t.verifyPage.title}
+          subtitle={t.verifyPage.subtitle || t.facilityAnalysisPage?.subtitle}
+          flush
+        >
           <VerifyView />
         </LegacyShell>
       </Route>

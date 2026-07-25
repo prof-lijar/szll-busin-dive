@@ -9,10 +9,15 @@ export default defineConfig({
     port: 4000,
     proxy: {
       '/api': {
-        target: process.env.VITE_BACKEND_TARGET || 'http://localhost:5000',
+        // Use 127.0.0.1 — on macOS, localhost:5000 often hits AirPlay (Control Center) → 403
+        target: process.env.VITE_BACKEND_TARGET || 'http://127.0.0.1:5000',
         changeOrigin: true,
         secure: false,
       },
     },
+  },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.js'],
   },
 })
