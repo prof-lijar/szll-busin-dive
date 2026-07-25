@@ -5,6 +5,7 @@ from app.db.base import Base
 from app.db.session import engine
 from app.modules.infrastructure.router import router as infrastructure_router
 from app.modules.trips.router import router as trips_router
+from app.modules.governor_agent.router import router as governor_agent_router
 
 # Create database tables automatically on startup if they do not exist
 Base.metadata.create_all(bind=engine)
@@ -28,6 +29,7 @@ app.add_middleware(
 # Include modular feature routers under /api prefix
 app.include_router(infrastructure_router, prefix=settings.API_PREFIX)
 app.include_router(trips_router, prefix=settings.API_PREFIX)
+app.include_router(governor_agent_router, prefix=settings.API_PREFIX)
 
 @app.get("/health", tags=["Health"])
 def health_check():
