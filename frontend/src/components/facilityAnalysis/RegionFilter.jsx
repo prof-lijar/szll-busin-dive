@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { ChevronDown } from "lucide-react"
-import { REGIONS } from "../../data/mockData"
+import { ZONES } from "../../data/mockData"
 import { enumLabel, useLocale } from "../../i18n/LocaleContext"
 
-/** 맵과 동일 — 전체 구 목록 드롭다운 (value = 구 이름 or "all") */
+/** 해운대 구역 드롭다운 (value = 동 이름 or "all") */
 export default function RegionFilter({ value, onChange, className = "" }) {
   const { t } = useLocale()
   const p = t.facilityAnalysisPage
@@ -20,7 +20,7 @@ export default function RegionFilter({ value, onChange, className = "" }) {
       : enumLabel(
           t,
           "region",
-          REGIONS.find((r) => r.name === value)?.id ?? value,
+          ZONES.find((z) => z.name === value)?.id ?? value,
           value,
         )
 
@@ -90,16 +90,16 @@ export default function RegionFilter({ value, onChange, className = "" }) {
               {p?.regionAll ?? "전체"}
             </button>
           </li>
-          {REGIONS.map((r) => {
-            const label = enumLabel(t, "region", r.id, r.name)
-            const on = value === r.name
+          {ZONES.map((z) => {
+            const label = enumLabel(t, "region", z.id, z.name)
+            const on = value === z.name
             return (
-              <li key={r.id}>
+              <li key={z.id}>
                 <button
                   type="button"
                   role="option"
                   aria-selected={on}
-                  onClick={() => pick(r.name)}
+                  onClick={() => pick(z.name)}
                   className={`flex w-full px-2.5 py-1.5 text-left text-xs ${
                     on
                       ? "bg-[#eef1f3] font-semibold text-[var(--color-ink)]"
@@ -127,7 +127,7 @@ export default function RegionFilter({ value, onChange, className = "" }) {
         aria-expanded={open}
       >
         <span className="font-semibold text-[var(--color-ink-soft)]">
-          {p?.regionLabel ?? "지역"}
+          {p?.regionLabel ?? "구역"}
         </span>
         <span className="font-semibold text-[var(--color-ink)]">{selectedLabel}</span>
         <ChevronDown

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { ChevronDown } from "lucide-react"
-import { REGIONS } from "../../data/mockData"
+import { ZONES } from "../../data/mockData"
 import { enumLabel, useLocale } from "../../i18n/LocaleContext"
 
-/** 시설분석 RegionFilter와 동일 톤 — 「지역 | 해운대구 ∨」 */
+/** 해운대 구역 드롭다운 — 「구역 송정동 ∨」 */
 export default function RegionDropdown({ value, onChange, className = "" }) {
   const { t } = useLocale()
   const c = t.citizenPage
@@ -17,7 +17,7 @@ export default function RegionDropdown({ value, onChange, className = "" }) {
   const selected =
     value === "all"
       ? c.regionAll
-      : enumLabel(t, "region", value, REGIONS.find((r) => r.id === value)?.name)
+      : enumLabel(t, "region", value, ZONES.find((z) => z.id === value)?.name)
 
   function updatePosition() {
     const btn = btnRef.current
@@ -85,16 +85,16 @@ export default function RegionDropdown({ value, onChange, className = "" }) {
               {c.regionAll}
             </button>
           </li>
-          {REGIONS.map((r) => {
-            const label = enumLabel(t, "region", r.id, r.name)
-            const on = value === r.id
+          {ZONES.map((z) => {
+            const label = enumLabel(t, "region", z.id, z.name)
+            const on = value === z.id
             return (
-              <li key={r.id}>
+              <li key={z.id}>
                 <button
                   type="button"
                   role="option"
                   aria-selected={on}
-                  onClick={() => pick(r.id)}
+                  onClick={() => pick(z.id)}
                   className={`flex w-full px-2.5 py-1.5 text-left text-xs ${
                     on
                       ? "bg-[#eef1f3] font-semibold text-[var(--color-ink)]"

@@ -15,14 +15,13 @@ export const FACILITY_NEEDS = [
   { id: "charging", label: "충전시설" },
 ]
 
-/** 맵 페이지 편의시설 레이어 (API category → type 매핑과 맞춤) */
+/** 맵 페이지 편의시설 레이어 (API에 없는 타입은 제외) */
 export const MAP_LAYERS = [
   { id: "restroom", label: "장애인 화장실" },
   { id: "elevator", label: "엘리베이터" },
   { id: "duribal", label: "두리발" },
   { id: "restaurant", label: "레스토랑" },
   { id: "parking", label: "장애인 주차장" },
-  { id: "charging", label: "충전시설" },
 ]
 
 /** 두리발 수요 핫스팟 기준 (맵 레이어) */
@@ -47,6 +46,29 @@ export const REGIONS = [
   { id: "busanjin", name: "부산진구", passRate: 61, places: 31 },
   { id: "yeonje", name: "연제구", passRate: 69, places: 17 },
 ]
+
+/**
+ * 해운대 구역(동) — 데이터 범위가 해운대라 구 단위 대신 구역 필터로 사용
+ * match: 주소/동명에 대한 정규식
+ */
+export const ZONES = [
+  { id: "songjeong", name: "송정동", match: /송정/ },
+  { id: "udong", name: "우동", match: /우동|해운대해수욕장|달맞이/ },
+  { id: "jungdong", name: "중동", match: /중동/ },
+  { id: "jwadong", name: "좌동", match: /좌동/ },
+  { id: "jaesong", name: "재송동", match: /재송/ },
+  { id: "banyeo", name: "반여동", match: /반여/ },
+  { id: "bansong", name: "반송동", match: /반송/ },
+]
+
+export function getZone(id) {
+  return ZONES.find((z) => z.id === id)
+}
+
+export function zoneFromText(text = "") {
+  const hit = ZONES.find((z) => z.match.test(text))
+  return hit?.id ?? null
+}
 
 /** Origins for journey preview (MVP: select only) */
 export const ORIGINS = [

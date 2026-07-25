@@ -14,11 +14,11 @@ import RegionFilter from "./RegionFilter"
 import PriorityShortlist from "./PriorityShortlist"
 import { formatMessage, useLocale } from "../../i18n/LocaleContext"
 
-function regionsFromTrips(trips) {
+function zonesFromTrips(trips) {
   const names = new Set()
   for (const t of trips ?? []) {
-    const dong = String(t.destination_dong ?? "")
-    const m = dong.match(/(\S+구)/)
+    const hay = `${t.destination_dong ?? ""} ${t.destination_address ?? ""}`
+    const m = hay.match(/([가-힣]+동)/)
     if (m) names.add(m[1])
   }
   return [...names]
@@ -34,7 +34,7 @@ export default function FacilityAnalysisView() {
   const [errorMsg, setErrorMsg] = useState("")
 
   const [facilityType, setFacilityType] = useState("toilet")
-  const [region, setRegion] = useState("해운대구")
+  const [region, setRegion] = useState("송정동")
   const [selectedId, setSelectedId] = useState(null)
   const [listOpen, setListOpen] = useState(true)
 
@@ -61,7 +61,7 @@ export default function FacilityAnalysisView() {
     }
   }, [])
 
-  const availableRegions = useMemo(() => regionsFromTrips(trips), [trips])
+  const availableZones = useMemo(() => zonesFromTrips(trips), [trips])
 
   const filteredTrips = useMemo(
     () => filterTripsByRegion(trips, region),
@@ -116,7 +116,7 @@ export default function FacilityAnalysisView() {
     p?.confidenceBanner ??
       "Based on Duribal destinations in data ({scope}) · {n} {type} POIs · gap if nearest > {m} m · not city-wide",
     {
-      scope: availableRegions.join(", ") || "—",
+      scope: availableZones.join(", ") || "—",
       n: facilityCount,
       type: p?.facilityTypes?.[facilityType] ?? facilityType,
       m: WALK_GAP_M,

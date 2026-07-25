@@ -4,6 +4,8 @@
  * GET /api/trips/replay
  */
 
+import { zoneFromText } from "../data/mockData"
+
 const CATEGORY_TO_TYPE = {
   toilet: "restroom",
   restaurant: "restaurant",
@@ -22,17 +24,6 @@ const CATEGORY_LABEL = {
   elevator: "엘리베이터",
 }
 
-const REGION_MATCHERS = [
-  { id: "haeundae", name: "해운대구", re: /해운대/ },
-  { id: "suyeong", name: "수영구", re: /수영/ },
-  { id: "namgu", name: "남구", re: /남구/ },
-  { id: "junggu", name: "중구", re: /중구/ },
-  { id: "seogu", name: "서구", re: /서구/ },
-  { id: "dongnae", name: "동래구", re: /동래/ },
-  { id: "busanjin", name: "부산진구", re: /부산진|서면/ },
-  { id: "yeonje", name: "연제구", re: /연제/ },
-]
-
 function ynToStatus(value) {
   if (value == null || value === "") return "UNKNOWN"
   const v = String(value).trim().toUpperCase()
@@ -42,8 +33,7 @@ function ynToStatus(value) {
 }
 
 function regionFromAddress(address = "") {
-  const hit = REGION_MATCHERS.find((r) => r.re.test(address))
-  return hit?.id ?? null
+  return zoneFromText(address)
 }
 
 function detailsToFacilities(details, category) {

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react"
 import {
   Accessibility,
   ArrowUpDown,
-  BatteryCharging,
   CarFront,
   ParkingCircle,
   UtensilsCrossed,
@@ -19,6 +18,7 @@ import {
   PLACES,
   filterPlaces,
   getRegion,
+  getZone,
 } from "../../data/mockData"
 import {
   enumLabel,
@@ -33,7 +33,6 @@ const LAYER_ICONS = {
   duribal: CarFront,
   restaurant: UtensilsCrossed,
   parking: ParkingCircle,
-  charging: BatteryCharging,
 }
 
 const DEFAULT_LAYERS = MAP_LAYERS.map((l) => l.id)
@@ -41,7 +40,7 @@ const DEFAULT_LAYERS = MAP_LAYERS.map((l) => l.id)
 export default function CitizenView() {
   const { locale, t } = useLocale()
   const c = t.citizenPage
-  const [regionId, setRegionId] = useState("haeundae")
+  const [regionId, setRegionId] = useState("songjeong")
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
   const [query, setQuery] = useState("")
   const [selectedId, setSelectedId] = useState(null)
@@ -224,7 +223,12 @@ export default function CitizenView() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                    {enumLabel(t, "region", selected.regionId, getRegion(selected.regionId)?.name)}
+                    {enumLabel(
+                      t,
+                      "region",
+                      selected.regionId,
+                      getZone(selected.regionId)?.name ?? getRegion(selected.regionId)?.name,
+                    )}
                   </p>
                   <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
                     {selected.name}
