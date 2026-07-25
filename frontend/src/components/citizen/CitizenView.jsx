@@ -97,17 +97,11 @@ export default function CitizenView() {
       <section className="panel rounded-2xl p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-sea)] uppercase">
-              {c.eyebrow}
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
               {c.heading}
             </h2>
             <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{c.lead}</p>
           </div>
-          <p className="text-sm text-[var(--color-ink-soft)]">
-            {formatMessage(c.markerCount, { count: mapPlaces.length })}
-          </p>
         </div>
 
         <div className="mt-4">
@@ -148,7 +142,7 @@ export default function CitizenView() {
             {c.facilityStatsLabel ?? "시설"}
           </p>
           <div className="flex items-center gap-3">
-            <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2">
               {visibleLayers.map((layer) => {
                 const Icon = LAYER_ICONS[layer.id]
                 const label = layerLabels[layer.id]
@@ -157,13 +151,11 @@ export default function CitizenView() {
                   <div
                     key={layer.id}
                     title={`${label} ${count}`}
-                    className="flex w-full flex-col items-center gap-0.5 rounded-xl bg-[#f4f6f7] px-2.5 py-2.5 text-[var(--color-ink)] ring-1 ring-[var(--color-line)]"
+                    className="inline-flex items-center gap-1.5 text-[var(--color-ink)]"
                   >
-                    <Icon className="size-5 text-[var(--color-ink-soft)]" strokeWidth={2.2} aria-hidden />
-                    <span className="text-center text-[10px] font-medium leading-tight text-[var(--color-ink-soft)]">
-                      {label}
-                    </span>
-                    <span className="font-num text-sm font-bold leading-none">{count}</span>
+                    <Icon className="size-4 shrink-0 text-[var(--color-ink-soft)]" strokeWidth={2.2} aria-hidden />
+                    <span className="text-xs text-[var(--color-ink-soft)]">{label}</span>
+                    <span className="font-num text-sm font-bold">{count}</span>
                   </div>
                 )
               })}
