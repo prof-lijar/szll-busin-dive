@@ -45,7 +45,7 @@ export default function CitizenView() {
   const [query, setQuery] = useState("")
   const [selectedId, setSelectedId] = useState(null)
   const [panelOpen, setPanelOpen] = useState(true)
-  const [places, setPlaces] = useState(PLACES)
+  const [places, setPlaces] = useState([])
   const [loadState, setLoadState] = useState("loading")
 
   useEffect(() => {
@@ -133,18 +133,34 @@ export default function CitizenView() {
     setPanelOpen(true)
   }
 
+  const ready = loadState === "api" || loadState === "mock"
+  const loadingMsg =
+    t.facilityAnalysisPage?.loading ?? c.loading ?? "데이터를 불러오는 중…"
+
   return (
     <div className="relative h-full min-h-0 w-full overflow-hidden bg-[#d9e8e5]">
-      <BusanMap
-        className="absolute inset-0 h-full w-full !rounded-none !border-0"
-        places={mapPlaces}
-        selectedId={selectedId}
-        onSelectPlace={selectPlace}
-        scrollWheelZoom
-        showLegend={false}
-        layoutKey={panelOpen ? "open" : "closed"}
-        padRight={panelOpen ? 352 : 0}
-      />
+      {loadState === "loading" ? (
+        <div className="absolute inset-0 z-[700] flex items-center justify-center bg-[#d9e8e5]/95 px-6">
+          <div className="rounded-2xl bg-white/95 px-6 py-5 text-center shadow-md">
+            <p className="text-sm font-semibold text-[var(--color-ink)]">{loadingMsg}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {ready ? (
+        <BusanMap
+          className="absolute inset-0 h-full w-full !rounded-none !border-0"
+          places={mapPlaces}
+          selectedId={selectedId}
+          onSelectPlace={selectPlace}
+          scrollWheelZoom
+          showLegend={false}
+          layoutKey={panelOpen ? "open" : "closed"}
+          padRight={panelOpen ? 352 : 0}
+        />
+      ) : (
+        <div className="absolute inset-0" />
+      )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[650] p-3 sm:p-4">
         <div
@@ -164,12 +180,6 @@ export default function CitizenView() {
               allLabel={c.regionAll ?? "전체"}
             />
           </div>
-
-          {loadState === "loading" || loadState === "mock" ? (
-            <p className="rounded-lg bg-black/45 px-2.5 py-1.5 text-[10px] leading-snug text-white/95 shadow-sm sm:text-[11px]">
-              {loadState === "loading" ? "데이터 불러오는 중…" : "API 연결 전 · mock"}
-            </p>
-          ) : null}
         </div>
       </div>
 
