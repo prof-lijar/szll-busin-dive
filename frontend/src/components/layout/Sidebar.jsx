@@ -57,7 +57,6 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
       items: [
         { to: "/citizen", label: t.nav.citizen, short: t.nav.citizenShort, hint: t.nav.citizenHint },
         { to: "/verify", label: t.nav.verify, short: t.nav.verifyShort, hint: t.nav.verifyHint },
-        { to: "/dashboard/demand", label: t.nav.demand, short: t.nav.demandShort, hint: t.nav.demandHint },
       ],
     },
   ]

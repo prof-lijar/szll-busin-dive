@@ -1,14 +1,15 @@
 import { useEffect, useMemo } from "react"
-import { MapContainer, TileLayer, Marker, Popup, useMap, CircleMarker } from "react-leaflet"
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet"
 import L from "leaflet"
 import { BUSAN_CENTER } from "../../data/mockData"
-import { enumLabel, localizeOrigin, localizePlace, useLocale } from "../../i18n/LocaleContext"
+import { enumLabel, localizePlace, useLocale } from "../../i18n/LocaleContext"
 
 const TYPE_EMOJI = {
   restaurant: "🍽",
   restroom: "♿",
   parking: "P",
   charging: "⚡",
+  duribal: "🚕",
 }
 
 function markerIcon(type, selected) {
@@ -48,19 +49,22 @@ export default function BusanMap({
   places,
   selectedId,
   onSelectPlace,
-  origin,
-  destination,
+  focus,
   className = "",
 }) {
   const { locale, t } = useLocale()
-  const focus = useMemo(() => {
-    if (destination) return [destination.lat, destination.lng]
+  const c = t.citizenPage
+
+  const focusCenter = useMemo(() => {
+    if (focus?.lat != null && focus?.lng != null) return [focus.lat, focus.lng]
     if (selectedId) {
       const p = places.find((x) => x.id === selectedId)
       if (p) return [p.lat, p.lng]
     }
     return [BUSAN_CENTER.lat, BUSAN_CENTER.lng]
-  }, [destination, selectedId, places])
+  }, [focus, selectedId, places])
+
+  const focusZoom = focus?.zoom ?? (selectedId ? 14 : 12)
 
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-[var(--color-line)] ${className}`}>
@@ -75,52 +79,38 @@ export default function BusanMap({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <MapResizeFix />
-        <MapFocus center={focus} zoom={destination || selectedId ? 14 : 12} />
-
-        {origin ? (
-          <CircleMarker
-            center={[origin.lat, origin.lng]}
-            radius={9}
-            pathOptions={{ color: "#e26d2a", fillColor: "#e26d2a", fillOpacity: 0.85, weight: 2 }}
-          >
-            <Popup>
-              <strong>{t.common.origin}</strong>
-              <br />
-              {localizeOrigin(origin, locale)?.name}
-            </Popup>
-          </CircleMarker>
-        ) : null}
+        <MapFocus center={focusCenter} zoom={focusZoom} />
 
         {places.map((place) => {
           const loc = localizePlace(place, locale)
           return (
-          <Marker
-            key={place.id}
-            position={[place.lat, place.lng]}
-            icon={markerIcon(place.type, place.id === selectedId)}
-            eventHandlers={{
-              click: () => onSelectPlace?.(place.id),
-            }}
-          >
-            <Popup>
-              <div className="min-w-40 text-sm">
-                <strong>{loc.name}</strong>
-                <div className="text-xs opacity-80">
-                  {enumLabel(t, "category", place.category, place.category)}
+            <Marker
+              key={place.id}
+              position={[place.lat, place.lng]}
+              icon={markerIcon(place.type, place.id === selectedId)}
+              eventHandlers={{
+                click: () => onSelectPlace?.(place.id),
+              }}
+            >
+              <Popup>
+                <div className="min-w-40 text-sm">
+                  <strong>{loc.name}</strong>
+                  <div className="text-xs opacity-80">
+                    {enumLabel(t, "category", place.category, place.category)}
+                  </div>
+                  <div className="mt-1 text-xs">{loc.address}</div>
                 </div>
-                <div className="mt-1 text-xs">{loc.address}</div>
-              </div>
-            </Popup>
-          </Marker>
+              </Popup>
+            </Marker>
           )
         })}
       </MapContainer>
 
       <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex flex-wrap gap-2 rounded-xl bg-white/95 px-3 py-2 text-[11px] shadow-sm">
-        <Legend swatch="bg-[#0f6b6a]" label={t.citizenPage.layerRestaurant} />
-        <Legend swatch="bg-[#2f6fed]" label={t.citizenPage.layerRestroom} />
-        <Legend swatch="bg-[#5b4b8a]" label={t.citizenPage.layerParking} />
-        <Legend swatch="bg-[#e26d2a]" label={t.citizenPage.layerCharging} />
+        <Legend swatch="bg-[#0f6b6a]" label={c.layers?.restaurant ?? c.layerRestaurant} />
+        <Legend swatch="bg-[#2f6fed]" label={c.layers?.restroom ?? c.layerRestroom} />
+        <Legend swatch="bg-[#5b4b8a]" label={c.layers?.parking ?? c.layerParking} />
+        <Legend swatch="bg-[#e26d2a]" label={c.layers?.charging ?? c.layerCharging} />
       </div>
     </div>
   )

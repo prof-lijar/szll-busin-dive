@@ -105,6 +105,9 @@
 .adive-marker.charging {
   background: #e26d2a;
 }
+.adive-marker.duribal {
+  background: #c45c1a;
+}
 
 .leaflet-container {
   font-family: var(--font-sans);
