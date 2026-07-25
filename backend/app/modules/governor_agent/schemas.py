@@ -25,6 +25,8 @@ class AnalysisContext(BaseModel):
     `facilityType` / `gaps` / `covered` mirror the map UI filter for compatibility.
     `byFacilityType` holds full multi-type analysis so follow-up questions
     (e.g. parking after toilet) still have data.
+    `extraContext` carries the pre-formatted text from the dashboard's 4 tabs
+    (상세/랭킹/조사우선순위/매트릭스) so the agent has full data without tool calls.
     """
 
     facilityType: str = "toilet"
@@ -34,6 +36,7 @@ class AnalysisContext(BaseModel):
     gaps: list[AnalysisPlace] = Field(default_factory=list)
     covered: list[AnalysisPlace] = Field(default_factory=list)
     byFacilityType: list[FacilityTypeAnalysis] = Field(default_factory=list)
+    extraContext: str | None = None
 
 
 class ChatMessage(BaseModel):

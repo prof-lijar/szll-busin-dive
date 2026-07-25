@@ -3,12 +3,14 @@ import DongDetailPanel from "./DongDetailPanel"
 import RankingTable from "./RankingTable"
 import SurveyPriorityList from "./SurveyPriorityList"
 import MatrixView from "./MatrixView"
+import AgentPanel from "./AgentPanel"
 
 const TABS = [
   { id: "detail", label: "상세" },
   { id: "ranking", label: "랭킹" },
   { id: "survey", label: "조사 우선순위" },
   { id: "matrix", label: "매트릭스" },
+  { id: "ai", label: "AI" },
 ]
 
 export default function RightRail() {
@@ -36,6 +38,10 @@ export default function RightRail() {
         {tab === "ranking" && <RankingTable />}
         {tab === "survey" && <SurveyPriorityList />}
         {tab === "matrix" && <MatrixView />}
+        {/* Always mounted so chat history survives tab switches */}
+        <div className={`flex min-h-0 flex-1 flex-col overflow-hidden ${tab === "ai" ? "" : "hidden"}`}>
+          <AgentPanel />
+        </div>
       </div>
     </aside>
   )

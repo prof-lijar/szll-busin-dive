@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="28" fill="#0f6b6a"/>
+  <!-- wheelchair body -->
+  <circle cx="96" cy="52" r="14" fill="#ffffff"/>
+  <path d="M96 70 L82 110 L72 132" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M82 110 L116 110" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- wheel -->
+  <circle cx="80" cy="148" r="20" stroke="#ffffff" stroke-width="8" fill="none"/>
+  <circle cx="126" cy="148" r="12" stroke="#ffffff" stroke-width="7" fill="none"/>
+  <!-- arm forward -->
+  <path d="M96 85 L120 100" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none"/>
+</svg>
