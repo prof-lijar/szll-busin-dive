@@ -16,8 +16,10 @@
 - Node.js 18+ (권장 20+)
 - npm
 
-백엔드 API를 쓰려면 루트에서 backend(`:5000`)가 떠 있어야 합니다.  
-로컬 개발 시 Vite가 `/api`를 `http://localhost:5000`으로 프록시합니다.
+백엔드 API를 쓰려면 루트에서 backend(`127.0.0.1:5000`)가 떠 있어야 합니다.  
+로컬 개발 시 Vite가 `/api`를 `http://127.0.0.1:5000`으로 프록시합니다.
+
+> **macOS note:** AirPlay Receiver도 포트 5000을 씁니다. `localhost:5000`은 AirTunes(403)로 갈 수 있으니 프록시는 `127.0.0.1`을 사용합니다. 충돌 시 시스템 설정 → 일반 → AirPlay Receiver를 끄거나 백엔드 포트를 바꾸세요.
 
 ## Install
 
@@ -73,7 +75,7 @@ frontend/
 `vite.config.js`:
 
 - Dev port: **4000**
-- Proxy: `/api` → `VITE_BACKEND_TARGET` 또는 `http://localhost:5000`
+- Proxy: `/api` → `VITE_BACKEND_TARGET` 또는 `http://127.0.0.1:5000` (not `localhost` — macOS AirPlay)
 
 ## Notes
 

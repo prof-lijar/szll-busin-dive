@@ -108,6 +108,10 @@
 .adive-marker.duribal {
   background: #c45c1a;
 }
+.adive-marker.facility-analysis {
+  background: #0a4448;
+  font-size: 12px;
+}
 
 .leaflet-container {
   font-family: var(--font-sans);
