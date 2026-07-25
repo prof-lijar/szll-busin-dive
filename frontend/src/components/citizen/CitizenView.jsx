@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   Accessibility,
   BatteryCharging,
@@ -9,8 +9,8 @@ import {
 import BusanMap from "../map/BusanMap"
 import StatusBadge from "../ui/StatusBadge"
 import FacilityFilterDropdown from "./FacilityFilterDropdown"
+import { fetchMapPlaces } from "../../api/placesApi"
 import {
-  DURIBAL_HOTSPOT_MIN,
   FACILITY_NEEDS,
   MAP_LAYERS,
   PLACES,
@@ -41,10 +41,36 @@ export default function CitizenView() {
   const [regionId, setRegionId] = useState("all")
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
   const [selectedId, setSelectedId] = useState(null)
+  const [places, setPlaces] = useState(PLACES)
+  const [loadState, setLoadState] = useState("loading") // loading | api | mock | error
+
+  useEffect(() => {
+    let cancelled = false
+    setLoadState("loading")
+    fetchMapPlaces()
+      .then((rows) => {
+        if (cancelled) return
+        if (!rows?.length) {
+          setPlaces(PLACES)
+          setLoadState("mock")
+          return
+        }
+        setPlaces(rows)
+        setLoadState("api")
+      })
+      .catch(() => {
+        if (cancelled) return
+        setPlaces(PLACES)
+        setLoadState("mock")
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const regionPlaces = useMemo(
-    () => filterPlaces(PLACES, { region: regionId }),
-    [regionId],
+    () => filterPlaces(places, { region: regionId }),
+    [places, regionId],
   )
 
   const mapPlaces = useMemo(() => {
@@ -54,8 +80,8 @@ export default function CitizenView() {
   const layerCounts = useMemo(() => {
     const counts = Object.fromEntries(MAP_LAYERS.map((l) => [l.id, 0]))
     for (const place of mapPlaces) {
-      if (counts[place.type] != null) counts[place.type] += 1
-      if ((place.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN) counts.duribal += 1
+      if (place.type === "duribal") counts.duribal += 1
+      else if (counts[place.type] != null) counts[place.type] += 1
     }
     return counts
   }, [mapPlaces])
@@ -68,7 +94,7 @@ export default function CitizenView() {
     return MAP_LAYERS.filter((l) => layers.includes(l.id))
   }, [layers])
 
-  const selectedRaw = selectedId ? PLACES.find((p) => p.id === selectedId) : null
+  const selectedRaw = selectedId ? places.find((p) => p.id === selectedId) : null
   const selected = localizePlace(selectedRaw, locale)
   const layerLabels = useMemo(
     () => Object.fromEntries(MAP_LAYERS.map((l) => [l.id, c.layers?.[l.id] ?? l.label])),
@@ -102,6 +128,11 @@ export default function CitizenView() {
             </h2>
             <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{c.lead}</p>
           </div>
+          {loadState === "loading" ? (
+            <p className="text-xs text-[var(--color-ink-soft)]">데이터 불러오는 중…</p>
+          ) : loadState === "mock" ? (
+            <p className="text-xs text-[var(--color-unknown)]">API 연결 전 · mock 데이터</p>
+          ) : null}
         </div>
 
         <div className="mt-4">
@@ -192,8 +223,10 @@ export default function CitizenView() {
               </h3>
               <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{selected.address}</p>
               <p className="text-xs text-[var(--color-ink-soft)]">
-                {enumLabel(t, "category", selected.category, selected.category)} ·{" "}
-                {formatMessage(t.common.hours, { hours: selected.hours })}
+                {enumLabel(t, "category", selected.category, selected.category)}
+                {selected.hours && selected.hours !== "—"
+                  ? ` · ${formatMessage(t.common.hours, { hours: selected.hours })}`
+                  : null}
               </p>
             </div>
             <StatusBadge status={selected.status} />
@@ -205,7 +238,7 @@ export default function CitizenView() {
                 <span className="text-[var(--color-ink-soft)]">
                   {enumLabel(t, "facilityNeed", f.id, f.label)}
                 </span>
-                <StatusBadge status={selected.facilities[f.id] ?? "UNKNOWN"} size="sm" />
+                <StatusBadge status={selected.facilities?.[f.id] ?? "UNKNOWN"} size="sm" />
               </li>
             ))}
           </ul>
@@ -219,7 +252,7 @@ export default function CitizenView() {
               <p className="text-[10px] text-[var(--color-ink-soft)]">{c.walkLabel}</p>
               <p className="font-num text-xl font-bold text-[var(--color-ink)]">
                 {selected.duribalWalkMin ?? "—"}
-                {c.walkUnit}
+                {selected.duribalWalkMin != null ? c.walkUnit : ""}
               </p>
             </div>
           </div>

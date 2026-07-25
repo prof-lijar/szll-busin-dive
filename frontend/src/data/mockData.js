@@ -630,18 +630,19 @@ export function filterPlaces(places, { region, wheelchair, timeSlot, status, nee
       if (!types.length) return false
       const typeSet = new Set(types)
       const byType = typeSet.has(place.type)
-      const byDuribal =
-        typeSet.has("duribal") && (place.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN
-      if (!byType && !byDuribal) return false
+      const byDuribalDemand =
+        typeSet.has("duribal") &&
+        place.type !== "duribal" &&
+        (place.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN
+      if (!byType && !byDuribalDemand) return false
     }
     if (region && region !== "all" && place.regionId !== region) return false
-    if (wheelchair && wheelchair !== "all" && !place.wheelchair.includes(wheelchair)) {
+    if (wheelchair && wheelchair !== "all" && !(place.wheelchair ?? []).includes(wheelchair)) {
       return false
     }
     if (timeSlot && timeSlot !== "all" && !place.timeSlots?.includes(timeSlot)) return false
     if (status && status !== "all" && place.status !== status) return false
     if (needs?.length) {
-      // 필요 시설이 FAIL인 장소만 제외 (UNKNOWN은 검색·선택 가능)
       const blocked = needs.some((need) => place.facilities?.[need] === "FAIL")
       if (blocked) return false
     }

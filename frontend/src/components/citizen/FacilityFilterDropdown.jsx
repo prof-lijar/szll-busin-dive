@@ -6,7 +6,7 @@ import { MAP_LAYERS } from "../../data/mockData"
 /**
  * 전체 = 초기화(전체 선택)
  * 개별 항목 = 중복 선택 가능
- * 메뉴는 portal + fixed 로 지도/패널에 잘리지 않음
+ * 메뉴는 버튼과 같은 너비·오른쪽 정렬로 portal 표시
  */
 export default function FacilityFilterDropdown({
   layers,
@@ -16,7 +16,7 @@ export default function FacilityFilterDropdown({
   className = "",
 }) {
   const [open, setOpen] = useState(false)
-  const [menuPos, setMenuPos] = useState({ top: 0, right: 0, width: 0 })
+  const [menuPos, setMenuPos] = useState({ top: 0, left: 0, width: 160 })
   const rootRef = useRef(null)
   const btnRef = useRef(null)
   const menuRef = useRef(null)
@@ -28,9 +28,9 @@ export default function FacilityFilterDropdown({
     if (!btn) return
     const rect = btn.getBoundingClientRect()
     setMenuPos({
-      top: rect.bottom + 6,
-      right: window.innerWidth - rect.right,
-      width: Math.max(rect.width, 180),
+      top: rect.bottom + 4,
+      left: rect.left,
+      width: rect.width,
     })
   }
 
@@ -89,11 +89,11 @@ export default function FacilityFilterDropdown({
           style={{
             position: "fixed",
             top: menuPos.top,
-            right: menuPos.right,
+            left: menuPos.left,
             width: menuPos.width,
             zIndex: 10000,
           }}
-          className="max-h-[min(50vh,320px)] overflow-y-auto rounded-xl border border-[var(--color-line)] bg-white py-1 shadow-xl"
+          className="max-h-[min(50vh,280px)] overflow-y-auto rounded-xl border border-[var(--color-line)] bg-white py-1 shadow-xl"
         >
           <li>
             <button
@@ -101,9 +101,9 @@ export default function FacilityFilterDropdown({
               role="option"
               aria-selected={isAll}
               onClick={selectAll}
-              className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm font-medium ${
+              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${
                 isAll
-                  ? "bg-[#eef1f3] text-[var(--color-ink)]"
+                  ? "bg-[#eef1f3] font-medium text-[var(--color-ink)]"
                   : "text-[var(--color-ink)] hover:bg-[#f7f8f9]"
               }`}
             >
@@ -122,7 +122,7 @@ export default function FacilityFilterDropdown({
                   role="option"
                   aria-selected={on}
                   onClick={() => toggleItem(layer.id)}
-                  className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm ${
+                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${
                     on
                       ? "bg-[#eef1f3] font-medium text-[var(--color-ink)]"
                       : "text-[var(--color-ink)] hover:bg-[#f7f8f9]"
@@ -145,7 +145,7 @@ export default function FacilityFilterDropdown({
         ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 min-w-[9.5rem] max-w-[15rem] items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-white px-3.5 text-sm font-medium text-[var(--color-ink)] outline-none hover:bg-[#f7f8f9] focus:border-[#7a8a92] focus:ring-2 focus:ring-[#7a8a92]/15"
+        className="inline-flex h-10 w-[11rem] items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm font-medium text-[var(--color-ink)] outline-none hover:bg-[#f7f8f9] focus:border-[#7a8a92] focus:ring-2 focus:ring-[#7a8a92]/15"
         aria-haspopup="listbox"
         aria-expanded={open}
       >

@@ -10,6 +10,8 @@ const TYPE_EMOJI = {
   parking: "P",
   charging: "⚡",
   duribal: "🚕",
+  store: "🏪",
+  elevator: "🛗",
 }
 
 function markerIcon(type, selected) {
