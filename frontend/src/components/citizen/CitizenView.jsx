@@ -129,41 +129,13 @@ export default function CitizenView() {
           <div className="flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-white/60 bg-white/95 p-1.5 shadow-md backdrop-blur-sm">
             <RegionDropdown value={regionId} onChange={selectRegion} />
 
-            <span className="mx-0.5 text-[10px] text-[var(--color-ink-soft)]/50" aria-hidden>
-              |
-            </span>
-
-            {MAP_LAYERS.map((layer) => {
-              const Icon = LAYER_ICONS[layer.id]
-              const label = layerLabels[layer.id]
-              const count = layerCounts[layer.id] ?? 0
-              return (
-                <div
-                  key={layer.id}
-                  title={`${label} ${count}`}
-                  className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs text-[var(--color-ink)]"
-                >
-                  <Icon
-                    className="size-3.5 shrink-0 text-[var(--color-ink-soft)]"
-                    strokeWidth={2.2}
-                    aria-hidden
-                  />
-                  <span className="font-medium text-[var(--color-ink-soft)]">{label}</span>
-                  <span className="font-num font-bold">{count}</span>
-                </div>
-              )
-            })}
-
-            <span className="mx-0.5 text-[10px] text-[var(--color-ink-soft)]/50" aria-hidden>
-              |
-            </span>
-
             <FacilityFilterDropdown
               className="shrink-0"
               layers={layers}
               onChange={setLayers}
               labels={layerLabels}
-              allLabel={c.regionAll}
+              fieldLabel={c.facilityStatsLabel ?? "시설"}
+              allLabel={c.regionAll ?? "전체"}
             />
           </div>
 
@@ -172,15 +144,48 @@ export default function CitizenView() {
               {loadState === "loading" ? "데이터 불러오는 중…" : "API 연결 전 · mock"}
             </p>
           ) : null}
-
-          <ExpandableSearch
-            className="ml-auto shrink-0"
-            value={query}
-            onChange={setQuery}
-            placeholder={c.searchPlaceholder ?? "장소·주소 검색"}
-            dropBelow={panelOpen}
-          />
         </div>
+      </div>
+
+      {/* 시설 수 — 지도 왼쪽 아래 */}
+      <div className="pointer-events-none absolute bottom-4 left-4 z-[650]">
+        <div className="pointer-events-none flex flex-nowrap items-center gap-x-3 rounded-2xl border border-white/60 bg-white/95 px-3 py-2 shadow-md backdrop-blur-sm">
+          {MAP_LAYERS.map((layer) => {
+            const Icon = LAYER_ICONS[layer.id]
+            const label = layerLabels[layer.id]
+            const count = layerCounts[layer.id] ?? 0
+            return (
+              <div
+                key={layer.id}
+                title={`${label} ${count}`}
+                className="inline-flex shrink-0 items-center gap-1 text-xs text-[var(--color-ink)]"
+              >
+                <Icon
+                  className="size-3.5 shrink-0 text-[var(--color-ink-soft)]"
+                  strokeWidth={2.2}
+                  aria-hidden
+                />
+                <span className="whitespace-nowrap font-medium text-[var(--color-ink-soft)]">
+                  {label}
+                </span>
+                <span className="font-num font-bold">{count}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* 검색 — 지도 오른쪽 아래, 패널 열리면 살짝 왼쪽 */}
+      <div
+        className={`pointer-events-none absolute bottom-4 z-[650] ${
+          panelOpen ? "right-[calc(22rem+1rem)] max-sm:right-4" : "right-4"
+        }`}
+      >
+        <ExpandableSearch
+          value={query}
+          onChange={setQuery}
+          placeholder={c.searchPlaceholder ?? "장소·주소 검색"}
+        />
       </div>
 
       {!panelOpen ? (

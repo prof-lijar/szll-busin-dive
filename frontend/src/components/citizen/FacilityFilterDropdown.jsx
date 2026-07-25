@@ -6,13 +6,14 @@ import { MAP_LAYERS } from "../../data/mockData"
 /**
  * 전체 = 초기화(전체 선택)
  * 개별 항목 = 중복 선택 가능
- * 메뉴는 버튼과 같은 너비·오른쪽 정렬로 portal 표시
+ * 버튼: 「시설 전체」처럼 구역 드롭다운과 동일 톤
  */
 export default function FacilityFilterDropdown({
   layers,
   onChange,
   labels,
   allLabel = "전체",
+  fieldLabel = "시설",
   className = "",
 }) {
   const [open, setOpen] = useState(false)
@@ -90,7 +91,7 @@ export default function FacilityFilterDropdown({
             position: "fixed",
             top: menuPos.top,
             left: menuPos.left,
-            width: menuPos.width,
+            width: Math.max(menuPos.width, 148),
             zIndex: 10000,
           }}
           className="max-h-[min(50vh,280px)] overflow-y-auto rounded-xl border border-[var(--color-line)] bg-white py-1 shadow-xl"
@@ -140,19 +141,21 @@ export default function FacilityFilterDropdown({
     : null
 
   return (
-    <div ref={rootRef} className={`relative flex items-center ${className}`}>
+    <div ref={rootRef} className={`relative inline-flex ${className}`}>
       <button
         ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-w-[5.5rem] items-center justify-between gap-1.5 rounded-lg border border-[var(--color-line)] bg-white px-2 py-1.5 text-xs font-semibold text-[var(--color-ink)] shadow-sm outline-none hover:bg-[var(--color-sand)]"
+        className="inline-flex min-w-[7.5rem] items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-white px-2 py-1.5 text-xs shadow-sm outline-none hover:bg-[var(--color-sand)]"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className="truncate">{summary}</span>
+        <span className="font-semibold text-[var(--color-ink-soft)]">{fieldLabel}</span>
+        <span className="max-w-[7rem] truncate font-semibold text-[var(--color-ink)]">{summary}</span>
         <ChevronDown
           className={`size-3.5 shrink-0 text-[var(--color-ink-soft)] transition ${open ? "rotate-180" : ""}`}
           strokeWidth={2.2}
+          aria-hidden
         />
       </button>
       {menu}
