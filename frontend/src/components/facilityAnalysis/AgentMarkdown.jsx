@@ -6,13 +6,19 @@ import {
   parseMarkdownTableNode,
 } from "../../lib/matchAnalysisPlace"
 
-function InteractivePlaceTable({
-  node,
-  places,
-  onPlaceSelect,
-  selectedId,
-  tableHint,
-}) {
+// Airbnb tokens
+const AB = {
+  primary:      "#ff385c",
+  ink:          "#222222",
+  body:         "#3f3f3f",
+  muted:        "#6a6a6a",
+  hairline:     "#dddddd",
+  hairlineSoft: "#ebebeb",
+  canvas:       "#ffffff",
+  surfaceSoft:  "#f7f7f7",
+}
+
+function InteractivePlaceTable({ node, places, onPlaceSelect, selectedId, tableHint }) {
   const parsed = parseMarkdownTableNode(node)
   if (!parsed) return null
 
@@ -20,59 +26,52 @@ function InteractivePlaceTable({
   const clickable = layout.interactive && typeof onPlaceSelect === "function"
 
   return (
-    <div className="my-2.5 overflow-x-auto rounded-lg border border-[var(--color-line)] bg-white shadow-sm">
-      <table className="w-full min-w-[16rem] border-collapse text-left text-[11px]">
-        <thead className="bg-[var(--color-sea)]/10 text-[var(--color-sea-deep)]">
-          <tr>
+    <div style={{
+      margin: "10px 0", overflowX: "auto",
+      borderRadius: 8, border: `1px solid ${AB.hairlineSoft}`,
+      background: AB.canvas,
+      boxShadow: "rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px",
+    }}>
+      <table style={{ width: "100%", minWidth: 256, borderCollapse: "collapse", textAlign: "left", fontSize: 12 }}>
+        <thead>
+          <tr style={{ background: AB.surfaceSoft }}>
             {parsed.headers.map((h) => (
-              <th key={h} className="whitespace-nowrap px-2.5 py-2 font-semibold">
+              <th key={h} style={{
+                padding: "7px 10px", fontWeight: 600,
+                color: AB.ink, whiteSpace: "nowrap",
+                borderBottom: `1px solid ${AB.hairlineSoft}`,
+              }}>
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[var(--color-line)]">
+        <tbody>
           {parsed.rows.map((cells, rowIndex) => {
-            const destination =
-              layout.destinationIndex >= 0 ? cells[layout.destinationIndex] : ""
-            const nearestName =
-              layout.nearestIndex >= 0 ? cells[layout.nearestIndex] : ""
-            const matched = clickable
-              ? matchAnalysisPlace(places, { destination, nearestName })
-              : null
+            const destination = layout.destinationIndex >= 0 ? cells[layout.destinationIndex] : ""
+            const nearestName = layout.nearestIndex >= 0 ? cells[layout.nearestIndex] : ""
+            const matched = clickable ? matchAnalysisPlace(places, { destination, nearestName }) : null
             const active = matched && matched.id === selectedId
 
             return (
               <tr
                 key={`${destination}-${rowIndex}`}
-                className={`align-top ${
-                  clickable && matched
-                    ? "cursor-pointer transition-colors hover:bg-[var(--color-sea-mist)]"
-                    : ""
-                } ${active ? "bg-[var(--color-sea-mist)]" : ""}`}
-                    onClick={
-                  clickable && matched
-                    ? () =>
-                        onPlaceSelect(matched, {
-                          facilityType: matched.facilityType,
-                        })
-                    : undefined
-                }
-                title={
-                  clickable && matched
-                    ? "Show on map"
-                    : clickable
-                      ? "No matching place in analysis"
-                      : undefined
-                }
+                style={{
+                  borderBottom: `1px solid ${AB.hairlineSoft}`,
+                  background: active ? "#fff5f7" : AB.canvas,
+                  cursor: clickable && matched ? "pointer" : undefined,
+                  transition: "background 0.12s",
+                }}
+                onClick={clickable && matched ? () => onPlaceSelect(matched, { facilityType: matched.facilityType }) : undefined}
+                onMouseEnter={(e) => { if (clickable && matched && !active) e.currentTarget.style.background = AB.surfaceSoft }}
+                onMouseLeave={(e) => { if (clickable && matched && !active) e.currentTarget.style.background = AB.canvas }}
               >
                 {cells.map((cell, i) => (
-                  <td
-                    key={`${rowIndex}-${i}`}
-                    className={`px-2.5 py-2 text-[var(--color-ink)] ${
-                      i === layout.destinationIndex && matched ? "font-semibold text-[var(--color-sea-deep)]" : ""
-                    } ${i === layout.tripsIndex ? "font-bold" : ""}`}
-                  >
+                  <td key={`${rowIndex}-${i}`} style={{
+                    padding: "7px 10px", color: AB.body,
+                    fontWeight: i === layout.destinationIndex && matched ? 600 : i === layout.tripsIndex ? 700 : 400,
+                    color: i === layout.destinationIndex && matched ? AB.primary : AB.body,
+                  }}>
                     {cell}
                   </td>
                 ))}
@@ -81,85 +80,107 @@ function InteractivePlaceTable({
           })}
         </tbody>
       </table>
-      {clickable ? (
-        <p className="border-t border-[var(--color-line)] bg-[var(--color-sand)]/50 px-2.5 py-1 text-[10px] text-[var(--color-ink-soft)]">
+      {clickable && tableHint && (
+        <p style={{
+          margin: 0, padding: "5px 10px",
+          borderTop: `1px solid ${AB.hairlineSoft}`,
+          fontSize: 11, color: AB.muted,
+          background: AB.surfaceSoft,
+        }}>
           {tableHint}
         </p>
-      ) : null}
+      )}
     </div>
   )
 }
 
-/** Renders agent replies as clean markdown (GFM tables, lists, quotes). */
-export default function AgentMarkdown({
-  children,
-  places = [],
-  onPlaceSelect,
-  selectedId,
-  tableHint,
-}) {
-  const hint =
-    tableHint ?? "Click a row to show drop-off + nearest facility on the map"
+/** Renders agent replies as clean markdown using Airbnb design tokens. */
+export default function AgentMarkdown({ children, places = [], onPlaceSelect, selectedId, tableHint }) {
+  const hint = tableHint ?? "행을 클릭하면 지도에서 드롭오프와 최근접 시설을 표시합니다"
+
   return (
-    <div className="agent-md text-[12px] leading-relaxed text-[var(--color-ink)]">
+    <div style={{ fontSize: 13, lineHeight: 1.55, color: AB.body }}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children: c }) => (
-            <h3 className="mt-3 mb-1.5 font-display text-[14px] font-bold tracking-tight text-[var(--color-ink)] first:mt-0">
-              {c}
-            </h3>
+            <h3 style={{ margin: "12px 0 6px", fontSize: 14, fontWeight: 700, color: AB.ink, letterSpacing: -0.2 }}>{c}</h3>
           ),
           h2: ({ children: c }) => (
-            <h4 className="mt-3 mb-1.5 border-b border-[var(--color-line)] pb-1 text-[12px] font-bold text-[var(--color-ink)] first:mt-0">
-              {c}
-            </h4>
+            <h4 style={{
+              margin: "10px 0 5px", fontSize: 13, fontWeight: 700, color: AB.ink,
+              borderBottom: `1px solid ${AB.hairlineSoft}`, paddingBottom: 4,
+            }}>{c}</h4>
           ),
           h3: ({ children: c }) => (
-            <h5 className="mt-2.5 mb-1 text-[11px] font-bold tracking-wide text-[var(--color-ink-soft)] uppercase first:mt-0">
-              {c}
-            </h5>
+            <h5 style={{
+              margin: "8px 0 4px", fontSize: 11, fontWeight: 700,
+              color: AB.muted, textTransform: "uppercase", letterSpacing: "0.4px",
+            }}>{c}</h5>
           ),
-          p: ({ children: c }) => <p className="my-1.5 text-[12px] leading-relaxed">{c}</p>,
+          p: ({ children: c }) => (
+            <p style={{ margin: "5px 0", fontSize: 13, lineHeight: 1.55 }}>{c}</p>
+          ),
           strong: ({ children: c }) => (
-            <strong className="font-semibold text-[var(--color-ink)]">{c}</strong>
+            <strong style={{ fontWeight: 600, color: AB.ink }}>{c}</strong>
           ),
-          em: ({ children: c }) => <em className="italic text-[var(--color-ink-soft)]">{c}</em>,
+          em: ({ children: c }) => (
+            <em style={{ fontStyle: "italic", color: AB.muted }}>{c}</em>
+          ),
           ul: ({ children: c }) => (
-            <ul className="my-1.5 list-disc space-y-1 pl-4 marker:text-[var(--color-sea)]">{c}</ul>
+            <ul style={{ margin: "5px 0", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>{c}</ul>
           ),
           ol: ({ children: c }) => (
-            <ol className="my-1.5 list-decimal space-y-1 pl-4 marker:text-[var(--color-sea)]">{c}</ol>
+            <ol style={{ margin: "5px 0", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>{c}</ol>
           ),
-          li: ({ children: c }) => <li className="pl-0.5 leading-snug">{c}</li>,
-          hr: () => <hr className="my-3 border-0 border-t border-[var(--color-line)]" />,
+          li: ({ children: c }) => (
+            <li style={{ paddingLeft: 2, lineHeight: 1.4 }}>{c}</li>
+          ),
+          hr: () => (
+            <hr style={{ margin: "10px 0", border: 0, borderTop: `1px solid ${AB.hairlineSoft}` }} />
+          ),
           blockquote: ({ children: c }) => (
-            <blockquote className="my-2 rounded-r-lg border-l-2 border-[var(--color-sea)] bg-white/70 px-3 py-2 text-[11px] leading-relaxed text-[var(--color-ink-soft)]">
+            <blockquote style={{
+              margin: "8px 0", padding: "8px 12px",
+              borderLeft: `3px solid ${AB.primary}`,
+              background: "#fff5f7",
+              borderRadius: "0 8px 8px 0",
+              fontSize: 12, lineHeight: 1.5, color: AB.body,
+            }}>
               {c}
             </blockquote>
           ),
           a: ({ href, children: c }) => (
-            <a
-              href={href}
-              className="font-medium text-[var(--color-sea)] underline-offset-2 hover:underline"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={href} target="_blank" rel="noreferrer"
+              style={{ color: AB.primary, textDecoration: "underline", textUnderlineOffset: 2 }}>
               {c}
             </a>
           ),
           code: ({ className, children: c }) =>
             className ? (
-              <code className="block overflow-x-auto rounded-lg bg-white/80 p-2 font-mono text-[11px]">
+              <code style={{
+                display: "block", overflowX: "auto",
+                background: AB.surfaceSoft, borderRadius: 8,
+                padding: 10, fontFamily: "monospace", fontSize: 12,
+              }}>
                 {c}
               </code>
             ) : (
-              <code className="rounded bg-white/80 px-1 py-0.5 font-mono text-[11px] text-[var(--color-sea-deep)]">
+              <code style={{
+                background: AB.surfaceSoft, borderRadius: 4,
+                padding: "1px 5px", fontFamily: "monospace",
+                fontSize: 12, color: AB.ink,
+              }}>
                 {c}
               </code>
             ),
           pre: ({ children: c }) => (
-            <pre className="my-2 overflow-x-auto rounded-lg border border-[var(--color-line)] bg-white/80 p-2">
+            <pre style={{
+              margin: "8px 0", overflowX: "auto",
+              background: AB.surfaceSoft,
+              border: `1px solid ${AB.hairlineSoft}`,
+              borderRadius: 8, padding: 10,
+            }}>
               {c}
             </pre>
           ),
@@ -176,23 +197,23 @@ export default function AgentMarkdown({
               )
             }
             return (
-              <div className="my-2.5 overflow-x-auto rounded-lg border border-[var(--color-line)] bg-white shadow-sm">
-                <table className="w-full min-w-[16rem] border-collapse text-left text-[11px]">{c}</table>
+              <div style={{ margin: "10px 0", overflowX: "auto", borderRadius: 8, border: `1px solid ${AB.hairlineSoft}` }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>{c}</table>
               </div>
             )
           },
           thead: ({ children: c }) => (
-            <thead className="bg-[var(--color-sea)]/10 text-[var(--color-sea-deep)]">{c}</thead>
+            <thead style={{ background: AB.surfaceSoft }}>{c}</thead>
           ),
-          tbody: ({ children: c }) => <tbody className="divide-y divide-[var(--color-line)]">{c}</tbody>,
-          tr: ({ children: c }) => <tr className="align-top">{c}</tr>,
+          tbody: ({ children: c }) => <tbody>{c}</tbody>,
+          tr: ({ children: c }) => (
+            <tr style={{ borderBottom: `1px solid ${AB.hairlineSoft}` }}>{c}</tr>
+          ),
           th: ({ children: c }) => (
-            <th className="whitespace-nowrap px-2.5 py-2 font-semibold">{c}</th>
+            <th style={{ padding: "7px 10px", fontWeight: 600, color: AB.ink, textAlign: "left", whiteSpace: "nowrap" }}>{c}</th>
           ),
           td: ({ children: c }) => (
-            <td className="px-2.5 py-2 text-[var(--color-ink)] [&_strong]:text-[var(--color-sea-deep)]">
-              {c}
-            </td>
+            <td style={{ padding: "7px 10px", color: AB.body }}>{c}</td>
           ),
         }}
       >

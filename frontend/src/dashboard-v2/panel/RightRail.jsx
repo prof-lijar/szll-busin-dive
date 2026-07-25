@@ -24,13 +24,9 @@ export default function RightRail() {
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`dbv2-pill px-3 py-1.5 text-[12px] font-medium ${
-              t.id === "ai" && tab !== "ai"
-                ? "border border-[var(--color-sea)] text-[var(--color-sea)] hover:bg-[var(--color-sea)] hover:text-white"
-                : tab === t.id
-                  ? t.id === "ai"
-                    ? "bg-[var(--color-sea)] text-white"
-                    : "bg-[var(--ab-ink)] text-white"
-                  : "text-[var(--ab-muted)] hover:bg-[var(--ab-soft)] hover:text-[var(--ab-ink)]"
+              tab === t.id
+                ? "bg-[var(--ab-ink)] text-white"
+                : "text-[var(--ab-muted)] hover:bg-[var(--ab-soft)] hover:text-[var(--ab-ink)]"
             }`}
           >
             {t.label}
@@ -42,7 +38,10 @@ export default function RightRail() {
         {tab === "ranking" && <RankingTable />}
         {tab === "survey" && <SurveyPriorityList />}
         {tab === "matrix" && <MatrixView />}
-        {tab === "ai" && <AgentPanel />}
+        {/* Always mounted so chat history survives tab switches */}
+        <div className={`flex min-h-0 flex-1 flex-col overflow-hidden ${tab === "ai" ? "" : "hidden"}`}>
+          <AgentPanel />
+        </div>
       </div>
     </aside>
   )
