@@ -86,14 +86,6 @@ export default function CitizenView() {
     return counts
   }, [mapPlaces])
 
-  const visibleLayers = useMemo(() => {
-    const allOn =
-      layers.length === DEFAULT_LAYERS.length &&
-      DEFAULT_LAYERS.every((id) => layers.includes(id))
-    if (allOn) return MAP_LAYERS
-    return MAP_LAYERS.filter((l) => layers.includes(l.id))
-  }, [layers])
-
   const selectedRaw = selectedId ? places.find((p) => p.id === selectedId) : null
   const selected = localizePlace(selectedRaw, locale)
   const layerLabels = useMemo(
@@ -174,7 +166,7 @@ export default function CitizenView() {
           </p>
           <div className="flex items-center gap-3">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2">
-              {visibleLayers.map((layer) => {
+              {MAP_LAYERS.map((layer) => {
                 const Icon = LAYER_ICONS[layer.id]
                 const label = layerLabels[layer.id]
                 const count = layerCounts[layer.id] ?? 0
