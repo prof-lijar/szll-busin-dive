@@ -8,14 +8,15 @@ import {
 } from "lucide-react"
 import BusanMap from "../map/BusanMap"
 import StatusBadge from "../ui/StatusBadge"
+import FacilityFilterDropdown from "./FacilityFilterDropdown"
 import {
+  DURIBAL_HOTSPOT_MIN,
   FACILITY_NEEDS,
   MAP_LAYERS,
   PLACES,
   REGIONS,
   filterPlaces,
   getRegion,
-  regionFacilityStats,
 } from "../../data/mockData"
 import {
   enumLabel,
@@ -41,21 +42,38 @@ export default function CitizenView() {
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
   const [selectedId, setSelectedId] = useState(null)
 
-  const mapPlaces = useMemo(() => {
-    return filterPlaces(PLACES, {
-      region: regionId,
-      types: layers,
-    })
-  }, [regionId, layers])
-
-  const stats = useMemo(
-    () => regionFacilityStats(PLACES, regionId === "all" ? null : regionId),
+  const regionPlaces = useMemo(
+    () => filterPlaces(PLACES, { region: regionId }),
     [regionId],
   )
 
+  const mapPlaces = useMemo(() => {
+    return filterPlaces(regionPlaces, { types: layers })
+  }, [regionPlaces, layers])
+
+  const layerCounts = useMemo(() => {
+    const counts = Object.fromEntries(MAP_LAYERS.map((l) => [l.id, 0]))
+    for (const place of mapPlaces) {
+      if (counts[place.type] != null) counts[place.type] += 1
+      if ((place.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN) counts.duribal += 1
+    }
+    return counts
+  }, [mapPlaces])
+
+  const visibleLayers = useMemo(() => {
+    const allOn =
+      layers.length === DEFAULT_LAYERS.length &&
+      DEFAULT_LAYERS.every((id) => layers.includes(id))
+    if (allOn) return MAP_LAYERS
+    return MAP_LAYERS.filter((l) => layers.includes(l.id))
+  }, [layers])
+
   const selectedRaw = selectedId ? PLACES.find((p) => p.id === selectedId) : null
   const selected = localizePlace(selectedRaw, locale)
-  const regionMeta = regionId !== "all" ? getRegion(regionId) : null
+  const layerLabels = useMemo(
+    () => Object.fromEntries(MAP_LAYERS.map((l) => [l.id, c.layers?.[l.id] ?? l.label])),
+    [c.layers],
+  )
 
   const mapFocus = useMemo(() => {
     if (selectedRaw) return { lat: selectedRaw.lat, lng: selectedRaw.lng, zoom: 14 }
@@ -64,12 +82,6 @@ export default function CitizenView() {
     const lng = mapPlaces.reduce((s, p) => s + p.lng, 0) / mapPlaces.length
     return { lat, lng, zoom: regionId === "all" ? 12 : 13 }
   }, [selectedRaw, mapPlaces, regionId])
-
-  function toggleLayer(id) {
-    setLayers((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-    )
-  }
 
   function selectRegion(id) {
     setRegionId(id)
@@ -133,31 +145,36 @@ export default function CitizenView() {
 
         <div className="mt-4">
           <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            {c.needsLabel}
+            {c.facilityStatsLabel ?? "시설"}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {MAP_LAYERS.map((layer) => {
-              const on = layers.includes(layer.id)
-              const Icon = LAYER_ICONS[layer.id]
-              const label = c.layers?.[layer.id] ?? layer.label
-              return (
-                <button
-                  key={layer.id}
-                  type="button"
-                  onClick={() => toggleLayer(layer.id)}
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={on}
-                  className={`inline-flex size-11 items-center justify-center rounded-xl transition ${
-                    on
-                      ? "bg-[var(--color-sea-deep)] text-white shadow-sm"
-                      : "bg-white text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)] hover:bg-[var(--color-sand)]"
-                  }`}
-                >
-                  <Icon className="size-5" strokeWidth={2.2} aria-hidden />
-                </button>
-              )
-            })}
+          <div className="flex items-center gap-3">
+            <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+              {visibleLayers.map((layer) => {
+                const Icon = LAYER_ICONS[layer.id]
+                const label = layerLabels[layer.id]
+                const count = layerCounts[layer.id] ?? 0
+                return (
+                  <div
+                    key={layer.id}
+                    title={`${label} ${count}`}
+                    className="flex w-full flex-col items-center gap-0.5 rounded-xl bg-[#f4f6f7] px-2.5 py-2.5 text-[var(--color-ink)] ring-1 ring-[var(--color-line)]"
+                  >
+                    <Icon className="size-5 text-[var(--color-ink-soft)]" strokeWidth={2.2} aria-hidden />
+                    <span className="text-center text-[10px] font-medium leading-tight text-[var(--color-ink-soft)]">
+                      {label}
+                    </span>
+                    <span className="font-num text-sm font-bold leading-none">{count}</span>
+                  </div>
+                )
+              })}
+            </div>
+            <FacilityFilterDropdown
+              className="shrink-0"
+              layers={layers}
+              onChange={setLayers}
+              labels={layerLabels}
+              allLabel={c.regionAll}
+            />
           </div>
         </div>
       </section>
@@ -169,49 +186,6 @@ export default function CitizenView() {
         onSelectPlace={selectPlace}
         focus={mapFocus}
       />
-
-      {regionId !== "all" && regionMeta ? (
-        <article className="panel rounded-2xl p-4 shadow-sm sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                {c.regionSummary}
-              </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
-                {enumLabel(t, "region", regionMeta.id, regionMeta.name)}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{c.regionSummaryLead}</p>
-            </div>
-            <p className="font-num text-sm font-semibold text-[var(--color-ink-soft)]">
-              {formatMessage(c.placeTotal, { count: stats.total })}
-            </p>
-          </div>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-            {MAP_LAYERS.map((layer) => {
-              const Icon = LAYER_ICONS[layer.id]
-              const label = c.layers?.[layer.id] ?? layer.label
-              const value =
-                layer.id === "duribal" ? stats.duribalHotspots : stats[layer.id] ?? 0
-              return (
-                <li
-                  key={layer.id}
-                  className="flex items-center gap-3 rounded-xl bg-[var(--color-sand)] px-3 py-3"
-                >
-                  <span className="inline-flex size-9 items-center justify-center rounded-lg bg-white text-[var(--color-sea-deep)]">
-                    <Icon className="size-5" strokeWidth={2.2} aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-[11px] text-[var(--color-ink-soft)]">{label}</span>
-                    <span className="font-num text-lg font-bold text-[var(--color-ink)]">
-                      {formatMessage(c.countUnit, { count: value })}
-                    </span>
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </article>
-      ) : null}
 
       {selected ? (
         <article className="panel rounded-2xl p-5 shadow-sm">
