@@ -12,7 +12,7 @@ export default function RegionFilter({ value, onChange, availableRegionNames = [
       : REGIONS.filter((r) => r.id === "haeundae")
 
   return (
-    <label className="inline-flex items-center gap-1.5 rounded-lg bg-white/90 px-2 py-1.5 text-xs shadow-sm">
+    <label className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-line)] bg-white px-2 py-1.5 text-xs shadow-sm">
       <span className="font-semibold text-[var(--color-ink-soft)]">{p?.regionLabel ?? "Region"}</span>
       <select
         value={value}

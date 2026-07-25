@@ -22,17 +22,17 @@ function facilityIcon(category, emphasize) {
   })
 }
 
-function MapResizeFix() {
+function MapResizeFix({ layoutKey }) {
   const map = useMap()
   useEffect(() => {
-    const timer = window.setTimeout(() => map.invalidateSize(), 80)
+    const timer = window.setTimeout(() => map.invalidateSize(), 320)
     const onResize = () => map.invalidateSize()
     window.addEventListener("resize", onResize)
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener("resize", onResize)
     }
-  }, [map])
+  }, [map, layoutKey])
   return null
 }
 
@@ -65,6 +65,7 @@ export default function FacilityAnalysisMap({
   facilityType,
   bounds,
   selectedId,
+  layoutKey,
   className = "",
 }) {
   const { t } = useLocale()
@@ -84,7 +85,7 @@ export default function FacilityAnalysisMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <MapResizeFix />
+        <MapResizeFix layoutKey={layoutKey} />
         <FitBounds bounds={bounds} />
         <FocusSelected selected={selected} />
 
