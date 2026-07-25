@@ -26,7 +26,7 @@ export default function useDashboardData() {
     let alive = true
     async function load() {
       try {
-        const [summary, grid, facilities, hourly, survey, boundaries, attractions] = await Promise.all([
+        const [summary, grid, facilities, hourly, survey, boundaries, attractions, building] = await Promise.all([
           getJson(FILES.summary),
           getJson(FILES.grid),
           getJson(FILES.facilities),
@@ -34,8 +34,9 @@ export default function useDashboardData() {
           getJson(FILES.survey),
           getJson("dong_boundaries.geojson", { optional: true }), // grid fallback if absent
           getJson("attractions.json", { optional: true }),
+          getJson("building_access.json", { optional: true }),
         ])
-        if (alive) setState({ data: { summary, grid, facilities, hourly, survey, boundaries, attractions }, loading: false, error: null })
+        if (alive) setState({ data: { summary, grid, facilities, hourly, survey, boundaries, attractions, building }, loading: false, error: null })
       } catch (e) {
         if (alive) setState({ data: null, loading: false, error: e.message })
       }

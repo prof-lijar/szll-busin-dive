@@ -153,8 +153,119 @@ def load_restaurants():
     return st
 
 
+def load_disabled():
+    """File 08, latest sheet (25.12): per-dong registered disabled counts.
+
+    Report-format export: region rows are where col1 is set AND col2 == '합계'
+    (columns: 3=합계, 6=심한 장애 소계, 9=심하지 않은 장애 소계); the age rows
+    (1..100) that follow each region row allow a 65+ aggregation.
+    """
+    xl = pd.ExcelFile(DATA / "08.해운대구_장애인 연령 및 장애정도별 등록 현황_202410~202512.xlsx")
+    df = xl.parse("25.12", header=None)
+
+    region_idx = df.index[df[1].notna() & (df[2] == "합계")]
+    out = {}
+    gu_total = None
+    for k, i in enumerate(region_idx):
+        raw = str(df.at[i, 1]).strip()
+        end = region_idx[k + 1] if k + 1 < len(region_idx) else len(df)
+        block = df.loc[i + 1 : end - 1]
+        ages = pd.to_numeric(block[2], errors="coerce")
+        d65p = int(pd.to_numeric(block.loc[ages >= 65, 3], errors="coerce").fillna(0).sum())
+        rec = {
+            "disabled": int(df.at[i, 3]),
+            "disabled_severe": int(df.at[i, 6]),
+            "disabled_65p": d65p,
+        }
+        if raw == "합계":
+            gu_total = rec
+        else:
+            out[raw.replace("부산광역시 해운대구 ", "")] = rec
+    return out, gu_total
+
+
+def load_population():
+    """File 09: per-dong total & 65+ population, latest month (2026.03).
+
+    Region col has leading full-width spaces and 제-format names (반송제2동),
+    and is forward-fill structured (only set on the '계' row of each block).
+    """
+    df = pd.read_excel(
+        DATA / "09.해운대구_행정구역_읍면동_별_5세별_주민등록인구_20250301_20260331.xlsx",
+        sheet_name="데이터",
+    )
+    df["region"] = (
+        df["행정구역(동읍면)별"].ffill().str.replace("　", "", regex=False).str.strip()
+    )
+    df["region"] = df["region"].str.replace(r"제(?=\d+동$)", "", regex=True)
+    month = "2026.03"
+
+    out = {}
+    for region, block in df.groupby("region"):
+        if region == "해운대구":
+            continue
+        total = int(block.loc[block["5세별"] == "계", month].iloc[0])
+        bands65 = block["5세별"].str.match(r"^(6[5-9]|[7-9]\d|100)")
+        pop_65p = int(pd.to_numeric(block.loc[bands65, month], errors="coerce").fillna(0).sum())
+        out[region] = {"population": total, "pop_65p": pop_65p}
+    return out
+
+
+BUILDING_USE_GROUPS = {
+    "단독주택": "단독주택",
+    "공동주택": "공동주택",
+    "제1종근린생활시설": "근린생활",
+    "제2종근린생활시설": "근린생활",
+    "노유자시설": "노유자시설",
+}
+
+
+def load_buildings():
+    """File 11 (표제부): per-법정동 multi-floor (3+) buildings without elevators.
+
+    No coordinates in this ledger — aggregate by 법정동 extracted from 대지위치;
+    presented as bars/table in the UI, never as a dong choropleth.
+    """
+    df = pd.read_excel(DATA / "11.해운대구_표제부_2026-02-05.xlsx")
+    df = df[df["주부속구분코드명"] == "주건축물"].copy()
+    df["bdong"] = df["대지위치"].astype(str).str.extract(r"해운대구\s+(\S+동)")
+    df["floors"] = pd.to_numeric(df["지상층수"], errors="coerce").fillna(0)
+    df["elevators"] = pd.to_numeric(df["승용승강기수"], errors="coerce").fillna(0)
+    multi = df[(df["floors"] >= 3) & df["bdong"].notna()].copy()
+    multi["no_elev"] = multi["elevators"] == 0
+    multi["use"] = multi["주용도코드명"].map(BUILDING_USE_GROUPS).fillna("기타")
+
+    bdongs = []
+    for name, g in multi.groupby("bdong"):
+        noelev = g[g["no_elev"]]
+        bdongs.append({
+            "name": name,
+            "total": int(len(g)),
+            "no_elev": int(len(noelev)),
+            "pct": round(100 * len(noelev) / len(g), 1),
+            "uses": {u: int(c) for u, c in noelev["use"].value_counts().items()},
+        })
+    bdongs.sort(key=lambda b: -b["pct"])
+    return {
+        "meta": {
+            "total_multi": int(len(multi)),
+            "total_noelev": int(multi["no_elev"].sum()),
+            "pct": round(100 * multi["no_elev"].mean(), 1),
+            "noelev_nursing": int(((multi["use"] == "노유자시설") & multi["no_elev"]).sum()),
+        },
+        "bdongs": bdongs,
+        # 법정동 → covered 행정동, for narrative cross-links to the gap map
+        "hjd_map": {
+            "반송동": ["반송1동", "반송2동"], "반여동": ["반여1동", "반여2동", "반여3동", "반여4동"],
+            "우동": ["우1동", "우2동", "우3동"], "중동": ["중1동", "중2동"],
+            "좌동": ["좌1동", "좌2동", "좌3동", "좌4동"], "재송동": ["재송1동", "재송2동"],
+            "송정동": ["송정동"], "석대동": ["반송1동"],
+        },
+    }
+
+
 # ---------------------------------------------------------------- builders
-def build(trips, fac, bf, rest, boundaries):
+def build(trips, fac, bf, rest, boundaries, disabled, gu_disabled, population):
     dongs = sorted(trips["dong"].dropna().unique())
 
     # --- per-dong aggregates
@@ -197,6 +308,21 @@ def build(trips, fac, bf, rest, boundaries):
     sub = pd.DataFrame(sub)
     t["deficit_types"] = [list(sub.loc[d].sort_values(ascending=False).index[:2]) for d in t.index]
 
+    # --- latent (hidden) demand: files 08+09 vs expressed trip demand
+    t["disabled"] = pd.Series({d: disabled.get(d, {}).get("disabled", 0) for d in t.index})
+    t["disabled_severe"] = pd.Series({d: disabled.get(d, {}).get("disabled_severe", 0) for d in t.index})
+    t["disabled_65p"] = pd.Series({d: disabled.get(d, {}).get("disabled_65p", 0) for d in t.index})
+    t["population"] = pd.Series({d: population.get(d, {}).get("population", 0) for d in t.index})
+    t["pop_65p"] = pd.Series({d: population.get(d, {}).get("pop_65p", 0) for d in t.index})
+    t["elderly_share"] = (t["pop_65p"] / t["population"].replace(0, 1)).round(3)
+    t["disabled_per_1k"] = (1000 * t["disabled"] / t["population"].replace(0, 1)).round(1)
+    # 수요 발현율: destination-based proxy (trips land where people go, not live)
+    t["demand_rate"] = (t["wc_trips"] / t["disabled"].replace(0, 1)).round(2)
+    t["latent_z"] = (
+        zscore(t["disabled_per_1k"]) + zscore(t["elderly_share"]) - zscore(t["demand_rate"])
+    ).round(2)
+    t["latent_rank"] = t["latent_z"].rank(ascending=False).astype(int)
+
     # centers: mean of trip destinations (fallback: facility mean)
     centers = trips.groupby("dong")[["lat", "lon"]].mean().round(5)
 
@@ -207,6 +333,12 @@ def build(trips, fac, bf, rest, boundaries):
         summary = (f"{name}은(는) 수요 {drank}위({r['trips']:,}건, 휠체어 {r['wc_share']*100:.0f}%)"
                    f"이나 편의시설 {r['supply_total']}개 — 시설 1개당 {r['trips_per_infra']}건. "
                    f"우선 부족: {deficits_ko}.")
+        lrank = int(r["latent_rank"])
+        latent_summary = (
+            f"{name}은(는) 등록장애인 {int(r['disabled']):,}명(인구 1천명당 {r['disabled_per_1k']}명), "
+            f"65세 이상 {r['elderly_share']*100:.0f}%지만 장애인 1인당 휠체어 이동은 연 {r['demand_rate']}건 — "
+            f"숨은수요 {lrank}위. 수요가 낮은 게 아니라 발현되지 못하고 있습니다."
+        )
         dong_rows.append({
             "name": name,
             "center": [float(centers.loc[name, "lat"]), float(centers.loc[name, "lon"])],
@@ -221,6 +353,15 @@ def build(trips, fac, bf, rest, boundaries):
             "demand_rank": drank,
             "quadrant": r["quadrant"], "deficit_types": r["deficit_types"],
             "summary_ko": summary,
+            # hidden-demand block (files 08+09)
+            "disabled": int(r["disabled"]), "disabled_severe": int(r["disabled_severe"]),
+            "disabled_65p": int(r["disabled_65p"]),
+            "population": int(r["population"]), "pop_65p": int(r["pop_65p"]),
+            "elderly_share": float(r["elderly_share"]),
+            "disabled_per_1k": float(r["disabled_per_1k"]),
+            "demand_rate": float(r["demand_rate"]),
+            "latent_z": float(r["latent_z"]), "latent_rank": lrank,
+            "latent_summary_ko": latent_summary,
         })
 
     kpi = {
@@ -229,6 +370,12 @@ def build(trips, fac, bf, rest, boundaries):
         "cancelled": int(trips["cancelled"].sum()),
         "bf_coverage_pct": round(100 * len(bf) / len(rest), 1),
         "charging_stations": int((fac["type"] == "charging").sum()),
+        "total_disabled": int(gu_disabled["disabled"]) if gu_disabled else 0,
+        "total_disabled_severe": int(gu_disabled["disabled_severe"]) if gu_disabled else 0,
+        "disabled_65p_share": round(gu_disabled["disabled_65p"] / gu_disabled["disabled"], 3)
+        if gu_disabled and gu_disabled["disabled"] else 0,
+        "total_population": int(t["population"].sum()),
+        "elderly_share": round(float(t["pop_65p"].sum() / max(t["population"].sum(), 1)), 3),
     }
     dong_summary = {
         "meta": {
@@ -346,9 +493,14 @@ def main():
     bf = load_bf_stores()
     rest = load_restaurants()
 
-    outputs = build(trips, fac, bf, rest, boundaries)
-    names = ["dong_summary.json", "grid_demand.json", "facilities.json", "hourly.json", "survey_priority.json"]
-    for name, obj in zip(names, outputs):
+    disabled, gu_disabled = load_disabled()
+    population = load_population()
+    building_access = load_buildings()
+
+    outputs = build(trips, fac, bf, rest, boundaries, disabled, gu_disabled, population)
+    names = ["dong_summary.json", "grid_demand.json", "facilities.json", "hourly.json",
+             "survey_priority.json", "building_access.json"]
+    for name, obj in zip(names, list(outputs) + [building_access]):
         p = OUT / name
         p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"wrote {p} ({p.stat().st_size // 1024} KB)")

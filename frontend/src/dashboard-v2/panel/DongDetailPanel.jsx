@@ -50,6 +50,9 @@ export default function DongDetailPanel() {
           ["편의시설", `${num(d.supply_total)}개`, `갭 ${d.gap_rank}위`],
           ["음식점", `${num(d.restaurants)}곳`, "상권 기준"],
           ["무장애 정보", pct(d.bf_coverage, 1), `${d.facilities.bf_store}곳 확인`],
+          ["등록장애인", `${num(d.disabled)}명`, `1천명당 ${d.disabled_per_1k}명`],
+          ["65세 이상", pct(d.elderly_share), `주민 ${num(d.population)}명 중`],
+          ["숨은수요", `${d.latent_rank}위`, `1인당 ${d.demand_rate}건/년`],
         ].map(([label, value, sub]) => (
           <div key={label} className="dbv2-card px-2 py-2.5">
             <div className="text-[10px] text-[var(--ab-muted)]">{label}</div>

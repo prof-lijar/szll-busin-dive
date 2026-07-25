@@ -3,6 +3,7 @@ import { createContext, useContext, useMemo, useState } from "react"
 const DashboardContext = createContext(null)
 
 export function DashboardProvider({ data, children }) {
+  const [view, setView] = useState("map") // map | latent | building  (left nav)
   const [selectedDong, setSelectedDong] = useState(null) // dong name or null
   const [tab, setTab] = useState("ranking") // detail | ranking | survey | matrix
   const [layers, setLayers] = useState({
@@ -36,6 +37,8 @@ export function DashboardProvider({ data, children }) {
         setSelectedDong(name)
         if (name) setTab("detail")
       },
+      view,
+      setView,
       tab,
       setTab,
       layers,
@@ -48,7 +51,7 @@ export function DashboardProvider({ data, children }) {
       showChargerRadius,
       setShowChargerRadius,
     }),
-    [data, dongByName, selectedDong, tab, layers, viewMode, overlay, showChargerRadius],
+    [data, dongByName, view, selectedDong, tab, layers, viewMode, overlay, showChargerRadius],
   )
 
   return <DashboardContext.Provider value={value}>{children}</DashboardContext.Provider>

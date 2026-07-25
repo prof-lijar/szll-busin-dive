@@ -1,10 +1,32 @@
 import "./dashboard-v2.css"
 import useDashboardData from "./hooks/useDashboardData"
-import { DashboardProvider } from "./state/DashboardContext"
+import { DashboardProvider, useDashboard } from "./state/DashboardContext"
 import Header from "./components/Header"
 import KpiStrip from "./components/KpiStrip"
+import SideNav from "./components/SideNav"
 import MapView from "./map/MapView"
 import RightRail from "./panel/RightRail"
+import LatentView from "./views/LatentView"
+import BuildingView from "./views/BuildingView"
+
+function Body() {
+  const { view } = useDashboard()
+  return (
+    <div className="flex flex-1 min-h-0">
+      <SideNav />
+      {view === "map" && (
+        <>
+          <main className="relative flex-1 min-w-0 p-3">
+            <MapView />
+          </main>
+          <RightRail />
+        </>
+      )}
+      {view === "latent" && <LatentView />}
+      {view === "building" && <BuildingView />}
+    </div>
+  )
+}
 
 export default function DashboardV2() {
   const { data, loading, error } = useDashboardData()
@@ -37,12 +59,7 @@ export default function DashboardV2() {
     <DashboardProvider data={data}>
       <div className="dbv2 flex h-screen flex-col">
         <Header />
-        <div className="flex flex-1 min-h-0">
-          <main className="relative flex-1 min-w-0 p-3">
-            <MapView />
-          </main>
-          <RightRail />
-        </div>
+        <Body />
         <KpiStrip />
       </div>
     </DashboardProvider>
