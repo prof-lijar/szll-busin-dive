@@ -29,12 +29,21 @@ export default function MainLayout({
   onToggleBucketList,
   savedPlans = [],
   onDeleteSavedPlan,
-  onLoadPlan
+  onLoadPlan,
+  onClearActivePlan
 }) {
   const { path, navigate } = useRouter()
   const [showDrawer, setShowDrawer] = useState(false)
   const [showSavedPlansDrawer, setShowSavedPlansDrawer] = useState(false)
   const [selectedLanguage, setSelectedLanguage] = useState("EN")
+
+  const handleNavClick = (route) => {
+    if (route === "/main/planner") {
+      localStorage.removeItem("szll_active_plan")
+      if (onClearActivePlan) onClearActivePlan()
+    }
+    navigate(route)
+  }
 
   // shortLabel keeps the 5-item bottom tab bar from overflowing at 320-375px
   const navItems = [
@@ -88,7 +97,7 @@ export default function MainLayout({
             return (
               <button
                 key={tab.id}
-                onClick={() => navigate(tab.route)}
+                onClick={() => handleNavClick(tab.route)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl border-none font-extrabold text-xs cursor-pointer transition-all ${
                   active
                     ? "bg-white text-blue-600 shadow-sm"
@@ -199,7 +208,7 @@ export default function MainLayout({
       {/* MOBILE STICKY BOTTOM TAB BAR */}
       <nav
         aria-label="Main navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 flex items-stretch shadow-lg z-[100] backdrop-blur-md pt-2 px-1 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 flex items-center justify-around shadow-lg z-[100] backdrop-blur-md py-2 px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
       >
         {navItems.map((tab) => {
           const IconComp = tab.icon
@@ -207,24 +216,22 @@ export default function MainLayout({
           return (
             <button
               key={tab.id}
-              onClick={() => navigate(tab.route)}
+              onClick={() => handleNavClick(tab.route)}
               aria-current={active ? "page" : undefined}
               aria-label={tab.label}
-              className="flex-1 min-w-0 bg-none border-none cursor-pointer flex flex-col items-center justify-end gap-1 px-0.5 py-1 min-h-[44px] relative focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded-xl"
+              className="flex-1 min-w-0 bg-none border-none cursor-pointer flex flex-col items-center justify-center gap-1 py-1 relative rounded-xl transition-all"
             >
-              {tab.id === "planner" ? (
-                <div className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-md bg-gradient-to-tr from-blue-600 to-teal-500 text-white -mt-5 border-2 border-white flex-shrink-0">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
-              ) : (
-                <IconComp className={`w-5 h-5 flex-shrink-0 ${active ? "text-blue-600" : "text-slate-400"}`} />
-              )}
+              <IconComp className={`w-5 h-5 shrink-0 transition-transform ${active ? "text-blue-600 scale-110" : "text-slate-400"}`} />
               <span
-                className="text-[10px] leading-tight font-bold tracking-tight transition-colors mt-0.5 w-full truncate text-center"
-                style={{ color: active ? "#1A6FEB" : "#64748B" }}
+                className={`text-[10.5px] leading-none font-bold tracking-tight transition-colors truncate text-center ${
+                  active ? "text-blue-600 font-extrabold" : "text-slate-500"
+                }`}
               >
                 {tab.shortLabel}
               </span>
+              {active && (
+                <span className="w-1 h-1 rounded-full bg-blue-600 absolute bottom-0.5" />
+              )}
             </button>
           )
         })}

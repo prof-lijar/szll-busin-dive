@@ -565,6 +565,8 @@ export default function MainPage() {
         <CommunityView
           initialFeed={initialFeed}
           themeColor={themeColor}
+          places={places}
+          savedPlans={savedPlans}
         />
       )
     }
@@ -609,6 +611,7 @@ export default function MainPage() {
       savedPlans={savedPlans}
       onDeleteSavedPlan={handleDeleteSavedPlan}
       onLoadPlan={handleLoadSavedPlan}
+      onClearActivePlan={() => setActiveSavedPlan(null)}
     >
       {renderViewContent()}
     </MainLayout>
