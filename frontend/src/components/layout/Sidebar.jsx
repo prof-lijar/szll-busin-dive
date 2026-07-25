@@ -37,7 +37,7 @@ export default function Sidebar({
 }
 
 function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) {
-  const { t } = useLocale()
+  const { locale, setLocale, t } = useLocale()
   const nav = [
     {
       section: t.nav.ops,
@@ -161,11 +161,48 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
       </nav>
 
       <div
-        className={`border-t border-white/10 text-[11px] text-white/45 transition-opacity duration-150 ${
-          collapsed ? "h-0 overflow-hidden p-0 opacity-0" : "px-4 py-3 opacity-100"
+        className={`border-t border-white/10 transition-opacity duration-150 ${
+          collapsed ? "px-1 py-2" : "px-3 py-3"
         }`}
       >
-        {t.brandSubtitle}
+        <div
+          className={`inline-flex w-full overflow-hidden rounded-lg border border-white/15 bg-white/5 ${
+            collapsed ? "flex-col" : ""
+          }`}
+          role="group"
+          aria-label="Language"
+          title="KO / EN"
+        >
+          <button
+            type="button"
+            onClick={() => setLocale("ko")}
+            className={`${collapsed ? "px-1 py-1.5 text-[10px]" : "flex-1 px-2.5 py-1.5 text-xs"} font-bold transition ${
+              locale === "ko"
+                ? "bg-white/20 text-white"
+                : "text-white/65 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            KO
+          </button>
+          <button
+            type="button"
+            onClick={() => setLocale("en")}
+            className={`${collapsed ? "px-1 py-1.5 text-[10px]" : "flex-1 px-2.5 py-1.5 text-xs"} font-bold transition ${
+              locale === "en"
+                ? "bg-white/20 text-white"
+                : "text-white/65 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            EN
+          </button>
+        </div>
+        <p
+          className={`mt-2 text-[11px] text-white/45 transition-opacity duration-150 ${
+            collapsed ? "hidden" : "block"
+          }`}
+        >
+          {t.brandSubtitle}
+        </p>
       </div>
     </>
   )

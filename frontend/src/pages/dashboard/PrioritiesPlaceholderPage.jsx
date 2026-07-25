@@ -7,7 +7,7 @@ export default function PrioritiesPlaceholderPage() {
   const p = t.prioritiesPage
 
   return (
-    <AdminLayout title={p.title} subtitle={p.subtitle}>
+    <AdminLayout>
       <div className="panel mx-auto max-w-2xl rounded-2xl p-8 text-center shadow-sm">
         <p className="font-display text-2xl font-bold text-[var(--color-ink)]">{p.heading}</p>
         <p className="mt-3 text-sm text-[var(--color-ink-soft)]">{p.body}</p>

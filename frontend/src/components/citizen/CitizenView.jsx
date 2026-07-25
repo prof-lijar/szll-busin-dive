@@ -119,8 +119,8 @@ export default function CitizenView() {
   }
 
   return (
-    <div className="flex h-full flex-col gap-4">
-      <section className="panel rounded-2xl p-4 shadow-sm sm:p-5">
+    <div className="flex h-full min-h-full flex-col">
+      <section className="shrink-0 border-b border-[var(--color-line)] bg-white px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
@@ -202,68 +202,70 @@ export default function CitizenView() {
         </div>
       </section>
 
-      <BusanMap
-        className="h-[min(58vh,620px)] w-full"
-        places={mapPlaces}
-        selectedId={selectedId}
-        onSelectPlace={selectPlace}
-        focus={mapFocus}
-      />
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <BusanMap
+          className="h-[min(58vh,620px)] w-full !rounded-none sm:!rounded-2xl"
+          places={mapPlaces}
+          selectedId={selectedId}
+          onSelectPlace={selectPlace}
+          focus={mapFocus}
+        />
 
-      {selected ? (
-        <article className="panel rounded-2xl p-5 shadow-sm">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                {c.selectedPlace} ·{" "}
-                {enumLabel(t, "region", selected.regionId, getRegion(selected.regionId)?.name)}
-              </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
-                {selected.name}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{selected.address}</p>
-              <p className="text-xs text-[var(--color-ink-soft)]">
-                {enumLabel(t, "category", selected.category, selected.category)}
-                {selected.hours && selected.hours !== "—"
-                  ? ` · ${formatMessage(t.common.hours, { hours: selected.hours })}`
-                  : null}
-              </p>
+        {selected ? (
+          <article className="panel rounded-2xl p-5 shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
+                  {c.selectedPlace} ·{" "}
+                  {enumLabel(t, "region", selected.regionId, getRegion(selected.regionId)?.name)}
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
+                  {selected.name}
+                </h3>
+                <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{selected.address}</p>
+                <p className="text-xs text-[var(--color-ink-soft)]">
+                  {enumLabel(t, "category", selected.category, selected.category)}
+                  {selected.hours && selected.hours !== "—"
+                    ? ` · ${formatMessage(t.common.hours, { hours: selected.hours })}`
+                    : null}
+                </p>
+              </div>
+              <StatusBadge status={selected.status} />
             </div>
-            <StatusBadge status={selected.status} />
-          </div>
 
-          <ul className="mt-4 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white/80 px-3">
-            {FACILITY_NEEDS.map((f) => (
-              <li key={f.id} className="flex items-center justify-between py-2.5 text-sm">
-                <span className="text-[var(--color-ink-soft)]">
-                  {enumLabel(t, "facilityNeed", f.id, f.label)}
-                </span>
-                <StatusBadge status={selected.facilities?.[f.id] ?? "UNKNOWN"} size="sm" />
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-4 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white/80 px-3">
+              {FACILITY_NEEDS.map((f) => (
+                <li key={f.id} className="flex items-center justify-between py-2.5 text-sm">
+                  <span className="text-[var(--color-ink-soft)]">
+                    {enumLabel(t, "facilityNeed", f.id, f.label)}
+                  </span>
+                  <StatusBadge status={selected.facilities?.[f.id] ?? "UNKNOWN"} size="sm" />
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-sm">
-            <div className="rounded-xl bg-[var(--color-sea-deep)] px-3 py-3 text-white">
-              <p className="text-[10px] text-white/70">{c.demandLabel}</p>
-              <p className="font-num text-xl font-bold">{selected.duribalDemand ?? "—"}</p>
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-sm">
+              <div className="rounded-xl bg-[var(--color-sea-deep)] px-3 py-3 text-white">
+                <p className="text-[10px] text-white/70">{c.demandLabel}</p>
+                <p className="font-num text-xl font-bold">{selected.duribalDemand ?? "—"}</p>
+              </div>
+              <div className="rounded-xl bg-[var(--color-sand)] px-3 py-3">
+                <p className="text-[10px] text-[var(--color-ink-soft)]">{c.walkLabel}</p>
+                <p className="font-num text-xl font-bold text-[var(--color-ink)]">
+                  {selected.duribalWalkMin ?? "—"}
+                  {selected.duribalWalkMin != null ? c.walkUnit : ""}
+                </p>
+              </div>
             </div>
-            <div className="rounded-xl bg-[var(--color-sand)] px-3 py-3">
-              <p className="text-[10px] text-[var(--color-ink-soft)]">{c.walkLabel}</p>
-              <p className="font-num text-xl font-bold text-[var(--color-ink)]">
-                {selected.duribalWalkMin ?? "—"}
-                {selected.duribalWalkMin != null ? c.walkUnit : ""}
-              </p>
-            </div>
-          </div>
 
-          <p className="mt-3 text-xs leading-relaxed text-[var(--color-ink-soft)]">{selected.note}</p>
-        </article>
-      ) : (
-        <article className="panel rounded-2xl px-5 py-6 text-sm text-[var(--color-ink-soft)] shadow-sm">
-          {c.pickPlace}
-        </article>
-      )}
+            <p className="mt-3 text-xs leading-relaxed text-[var(--color-ink-soft)]">{selected.note}</p>
+          </article>
+        ) : (
+          <article className="panel rounded-2xl px-5 py-6 text-sm text-[var(--color-ink-soft)] shadow-sm">
+            {c.pickPlace}
+          </article>
+        )}
+      </div>
     </div>
   )
 }

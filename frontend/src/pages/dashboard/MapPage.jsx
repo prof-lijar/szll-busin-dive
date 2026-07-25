@@ -6,7 +6,7 @@ import CellDetailPanel from "../../components/dashboard/map/CellDetailPanel"
 import CellList from "../../components/dashboard/map/CellList"
 import { MAP_GRID_META } from "../../data/mapGridMock"
 import { fetchGapMapCells, requestFieldVerification } from "../../api/mapGridApi"
-import { enumLabel, formatMessage, useLocale } from "../../i18n/LocaleContext"
+import { formatMessage, useLocale } from "../../i18n/LocaleContext"
 
 const initialFilters = {
   region: "songjeong",
@@ -72,20 +72,8 @@ export default function MapPage() {
     window.setTimeout(() => setVerifyMsg(""), 2800)
   }
 
-  const regionLabel =
-    meta.regionId === "songjeong"
-      ? t.mapPage.regionSongjeong
-      : enumLabel(t, "region", meta.regionId, t.mapPage.regionSongjeong)
-
   return (
-    <AdminLayout
-      title={t.mapPage.title}
-      subtitle={formatMessage(t.mapPage.subtitle, {
-        region: regionLabel,
-        grid: meta.gridSizeM ?? 250,
-        version: meta.dataVersion ?? "-",
-      })}
-    >
+    <AdminLayout>
       <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
         <MapFilters filters={filters} onChange={setFilters} periodLabel={periodLabel} />
 
