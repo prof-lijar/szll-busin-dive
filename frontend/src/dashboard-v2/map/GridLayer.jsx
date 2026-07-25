@@ -13,14 +13,40 @@ export default function GridLayer() {
   const { data, dongByName, overlay } = useDashboard()
   const fallback = !data.boundaries // grid pseudo-choropleth mode
 
+  const isGap = typeof overlay === "object" ? !!overlay.gap : overlay === "gap"
+  const isCancel = typeof overlay === "object" ? !!overlay.cancel : overlay === "cancel"
+
+  const { minGap, maxGap, minCancel, maxCancel } = useMemo(() => {
+    const dongs = data.summary.dongs
+    const gapVals = dongs.map((d) => d.gap_z)
+    const cancelVals = dongs.map((d) => d.cancel_rate)
+    return {
+      minGap: Math.min(...gapVals),
+      maxGap: Math.max(...gapVals),
+      minCancel: Math.min(...cancelVals),
+      maxCancel: Math.max(...cancelVals),
+    }
+  }, [data])
+
+  const getValue = (d) => {
+    if (isGap && isCancel) {
+      const normGap = (d.gap_z - minGap) / (maxGap - minGap || 1)
+      const normCancel = (d.cancel_rate - minCancel) / (maxCancel - minCancel || 1)
+      return (normGap + normCancel) / 2
+    }
+    if (isGap) return d.gap_z
+    if (isCancel) return d.cancel_rate
+    return 0
+  }
+
   const cells = data.grid.features
 
   const bins = useMemo(() => {
     const vals = fallback
-      ? data.summary.dongs.map((d) => (overlay === "gap" ? d.gap_z : d.cancel_rate))
+      ? data.summary.dongs.map(getValue)
       : cells.map((f) => f.properties.trips)
     return makeBins(vals, GAP_RAMP)
-  }, [cells, fallback, data, overlay])
+  }, [cells, fallback, data, isGap, isCancel, minGap, maxGap, minCancel, maxCancel])
 
   return (
     <>
@@ -34,7 +60,7 @@ export default function GridLayer() {
         let v
         if (fallback) {
           const d = dongByName[p.dong]
-          v = d ? (overlay === "gap" ? d.gap_z : d.cancel_rate) : 0
+          v = d ? getValue(d) : 0
         } else {
           v = p.trips
         }

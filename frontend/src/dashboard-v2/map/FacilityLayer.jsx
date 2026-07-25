@@ -8,6 +8,7 @@ export default function FacilityLayer() {
   const { data, layers } = useDashboard()
 
   const visible = data.facilities.features.filter((f) => layers[f.properties.type])
+  const attractionsVisible = layers.attractions && data.attractions?.items
 
   return (
     <>
@@ -34,6 +35,50 @@ export default function FacilityLayer() {
           </CircleMarker>
         )
       })}
+
+      {attractionsVisible &&
+        data.attractions.items.map((item) => {
+          if (!item.lat || !item.lng) return null
+          const displayTitle = item.title.replace(/\s*\([^)]*(?:한|영|중|일|간|번)[^)]*\)/g, "").trim()
+          return (
+            <CircleMarker
+              key={`attraction-${item.id}`}
+              center={[item.lat, item.lng]}
+              radius={6.5}
+              pathOptions={{
+                fillColor: FACILITY_COLORS.attractions,
+                fillOpacity: 0.9,
+                color: "#ffffff",
+                weight: 1.5,
+              }}
+            >
+              <Tooltip sticky>
+                <div className="max-w-[220px] p-0.5 space-y-1">
+                  <div className="font-bold text-[13px] text-[var(--ab-ink)] flex items-center gap-1">
+                    <span>🏛️</span> {displayTitle}
+                  </div>
+                  <div className="text-[11px] text-[var(--ab-muted)]">
+                    {item.district} · {item.place || item.address}
+                  </div>
+                  {item.subtitle && (
+                    <div className="text-[10px] text-[var(--ab-body)] italic">
+                      "{item.subtitle}"
+                    </div>
+                  )}
+                  {item.accessibility?.raw ? (
+                    <div className="text-[10px] text-[#00a699] font-medium border-t border-[var(--ab-hairline-soft)] pt-1 flex items-center gap-1">
+                      <span>♿</span> {item.accessibility.raw}
+                    </div>
+                  ) : (
+                    <div className="text-[10px] text-[#ff385c] font-medium border-t border-[var(--ab-hairline-soft)] pt-1 flex items-center gap-1">
+                      <span>❌</span> Not Available
+                    </div>
+                  )}
+                </div>
+              </Tooltip>
+            </CircleMarker>
+          )
+        })}
     </>
   )
 }

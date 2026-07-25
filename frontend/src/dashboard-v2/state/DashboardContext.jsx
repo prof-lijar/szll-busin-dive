@@ -6,6 +6,7 @@ export function DashboardProvider({ data, children }) {
   const [selectedDong, setSelectedDong] = useState(null) // dong name or null
   const [tab, setTab] = useState("ranking") // detail | ranking | survey | matrix
   const [layers, setLayers] = useState({
+    attractions: false,
     toilet: false,
     parking: false,
     charging: false,
@@ -13,8 +14,12 @@ export function DashboardProvider({ data, children }) {
     bf_store: false,
   })
   const [viewMode, setViewMode] = useState("dong") // dong | grid
-  const [overlay, setOverlay] = useState("gap") // gap | cancel  (F7)
+  const [overlay, setOverlay] = useState({ gap: true, cancel: false }) // { gap: boolean, cancel: boolean }
   const [showChargerRadius, setShowChargerRadius] = useState(false) // F9
+
+  const toggleOverlay = (key) => {
+    setOverlay((prev) => (typeof prev === "object" && prev !== null ? { ...prev, [key]: !prev[key] } : { gap: key === "gap", cancel: key === "cancel" }))
+  }
 
   const dongByName = useMemo(() => {
     const m = {}
@@ -39,6 +44,7 @@ export function DashboardProvider({ data, children }) {
       setViewMode,
       overlay,
       setOverlay,
+      toggleOverlay,
       showChargerRadius,
       setShowChargerRadius,
     }),

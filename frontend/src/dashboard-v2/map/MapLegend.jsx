@@ -7,10 +7,24 @@ export default function MapLegend() {
   const { overlay, layers, viewMode } = useDashboard()
   const activeTypes = Object.keys(layers).filter((k) => layers[k])
 
+  const isGap = typeof overlay === "object" ? !!overlay.gap : overlay === "gap"
+  const isCancel = typeof overlay === "object" ? !!overlay.cancel : overlay === "cancel"
+
+  const title =
+    viewMode === "grid"
+      ? "격자 수요 밀도"
+      : isGap && isCancel
+      ? "갭 지수 + 취소율 (복합 사각지대)"
+      : isGap
+      ? OVERLAY_KO.gap
+      : isCancel
+      ? OVERLAY_KO.cancel
+      : "행정동 지도 (지표 미선택)"
+
   return (
     <div className="dbv2-card absolute bottom-4 left-4 z-[500] px-3.5 py-3 shadow-lg bg-white/95">
       <div className="text-[11px] font-semibold text-[var(--ab-ink)] mb-1.5">
-        {viewMode === "grid" ? "격자 수요 밀도" : OVERLAY_KO[overlay]}
+        {title}
       </div>
       <div className="flex items-center gap-0">
         {GAP_RAMP.map((c) => (

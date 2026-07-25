@@ -10,6 +10,9 @@ export default function LayerToggles() {
   for (const f of data.facilities.features) {
     counts[f.properties.type] = (counts[f.properties.type] || 0) + 1
   }
+  if (data.attractions?.items) {
+    counts.attractions = data.attractions.total_count || data.attractions.items.length
+  }
 
   return (
     <div className="absolute top-4 left-4 z-[500] flex flex-wrap gap-1.5 max-w-[70%]">

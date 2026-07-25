@@ -5,6 +5,7 @@ export const num = (n) => fmt.format(Math.round(n))
 export const pct = (x, digits = 0) => `${(x * 100).toFixed(digits)}%`
 
 export const FACILITY_KO = {
+  attractions: "관광지",
   toilet: "장애인 화장실",
   parking: "장애인 주차장",
   charging: "휠체어 충전소",
