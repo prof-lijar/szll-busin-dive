@@ -9,12 +9,12 @@ import {
 import BusanMap from "../map/BusanMap"
 import StatusBadge from "../ui/StatusBadge"
 import FacilityFilterDropdown from "./FacilityFilterDropdown"
+import RegionDropdown from "./RegionDropdown"
 import { fetchMapPlaces } from "../../api/placesApi"
 import {
   FACILITY_NEEDS,
   MAP_LAYERS,
   PLACES,
-  REGIONS,
   filterPlaces,
   getRegion,
 } from "../../data/mockData"
@@ -38,7 +38,7 @@ const DEFAULT_LAYERS = MAP_LAYERS.map((l) => l.id)
 export default function CitizenView() {
   const { locale, t } = useLocale()
   const c = t.citizenPage
-  const [regionId, setRegionId] = useState("all")
+  const [regionId, setRegionId] = useState("haeundae")
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
   const [selectedId, setSelectedId] = useState(null)
   const [panelOpen, setPanelOpen] = useState(true)
@@ -94,14 +94,6 @@ export default function CitizenView() {
     [c.layers],
   )
 
-  const mapFocus = useMemo(() => {
-    if (selectedRaw) return { lat: selectedRaw.lat, lng: selectedRaw.lng, zoom: 14 }
-    if (mapPlaces.length === 0) return null
-    const lat = mapPlaces.reduce((s, p) => s + p.lat, 0) / mapPlaces.length
-    const lng = mapPlaces.reduce((s, p) => s + p.lng, 0) / mapPlaces.length
-    return { lat, lng, zoom: regionId === "all" ? 12 : 13 }
-  }, [selectedRaw, mapPlaces, regionId])
-
   function selectRegion(id) {
     setRegionId(id)
     setSelectedId(null)
@@ -119,98 +111,67 @@ export default function CitizenView() {
         places={mapPlaces}
         selectedId={selectedId}
         onSelectPlace={selectPlace}
-        focus={mapFocus}
         scrollWheelZoom
         showLegend={false}
         layoutKey={panelOpen ? "open" : "closed"}
+        padRight={panelOpen ? 352 : 0}
       />
 
-      {/* 지도 안 위쪽 필터 */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[650] p-3 sm:p-4">
         <div
-          className={`pointer-events-auto max-w-full rounded-xl border border-white/50 bg-white/80 px-3 py-3 shadow-md backdrop-blur-md sm:px-4 ${
+          className={`pointer-events-auto flex max-w-full flex-wrap items-center gap-2 ${
             panelOpen ? "sm:mr-[22rem]" : ""
           }`}
         >
+          <div className="flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-white/60 bg-white/95 p-1.5 shadow-md backdrop-blur-sm">
+            <RegionDropdown value={regionId} onChange={selectRegion} />
+
+            <span className="mx-0.5 text-[10px] text-[var(--color-ink-soft)]/50" aria-hidden>
+              |
+            </span>
+
+            {MAP_LAYERS.map((layer) => {
+              const Icon = LAYER_ICONS[layer.id]
+              const label = layerLabels[layer.id]
+              const count = layerCounts[layer.id] ?? 0
+              return (
+                <div
+                  key={layer.id}
+                  title={`${label} ${count}`}
+                  className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs text-[var(--color-ink)]"
+                >
+                  <Icon
+                    className="size-3.5 shrink-0 text-[var(--color-ink-soft)]"
+                    strokeWidth={2.2}
+                    aria-hidden
+                  />
+                  <span className="font-medium text-[var(--color-ink-soft)]">{label}</span>
+                  <span className="font-num font-bold">{count}</span>
+                </div>
+              )
+            })}
+
+            <span className="mx-0.5 text-[10px] text-[var(--color-ink-soft)]/50" aria-hidden>
+              |
+            </span>
+
+            <FacilityFilterDropdown
+              className="shrink-0"
+              layers={layers}
+              onChange={setLayers}
+              labels={layerLabels}
+              allLabel={c.regionAll}
+            />
+          </div>
+
           {loadState === "loading" || loadState === "mock" ? (
-            <p className="mb-2 text-[11px] text-[var(--color-ink-soft)]">
+            <p className="rounded-lg bg-black/45 px-2.5 py-1.5 text-[10px] leading-snug text-white/95 shadow-sm sm:text-[11px]">
               {loadState === "loading" ? "데이터 불러오는 중…" : "API 연결 전 · mock"}
             </p>
           ) : null}
-
-          <div>
-            <p className="mb-1 text-[10px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-              {c.regionLabel}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => selectRegion("all")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                  regionId === "all"
-                    ? "bg-[var(--color-sea)] text-white"
-                    : "bg-white/95 text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
-                }`}
-              >
-                {c.regionAll}
-              </button>
-              {REGIONS.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => selectRegion(r.id)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    regionId === r.id
-                      ? "bg-[var(--color-sea)] text-white"
-                      : "bg-white/95 text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
-                  }`}
-                >
-                  {enumLabel(t, "region", r.id, r.name)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-2.5">
-            <p className="mb-1 text-[10px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-              {c.facilityStatsLabel ?? "시설"}
-            </p>
-            <div className="flex items-center gap-2">
-              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-                {MAP_LAYERS.map((layer) => {
-                  const Icon = LAYER_ICONS[layer.id]
-                  const label = layerLabels[layer.id]
-                  const count = layerCounts[layer.id] ?? 0
-                  return (
-                    <div
-                      key={layer.id}
-                      title={`${label} ${count}`}
-                      className="inline-flex items-center gap-1 text-[var(--color-ink)]"
-                    >
-                      <Icon
-                        className="size-3.5 shrink-0 text-[var(--color-ink-soft)]"
-                        strokeWidth={2.2}
-                        aria-hidden
-                      />
-                      <span className="text-[11px] text-[var(--color-ink-soft)]">{label}</span>
-                      <span className="font-num text-xs font-bold">{count}</span>
-                    </div>
-                  )
-                })}
-              </div>
-              <FacilityFilterDropdown
-                className="shrink-0"
-                layers={layers}
-                onChange={setLayers}
-                labels={layerLabels}
-                allLabel={c.regionAll}
-              />
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* 접힌 상태: 오른쪽 탭 */}
       {!panelOpen ? (
         <button
           type="button"
@@ -225,7 +186,6 @@ export default function CitizenView() {
         </button>
       ) : null}
 
-      {/* 오른쪽 상세 패널 */}
       <aside
         className={`absolute inset-y-0 right-0 z-[660] flex w-[min(100%,22rem)] flex-col border-l border-[var(--color-line)] bg-white/95 shadow-xl backdrop-blur-md transition-transform duration-300 ease-out sm:w-[22rem] ${
           panelOpen ? "translate-x-0" : "translate-x-full"

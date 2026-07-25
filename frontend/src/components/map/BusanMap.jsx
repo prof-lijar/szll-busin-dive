@@ -24,12 +24,76 @@ function markerIcon(type, selected) {
   })
 }
 
-function MapFocus({ center, zoom }) {
+/** 대략 거리(m) — 부산 스케일용 평면 근사 */
+function approxDistM(a, b) {
+  const dy = (a.lat - b.lat) * 111_320
+  const dx = (a.lng - b.lng) * 91_000
+  return Math.hypot(dx, dy)
+}
+
+/** 데이터가 가장 몰린 지점 (이웃 수 기준) */
+function densestCenter(places, radiusM = 700) {
+  if (!places?.length) return null
+  if (places.length === 1) return { lat: places[0].lat, lng: places[0].lng }
+
+  let bestIdx = 0
+  let bestCount = -1
+  for (let i = 0; i < places.length; i++) {
+    let count = 0
+    const p = places[i]
+    for (let j = 0; j < places.length; j++) {
+      if (approxDistM(p, places[j]) <= radiusM) count += 1
+    }
+    if (count > bestCount) {
+      bestCount = count
+      bestIdx = i
+    }
+  }
+
+  const hub = places[bestIdx]
+  return { lat: hub.lat, lng: hub.lng }
+}
+
+/** 오른쪽 패널을 가리면, 보이는 영역 중앙에 오도록 중심을 보정 */
+function centerForVisibleArea(map, latlng, zoom, padRight = 0) {
+  if (!padRight) return L.latLng(latlng.lat, latlng.lng)
+  const projected = map.project([latlng.lat, latlng.lng], zoom)
+  return map.unproject(projected.add([padRight / 2, 0]), zoom)
+}
+
+/** 선택된 장소로만 flyTo */
+function MapFocus({ place, padRight = 0 }) {
   const map = useMap()
   useEffect(() => {
+    if (!place) return
+    const zoom = Math.max(map.getZoom(), DENSITY_ZOOM)
+    const target = centerForVisibleArea(map, place, zoom, padRight)
+    map.flyTo(target, zoom, { duration: 0.65 })
+  }, [place, map, padRight])
+  return null
+}
+
+/** 데이터 밀집 지점 → 보이는 영역 중앙 + 살짝 더 줌 */
+const DENSITY_ZOOM = 16
+
+function FitPlaces({ places, enabled, padRight = 0 }) {
+  const map = useMap()
+  const key = useMemo(() => {
+    if (!places?.length) return ""
+    return places.map((p) => `${p.id}:${p.lat.toFixed(4)},${p.lng.toFixed(4)}`).join("|")
+  }, [places])
+
+  useEffect(() => {
+    if (!enabled || !places?.length || !key) return
+    const center = densestCenter(places)
     if (!center) return
-    map.flyTo(center, zoom ?? Math.max(map.getZoom(), 14), { duration: 0.7 })
-  }, [center, zoom, map])
+    const timer = window.setTimeout(() => {
+      const target = centerForVisibleArea(map, center, DENSITY_ZOOM, padRight)
+      map.flyTo(target, DENSITY_ZOOM, { duration: 0.75 })
+    }, 120)
+    return () => window.clearTimeout(timer)
+  }, [map, key, enabled, places, padRight])
+
   return null
 }
 
@@ -51,31 +115,25 @@ export default function BusanMap({
   places,
   selectedId,
   onSelectPlace,
-  focus,
   className = "",
   scrollWheelZoom = true,
   showLegend = true,
   layoutKey,
+  padRight = 0,
 }) {
   const { locale, t } = useLocale()
   const c = t.citizenPage
 
-  const focusCenter = useMemo(() => {
-    if (focus?.lat != null && focus?.lng != null) return [focus.lat, focus.lng]
-    if (selectedId) {
-      const p = places.find((x) => x.id === selectedId)
-      if (p) return [p.lat, p.lng]
-    }
-    return [BUSAN_CENTER.lat, BUSAN_CENTER.lng]
-  }, [focus, selectedId, places])
-
-  const focusZoom = focus?.zoom ?? (selectedId ? 14 : 12)
+  const selectedPlace = useMemo(
+    () => (selectedId ? places.find((x) => x.id === selectedId) : null),
+    [selectedId, places],
+  )
 
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-[var(--color-line)] ${className}`}>
       <MapContainer
         center={[BUSAN_CENTER.lat, BUSAN_CENTER.lng]}
-        zoom={12}
+        zoom={DENSITY_ZOOM}
         scrollWheelZoom={scrollWheelZoom}
         className="h-full w-full"
       >
@@ -84,7 +142,8 @@ export default function BusanMap({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <MapResizeFix layoutKey={layoutKey} />
-        <MapFocus center={focusCenter} zoom={focusZoom} />
+        <FitPlaces places={places} enabled={!selectedPlace} padRight={padRight} />
+        <MapFocus place={selectedPlace} padRight={padRight} />
 
         {places.map((place) => {
           const loc = localizePlace(place, locale)

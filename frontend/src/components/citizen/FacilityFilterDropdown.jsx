@@ -101,7 +101,7 @@ export default function FacilityFilterDropdown({
               role="option"
               aria-selected={isAll}
               onClick={selectAll}
-              className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${
+              className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs ${
                 isAll
                   ? "bg-[#eef1f3] font-medium text-[var(--color-ink)]"
                   : "text-[var(--color-ink)] hover:bg-[#f7f8f9]"
@@ -122,7 +122,7 @@ export default function FacilityFilterDropdown({
                   role="option"
                   aria-selected={on}
                   onClick={() => toggleItem(layer.id)}
-                  className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${
+                  className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs ${
                     on
                       ? "bg-[#eef1f3] font-medium text-[var(--color-ink)]"
                       : "text-[var(--color-ink)] hover:bg-[#f7f8f9]"
@@ -145,12 +145,15 @@ export default function FacilityFilterDropdown({
         ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-10 w-[11rem] items-center justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm font-medium text-[var(--color-ink)] outline-none hover:bg-[#f7f8f9] focus:border-[#7a8a92] focus:ring-2 focus:ring-[#7a8a92]/15"
+        className="inline-flex min-w-[5.5rem] items-center justify-between gap-1.5 rounded-lg border border-[var(--color-line)] bg-white px-2 py-1.5 text-xs font-semibold text-[var(--color-ink)] shadow-sm outline-none hover:bg-[var(--color-sand)]"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <span className="truncate">{summary}</span>
-        <ChevronDown className={`size-4 shrink-0 opacity-60 transition ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          className={`size-3.5 shrink-0 text-[var(--color-ink-soft)] transition ${open ? "rotate-180" : ""}`}
+          strokeWidth={2.2}
+        />
       </button>
       {menu}
     </div>
