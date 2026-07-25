@@ -1,6 +1,5 @@
 import StatusBadge from "../../ui/StatusBadge"
 import { FACILITY_TYPES, getGapMeta } from "../../../data/mapGridMock"
-import { LinkButton } from "../../router/nav"
 import {
   enumLabel,
   formatCellDisplayName,
@@ -176,12 +175,6 @@ export default function CellDetailPanel({ cell, onRequestVerify }) {
       </div>
 
       <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        <LinkButton
-          to="/dashboard/priorities"
-          className="rounded-xl bg-[var(--color-sea)] px-3 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-sea-deep)]"
-        >
-          {m.viewPriorities}
-        </LinkButton>
         <button
           type="button"
           className="rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-[var(--color-ink)] ring-1 ring-[var(--color-line)]"

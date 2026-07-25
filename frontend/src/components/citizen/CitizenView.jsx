@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import {
   Accessibility,
+  ArrowUpDown,
   BatteryCharging,
   CarFront,
   ParkingCircle,
@@ -10,6 +11,7 @@ import BusanMap from "../map/BusanMap"
 import StatusBadge from "../ui/StatusBadge"
 import FacilityFilterDropdown from "./FacilityFilterDropdown"
 import RegionDropdown from "./RegionDropdown"
+import ExpandableSearch from "./ExpandableSearch"
 import { fetchMapPlaces } from "../../api/placesApi"
 import {
   FACILITY_NEEDS,
@@ -27,6 +29,7 @@ import {
 
 const LAYER_ICONS = {
   restroom: Accessibility,
+  elevator: ArrowUpDown,
   duribal: CarFront,
   restaurant: UtensilsCrossed,
   parking: ParkingCircle,
@@ -40,6 +43,7 @@ export default function CitizenView() {
   const c = t.citizenPage
   const [regionId, setRegionId] = useState("haeundae")
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
+  const [query, setQuery] = useState("")
   const [selectedId, setSelectedId] = useState(null)
   const [panelOpen, setPanelOpen] = useState(true)
   const [places, setPlaces] = useState(PLACES)
@@ -75,8 +79,8 @@ export default function CitizenView() {
   )
 
   const mapPlaces = useMemo(() => {
-    return filterPlaces(regionPlaces, { types: layers })
-  }, [regionPlaces, layers])
+    return filterPlaces(regionPlaces, { types: layers, query })
+  }, [regionPlaces, layers, query])
 
   const layerCounts = useMemo(() => {
     const counts = Object.fromEntries(MAP_LAYERS.map((l) => [l.id, 0]))
@@ -169,6 +173,14 @@ export default function CitizenView() {
               {loadState === "loading" ? "데이터 불러오는 중…" : "API 연결 전 · mock"}
             </p>
           ) : null}
+
+          <ExpandableSearch
+            className="ml-auto shrink-0"
+            value={query}
+            onChange={setQuery}
+            placeholder={c.searchPlaceholder ?? "장소·주소 검색"}
+            dropBelow={panelOpen}
+          />
         </div>
       </div>
 

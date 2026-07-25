@@ -7,19 +7,19 @@
 const CATEGORY_TO_TYPE = {
   toilet: "restroom",
   restaurant: "restaurant",
+  store: "restaurant", // 무장애가게 → 맵에서는 레스토랑과 동일 레이어
   parking: "parking",
   charging_station: "charging",
   elevator: "elevator",
-  store: "store",
 }
 
 const CATEGORY_LABEL = {
   toilet: "화장실",
   restaurant: "음식점",
+  store: "음식점",
   parking: "주차장",
   charging_station: "충전시설",
   elevator: "엘리베이터",
-  store: "무장애가게",
 }
 
 const REGION_MATCHERS = [
@@ -47,7 +47,14 @@ function regionFromAddress(address = "") {
 }
 
 function detailsToFacilities(details, category) {
-  const d = details ?? {}
+  let d = details ?? {}
+  if (typeof d === "string") {
+    try {
+      d = JSON.parse(d)
+    } catch {
+      d = {}
+    }
+  }
   const facilities = {
     stepFree: ynToStatus(d["입구무턱"] ?? d["일층"]),
     ramp: ynToStatus(d["경사로"]),

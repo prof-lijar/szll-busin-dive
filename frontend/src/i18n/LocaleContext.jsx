@@ -341,6 +341,7 @@ const messages = {
       markerCount: "지도 마커 {count}",
       layers: {
         restroom: "장애인 화장실",
+        elevator: "엘리베이터",
         duribal: "두리발",
         restaurant: "레스토랑",
         parking: "장애인 주차장",
@@ -355,6 +356,7 @@ const messages = {
       walkLabel: "예상 하차 후 도보",
       walkUnit: "분",
       pickPlace: "지도에서 장소를 선택하면 오른쪽에 정보가 표시됩니다.",
+      searchPlaceholder: "장소·주소 검색",
     },
     verifyPage: {
       title: "시설 분석",
@@ -543,6 +545,7 @@ const messages = {
       markerCount: "{count} map markers",
       layers: {
         restroom: "Accessible restroom",
+        elevator: "Elevator",
         duribal: "Duribal",
         restaurant: "Restaurant",
         parking: "Accessible parking",
@@ -557,6 +560,7 @@ const messages = {
       walkLabel: "Est. walk after drop-off",
       walkUnit: "min",
       pickPlace: "Select a place on the map to see details on the right.",
+      searchPlaceholder: "Search place or address",
     },
     verifyPage: {
       title: "Facility analysis",

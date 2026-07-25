@@ -1,6 +1,5 @@
 import { Navigate, Route, Router, useRouter } from "./components/router/Router"
 import MapPage from "./pages/dashboard/MapPage"
-import PrioritiesPlaceholderPage from "./pages/dashboard/PrioritiesPlaceholderPage"
 import CitizenView from "./components/citizen/CitizenView"
 import VerifyView from "./components/verify/VerifyView"
 import AdminLayout from "./layouts/AdminLayout"
@@ -32,7 +31,7 @@ function Routes() {
         <MapPage />
       </Route>
       <Route path="/dashboard/priorities">
-        <PrioritiesPlaceholderPage />
+        <Navigate to="/dashboard/map" />
       </Route>
       <Route path="/citizen">
         <LegacyShell flush>

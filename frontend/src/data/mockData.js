@@ -15,9 +15,10 @@ export const FACILITY_NEEDS = [
   { id: "charging", label: "충전시설" },
 ]
 
-/** 맵 페이지 편의시설 레이어 (아이콘 필터) */
+/** 맵 페이지 편의시설 레이어 (API category → type 매핑과 맞춤) */
 export const MAP_LAYERS = [
   { id: "restroom", label: "장애인 화장실" },
+  { id: "elevator", label: "엘리베이터" },
   { id: "duribal", label: "두리발" },
   { id: "restaurant", label: "레스토랑" },
   { id: "parking", label: "장애인 주차장" },

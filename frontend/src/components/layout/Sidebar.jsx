@@ -66,13 +66,6 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           hint: t.nav.mapHint,
           icon: SIDEBAR_ICONS.map,
         },
-        {
-          to: "/dashboard/priorities",
-          label: t.nav.priorities,
-          hint: t.nav.prioritiesHint,
-          icon: SIDEBAR_ICONS.priorities,
-          soon: true,
-        },
       ],
     },
   ]
