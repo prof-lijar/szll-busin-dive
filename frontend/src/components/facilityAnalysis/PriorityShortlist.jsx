@@ -51,6 +51,7 @@ export default function PriorityShortlist({
   onSelect,
   facilityType,
   walkGapM = WALK_GAP_M,
+  compactHeader = false,
 }) {
   const { t } = useLocale()
   const p = t.facilityAnalysisPage
@@ -58,17 +59,26 @@ export default function PriorityShortlist({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="mb-2 shrink-0 px-1">
-        <h3 className="font-display text-base font-bold text-[var(--color-ink)]">
-          {p?.listTitle ?? "Build here first"}
-        </h3>
-        <p className="mt-0.5 text-[11px] text-[var(--color-ink-soft)]">
+      {!compactHeader ? (
+        <div className="mb-2 shrink-0 px-1">
+          <h3 className="font-display text-base font-bold text-[var(--color-ink)]">
+            {p?.listTitle ?? "Build here first"}
+          </h3>
+          <p className="mt-0.5 text-[11px] text-[var(--color-ink-soft)]">
+            {formatMessage(
+              p?.listLeadGap ?? "Destinations with nearest {type} farther than {m} m",
+              { type: typeLabel, m: walkGapM },
+            )}
+          </p>
+        </div>
+      ) : (
+        <p className="mb-2 shrink-0 px-1 text-[11px] text-[var(--color-ink-soft)]">
           {formatMessage(
             p?.listLeadGap ?? "Destinations with nearest {type} farther than {m} m",
             { type: typeLabel, m: walkGapM },
           )}
         </p>
-      </div>
+      )}
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
         <section>

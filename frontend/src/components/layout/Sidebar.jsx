@@ -1,5 +1,6 @@
 import { NavLink } from "../router/nav"
 import { useLocale } from "../../i18n/LocaleContext"
+import { SIDEBAR_ICONS, SidebarIcon } from "./sidebarIcons"
 
 export default function Sidebar({
   mobileOpen,
@@ -42,19 +43,34 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
     {
       section: t.nav.ops,
       items: [
-        { to: "/citizen", label: t.nav.citizen, short: t.nav.citizenShort, hint: t.nav.citizenHint },
-        { to: "/verify", label: t.nav.verify, short: t.nav.verifyShort, hint: t.nav.verifyHint },
+        {
+          to: "/citizen",
+          label: t.nav.citizen,
+          hint: t.nav.citizenHint,
+          icon: SIDEBAR_ICONS.citizen,
+        },
+        {
+          to: "/verify",
+          label: t.nav.verify,
+          hint: t.nav.verifyHint,
+          icon: SIDEBAR_ICONS.verify,
+        },
       ],
     },
     {
       section: t.nav.analysis,
       items: [
-        { to: "/dashboard/map", label: t.nav.map, short: t.nav.mapShort, hint: t.nav.mapHint },
+        {
+          to: "/dashboard/map",
+          label: t.nav.map,
+          hint: t.nav.mapHint,
+          icon: SIDEBAR_ICONS.map,
+        },
         {
           to: "/dashboard/priorities",
           label: t.nav.priorities,
-          short: t.nav.prioritiesShort,
           hint: t.nav.prioritiesHint,
+          icon: SIDEBAR_ICONS.priorities,
           soon: true,
         },
       ],
@@ -81,11 +97,15 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden size-8 shrink-0 items-center justify-center text-base font-semibold text-white/85 hover:text-white lg:inline-flex"
+            className="hidden size-8 shrink-0 items-center justify-center text-white/85 hover:text-white lg:inline-flex"
             aria-label={collapsed ? t.expand : t.collapse}
             title={collapsed ? t.expand : t.collapse}
           >
-            {collapsed ? ">" : "<"}
+            <SidebarIcon
+              src={collapsed ? SIDEBAR_ICONS.expand : SIDEBAR_ICONS.collapse}
+              alt=""
+              className="opacity-80"
+            />
           </button>
         ) : null}
 
@@ -93,10 +113,10 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           <button
             type="button"
             onClick={onMobileClose}
-            className="inline-flex size-8 shrink-0 items-center justify-center text-base font-semibold text-white/85 hover:text-white lg:hidden"
+            className="inline-flex size-8 shrink-0 items-center justify-center text-white/85 hover:text-white lg:hidden"
             aria-label={t.menuClose}
           >
-            ＜
+            <SidebarIcon src={SIDEBAR_ICONS.close} alt="" className="opacity-80" />
           </button>
         ) : null}
       </div>
@@ -120,7 +140,7 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
                     title={item.label}
                     className={({ isActive }) =>
                       `flex items-center rounded-xl transition-colors ${
-                        collapsed ? "justify-center px-1 py-2.5" : "gap-0 px-3 py-2.5"
+                        collapsed ? "justify-center px-1 py-2.5" : "gap-2.5 px-3 py-2.5"
                       } ${
                         isActive
                           ? "bg-white/15 text-white"
@@ -128,16 +148,10 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
                       }`
                     }
                   >
-                    <span
-                      className={`shrink-0 text-[11px] font-bold transition-opacity duration-150 ${
-                        collapsed ? "opacity-100" : "w-0 overflow-hidden opacity-0"
-                      }`}
-                    >
-                      {item.short}
-                    </span>
+                    <SidebarIcon src={item.icon} alt="" className={collapsed ? "opacity-95" : ""} />
                     <span
                       className={`min-w-0 overflow-hidden transition-opacity duration-150 ${
-                        collapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                        collapsed ? "w-0 opacity-0" : "w-auto flex-1 opacity-100"
                       }`}
                     >
                       <span className="flex items-center justify-between gap-2 whitespace-nowrap">
@@ -203,6 +217,16 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
         >
           {t.brandSubtitle}
         </p>
+        <a
+          href="https://icons8.com"
+          target="_blank"
+          rel="noreferrer"
+          className={`mt-1.5 block text-[10px] text-white/30 hover:text-white/55 ${
+            collapsed ? "hidden" : "block"
+          }`}
+        >
+          Icons by Icons8
+        </a>
       </div>
     </>
   )

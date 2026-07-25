@@ -391,6 +391,9 @@ const messages = {
       unknownFacility: "없음",
       confidenceBanner:
         "두리발 목적지 데이터 기준({scope}) · 데이터셋 {type} {n}곳 · 최근접 {m}m 초과 시 공백 · 시 전역 아님",
+      openList: "우선 목록 열기",
+      closeList: "목록 접기",
+      gapCount: "공백 {n}곳",
       facilityTypes: {
         toilet: "화장실",
         parking: "주차",
@@ -590,6 +593,9 @@ const messages = {
       unknownFacility: "none",
       confidenceBanner:
         "Based on Duribal destinations in data ({scope}) · {n} {type} POIs · gap if nearest > {m} m · not city-wide",
+      openList: "Open priority list",
+      closeList: "Collapse list",
+      gapCount: "{n} gap places",
       facilityTypes: {
         toilet: "Restroom",
         parking: "Parking",

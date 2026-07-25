@@ -16,10 +16,10 @@ export default function FacilityTypeFilter({ value, onChange }) {
             key={cat.id}
             type="button"
             onClick={() => onChange(cat.id)}
-            className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-sm transition ${
               active
-                ? "bg-[var(--color-sea)] text-white"
-                : "bg-white/90 text-[var(--color-ink-soft)] hover:bg-white"
+                ? "bg-[var(--color-sea)] text-white shadow-none"
+                : "bg-white text-[var(--color-ink-soft)] hover:bg-[var(--color-sand)]"
             }`}
           >
             {labels[cat.id] ?? cat.id}
@@ -34,10 +34,10 @@ export default function FacilityTypeFilter({ value, onChange }) {
             key={cat.id}
             type="button"
             onClick={() => onChange(cat.id)}
-            className={`rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
+            className={`rounded-lg px-2 py-1.5 text-[11px] font-medium shadow-sm transition ${
               active
-                ? "bg-[var(--color-sea)] text-white"
-                : "bg-white/60 text-[var(--color-ink-soft)]/80 hover:bg-white"
+                ? "bg-[var(--color-sea)] text-white shadow-none"
+                : "bg-white text-[var(--color-ink-soft)]/80 hover:bg-[var(--color-sand)]"
             }`}
           >
             {labels[cat.id] ?? cat.id}
