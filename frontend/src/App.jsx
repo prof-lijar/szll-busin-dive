@@ -23,8 +23,8 @@ function Routes() {
   const { path } = useRouter()
   const { t } = useLocale()
 
-  if (path === "/" || path === "") {
-    return <Navigate to="/dashboard/map" />
+  if (path.startsWith("/main")) {
+    return <MainPage />
   }
 
   return (
@@ -51,33 +51,6 @@ function Routes() {
         >
           <VerifyView />
         </LegacyShell>
-      </Route>
-      <Route path="/main">
-        <MainPage />
-      </Route>
-      <Route path="/main/guide">
-        <MainPage />
-      </Route>
-      <Route path="/main/home">
-        <MainPage />
-      </Route>
-      <Route path="/main/explore">
-        <MainPage />
-      </Route>
-      <Route path="/main/planner">
-        <MainPage />
-      </Route>
-      <Route path="/main/community">
-        <MainPage />
-      </Route>
-      <Route path="/main/profile">
-        <MainPage />
-      </Route>
-      <Route path="/main/place/:id">
-        <MainPage />
-      </Route>
-      <Route path="/main/navigation">
-        <MainPage />
       </Route>
     </>
   )

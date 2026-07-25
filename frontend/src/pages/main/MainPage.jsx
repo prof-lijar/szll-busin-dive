@@ -9,6 +9,7 @@ import GuideView from "./GuideView"
 import ProfileView from "./ProfileView"
 import DetailView from "./DetailView"
 import NavigationScreen from "./NavigationScreen"
+import BrochurePlanView from "./BrochurePlanView"
 
 export default function MainPage() {
   const { path } = useRouter()
@@ -87,6 +88,70 @@ export default function MainPage() {
         return [...prev, place]
       }
     })
+  }
+
+  const handleClearBucketList = () => {
+    setBucketList([])
+  }
+
+  // SAVED TRAVEL PLANS STATE WITH LOCALSTORAGE PERSISTENCE
+  const [savedPlans, setSavedPlans] = useState(() => {
+    try {
+      const saved = localStorage.getItem("szll_saved_plans")
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed)) return parsed
+      }
+    } catch (e) {
+      console.error(e)
+    }
+    return []
+  })
+
+  const [activeSavedPlan, setActiveSavedPlan] = useState(() => {
+    try {
+      const saved = localStorage.getItem("szll_active_plan")
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (parsed && typeof parsed === "object") return parsed
+      }
+    } catch (e) {
+      console.error(e)
+    }
+    return null
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("szll_saved_plans", JSON.stringify(savedPlans))
+    } catch (e) {
+      console.error(e)
+    }
+  }, [savedPlans])
+
+  useEffect(() => {
+    try {
+      if (activeSavedPlan) {
+        localStorage.setItem("szll_active_plan", JSON.stringify(activeSavedPlan))
+      }
+    } catch (e) {
+      console.error(e)
+    }
+  }, [activeSavedPlan])
+
+  const handleSavePlan = (planToSave) => {
+    setSavedPlans((prev) => [planToSave, ...prev])
+  }
+
+  const handleDeleteSavedPlan = (planId) => {
+    setSavedPlans((prev) => prev.filter((p) => p.id !== planId))
+    if (activeSavedPlan?.id === planId) {
+      setActiveSavedPlan(null)
+    }
+  }
+
+  const handleLoadSavedPlan = (plan) => {
+    setActiveSavedPlan(plan)
   }
 
   // ACCESSIBILITY TRAVEL PROFILE STATE
@@ -453,6 +518,7 @@ export default function MainPage() {
           quickActions={quickActions}
           bucketList={bucketList}
           onToggleBucketList={handleToggleBucketList}
+          savedPlans={savedPlans}
         />
       )
     }
@@ -477,6 +543,19 @@ export default function MainPage() {
           alternatePlaces={alternatePlaces}
           bucketList={bucketList}
           onToggleBucketList={handleToggleBucketList}
+          onSavePlan={handleSavePlan}
+          onClearBucketList={handleClearBucketList}
+          activeSavedPlan={activeSavedPlan}
+        />
+      )
+    }
+
+    if (path === "/main/brochure") {
+      return (
+        <BrochurePlanView
+          activeSavedPlan={activeSavedPlan}
+          themeColor={themeColor}
+          onEditPlan={handleLoadSavedPlan}
         />
       )
     }
@@ -524,7 +603,13 @@ export default function MainPage() {
   }
 
   return (
-    <MainLayout bucketList={bucketList} onToggleBucketList={handleToggleBucketList}>
+    <MainLayout
+      bucketList={bucketList}
+      onToggleBucketList={handleToggleBucketList}
+      savedPlans={savedPlans}
+      onDeleteSavedPlan={handleDeleteSavedPlan}
+      onLoadPlan={handleLoadSavedPlan}
+    >
       {renderViewContent()}
     </MainLayout>
   )

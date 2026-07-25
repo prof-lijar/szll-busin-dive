@@ -1,4 +1,5 @@
 import { useDashboard } from "../state/DashboardContext"
+import { Zap } from "lucide-react"
 
 function PillGroup({ options, value, onChange }) {
   return (
@@ -69,13 +70,13 @@ export default function Header() {
       </div>
       <button
         onClick={() => setShowChargerRadius(!showChargerRadius)}
-        className={`dbv2-pill px-3.5 py-1.5 text-[13px] font-medium border ${
+        className={`dbv2-pill px-3.5 py-1.5 text-[13px] font-medium border flex items-center gap-1.5 ${
           showChargerRadius
             ? "bg-[#fff7e0] border-[#ffb400] text-[#8a6100]"
             : "bg-white border-[var(--ab-hairline)] text-[var(--ab-muted)] hover:border-[var(--ab-ink)]"
         }`}
       >
-        ⚡ 충전 사각지대
+        <Zap className="w-3.5 h-3.5 text-[#ffb400]" /> 충전 사각지대
       </button>
     </header>
   )
