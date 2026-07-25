@@ -46,20 +46,19 @@ export function filterInfrastructure(infra, category) {
 
 export function filterTripsByRegion(trips, regionName) {
   if (!regionName || regionName === "all") return trips ?? []
-  // 구역명(동) 또는 match 키워드 — destination_dong / address
-  const zone = typeof regionName === "string" ? regionName.replace(/동$/, "") : regionName
+  // 구역(동) 매칭 — destination_dong + address
   return (trips ?? []).filter((t) => {
     const hay = `${t.destination_dong ?? ""} ${t.destination_address ?? ""}`
-    return hay.includes(regionName) || (zone && hay.includes(zone))
+    return hay.includes(regionName)
   })
 }
 
 export function filterInfraByRegion(infra, regionName) {
   if (!regionName || regionName === "all") return infra ?? []
-  const zone = typeof regionName === "string" ? regionName.replace(/동$/, "") : regionName
+  const key = regionName.endsWith("동") ? regionName.slice(0, -1) : regionName
   return (infra ?? []).filter((p) => {
     const hay = String(p.address ?? "")
-    return hay.includes(regionName) || (zone && hay.includes(zone))
+    return hay.includes(regionName) || (key && hay.includes(key))
   })
 }
 

@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react"
 import { ZONES } from "../../data/mockData"
 import { enumLabel, useLocale } from "../../i18n/LocaleContext"
 
-/** 해운대 구역 드롭다운 (value = 동 이름 or "all") */
+/** 수요분석 — 해운대 구역(동) 드롭다운 (value = 동 이름 or "all") */
 export default function RegionFilter({ value, onChange, className = "" }) {
   const { t } = useLocale()
   const p = t.facilityAnalysisPage

@@ -12,14 +12,17 @@ import FacilityAnalysisMap from "./FacilityAnalysisMap"
 import FacilityTypeFilter from "./FacilityTypeFilter"
 import RegionFilter from "./RegionFilter"
 import PriorityShortlist from "./PriorityShortlist"
+import { ZONES } from "../../data/mockData"
 import { formatMessage, useLocale } from "../../i18n/LocaleContext"
 
-function zonesFromTrips(trips) {
+function zonesFromData(trips, infra) {
   const names = new Set()
-  for (const t of trips ?? []) {
-    const hay = `${t.destination_dong ?? ""} ${t.destination_address ?? ""}`
-    const m = hay.match(/([가-힣]+동)/)
-    if (m) names.add(m[1])
+  for (const z of ZONES) {
+    const hitTrip = (trips ?? []).some((t) =>
+      z.match.test(`${t.destination_dong ?? ""} ${t.destination_address ?? ""}`),
+    )
+    const hitInfra = (infra ?? []).some((p) => z.match.test(String(p.address ?? "")))
+    if (hitTrip || hitInfra) names.add(z.name)
   }
   return [...names]
 }
@@ -61,7 +64,7 @@ export default function FacilityAnalysisView() {
     }
   }, [])
 
-  const availableZones = useMemo(() => zonesFromTrips(trips), [trips])
+  const availableRegions = useMemo(() => zonesFromData(trips, infra), [trips, infra])
 
   const filteredTrips = useMemo(
     () => filterTripsByRegion(trips, region),
@@ -109,14 +112,14 @@ export default function FacilityAnalysisView() {
 
   const facilityCount = filterInfrastructure(infra, facilityType).length
 
-  const displayStatus =
-    status === "success" && filteredTrips.length === 0 ? "empty" : status
+  // empty 전면 오버레이는 쓰지 않음 — 데이터 없으면 맵/목록만 비어 보이게
+  const displayStatus = status
 
   const bannerText = formatMessage(
     p?.confidenceBanner ??
       "Based on Duribal destinations in data ({scope}) · {n} {type} POIs · gap if nearest > {m} m · not city-wide",
     {
-      scope: availableZones.join(", ") || "—",
+      scope: availableRegions.join(", ") || "—",
       n: facilityCount,
       type: p?.facilityTypes?.[facilityType] ?? facilityType,
       m: WALK_GAP_M,
@@ -125,7 +128,7 @@ export default function FacilityAnalysisView() {
 
   return (
     <div className="relative h-full min-h-0 w-full overflow-hidden bg-[#d9e8e5]">
-      {displayStatus === "loading" || displayStatus === "error" || displayStatus === "empty" ? (
+      {displayStatus === "loading" || displayStatus === "error" ? (
         <div className="absolute inset-0 z-[700] flex items-center justify-center bg-[#d9e8e5]/95 px-6">
           {displayStatus === "loading" ? (
             <StateCard message={p?.loading ?? "Loading…"} />
@@ -135,9 +138,6 @@ export default function FacilityAnalysisView() {
               message={p?.errorTitle ?? "Could not load data"}
               hint={errorMsg || (p?.errorHint ?? "")}
             />
-          ) : null}
-          {displayStatus === "empty" ? (
-            <StateCard message={p?.empty ?? "No trips in this region"} />
           ) : null}
         </div>
       ) : null}
