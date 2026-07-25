@@ -1,0 +1,66 @@
+/* dashboard-v2 — DESIGN-airbnb.md tokens, scoped under .dbv2 */
+.dbv2 {
+  --ab-primary: #ff385c;
+  --ab-primary-active: #e00b41;
+  --ab-primary-soft: #ffd1da;
+  --ab-ink: #222222;
+  --ab-body: #3f3f3f;
+  --ab-muted: #6a6a6a;
+  --ab-muted-soft: #929292;
+  --ab-hairline: #dddddd;
+  --ab-hairline-soft: #ebebeb;
+  --ab-canvas: #ffffff;
+  --ab-soft: #f7f7f7;
+  --ab-strong: #f2f2f2;
+  --ab-r-sm: 8px;
+  --ab-r-md: 14px;
+  --ab-r-full: 9999px;
+  --ab-shadow: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px,
+    rgba(0, 0, 0, 0.08) 0 4px 12px;
+
+  font-family: "IBM Plex Sans KR", "Inter", -apple-system, system-ui, sans-serif;
+  color: var(--ab-ink);
+  background: var(--ab-canvas);
+}
+
+.dbv2-card {
+  background: var(--ab-canvas);
+  border: 1px solid var(--ab-hairline-soft);
+  border-radius: var(--ab-r-md);
+}
+
+.dbv2-pill {
+  border-radius: var(--ab-r-full);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.dbv2 ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dbv2 ::-webkit-scrollbar-thumb {
+  background: var(--ab-hairline);
+  border-radius: 3px;
+}
+
+/* leaflet chrome inside the dashboard */
+.dbv2 .leaflet-container {
+  font-family: inherit;
+  border-radius: var(--ab-r-md);
+}
+.dbv2 .leaflet-tooltip {
+  border-radius: var(--ab-r-sm);
+  border: 1px solid var(--ab-hairline-soft);
+  box-shadow: var(--ab-shadow);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ab-ink);
+}
+/* keep map stacking below panels/legend */
+.dbv2 .leaflet-pane {
+  z-index: 10;
+}
+.dbv2 .leaflet-top,
+.dbv2 .leaflet-bottom {
+  z-index: 20;
+}

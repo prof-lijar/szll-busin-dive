@@ -40,3 +40,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Local tool/session artifacts
+.playwright-mcp/
+.obsidian/
+/dbv2-*.png

@@ -1,0 +1,53 @@
+import { createContext, useContext, useMemo, useState } from "react"
+
+const DashboardContext = createContext(null)
+
+export function DashboardProvider({ data, children }) {
+  const [selectedDong, setSelectedDong] = useState(null) // dong name or null
+  const [tab, setTab] = useState("ranking") // detail | ranking | survey | matrix
+  const [layers, setLayers] = useState({
+    toilet: false,
+    parking: false,
+    charging: false,
+    elevator: false,
+    bf_store: false,
+  })
+  const [viewMode, setViewMode] = useState("dong") // dong | grid
+  const [overlay, setOverlay] = useState("gap") // gap | cancel  (F7)
+  const [showChargerRadius, setShowChargerRadius] = useState(false) // F9
+
+  const dongByName = useMemo(() => {
+    const m = {}
+    for (const d of data.summary.dongs) m[d.name] = d
+    return m
+  }, [data])
+
+  const value = useMemo(
+    () => ({
+      data,
+      dongByName,
+      selectedDong,
+      selectDong: (name) => {
+        setSelectedDong(name)
+        if (name) setTab("detail")
+      },
+      tab,
+      setTab,
+      layers,
+      toggleLayer: (k) => setLayers((l) => ({ ...l, [k]: !l[k] })),
+      viewMode,
+      setViewMode,
+      overlay,
+      setOverlay,
+      showChargerRadius,
+      setShowChargerRadius,
+    }),
+    [data, dongByName, selectedDong, tab, layers, viewMode, overlay, showChargerRadius],
+  )
+
+  return <DashboardContext.Provider value={value}>{children}</DashboardContext.Provider>
+}
+
+export function useDashboard() {
+  return useContext(DashboardContext)
+}
