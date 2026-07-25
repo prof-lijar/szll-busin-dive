@@ -1,10 +1,9 @@
-import { Map, Users, Building2 } from "lucide-react"
+import { Map, Users } from "lucide-react"
 import { useDashboard } from "../state/DashboardContext"
 
 const VIEWS = [
   { id: "map", Icon: Map, label: ["사각지대", "지도"] },
   { id: "latent", Icon: Users, label: ["숨은", "수요"] },
-  { id: "building", Icon: Building2, label: ["건물", "접근성"] },
 ]
 
 /**

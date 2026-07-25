@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>외출완성지수 — DIVE 2026 팀 SZLL 발표슬라이드</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", -apple-system, sans-serif;
+    color: #222222; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    page-break-after: always; background: #fff; padding: 48px 64px 56px;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .kicker { font-size: 13px; font-weight: 800; color: #ff385c; letter-spacing: 2.5px; margin-bottom: 8px; }
+  .kicker .sub { color: #6a6a6a; font-weight: 600; letter-spacing: 0.5px; margin-left: 10px; }
+  h1.t { font-size: 31px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.25; margin-bottom: 18px; }
+  h1.t .hl { color: #ff385c; }
+  .footer {
+    position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between;
+    font-size: 10.5px; color: #929292; border-top: 1px solid #ebebeb; padding-top: 9px;
+  }
+  .pagenum { font-weight: 700; }
+
+  .cards { display: flex; gap: 14px; }
+  .card { flex: 1; border: 1px solid #ebebeb; border-radius: 14px; padding: 18px 20px; background: #fff; }
+  .card.soft { background: #f7f7f7; border-color: #f7f7f7; }
+  .card .label { font-size: 12px; color: #6a6a6a; font-weight: 600; margin-bottom: 6px; }
+  .card .big { font-size: 33px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .card .big.red { color: #ff385c; }
+  .card .sub { font-size: 11px; color: #929292; margin-top: 5px; line-height: 1.45; }
+  .pill { display: inline-block; border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; }
+  .pill.red { background: #ffd1da; color: #c1102f; }
+  .pill.ink { background: #222; color: #fff; }
+  .pill.gray { background: #f2f2f2; color: #6a6a6a; }
+  .callout { background: #fff8f9; border: 1px solid #ffd1da; border-radius: 14px; padding: 15px 20px; font-size: 14px; line-height: 1.6; color: #3f3f3f; }
+  .callout strong { color: #e00b41; }
+  table.tbl { border-collapse: collapse; width: 100%; font-size: 13px; }
+  table.tbl th { background: #222; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; font-size: 12px; }
+  table.tbl th.r, table.tbl td.r { text-align: right; }
+  table.tbl td { padding: 7px 10px; border-bottom: 1px solid #ebebeb; }
+  table.tbl tr.hot td { background: #fff8f9; font-weight: 700; }
+  .shot { border: 1px solid #dddddd; border-radius: 14px; overflow: hidden; box-shadow: rgba(0,0,0,.04) 0 2px 6px, rgba(0,0,0,.08) 0 4px 12px; }
+  .shot img { width: 100%; display: block; }
+  .two { display: flex; gap: 24px; }
+  .two > div { min-width: 0; }
+  h3.h { font-size: 16px; font-weight: 800; margin-bottom: 9px; letter-spacing: -0.3px; }
+  p.b { font-size: 13.5px; line-height: 1.62; color: #3f3f3f; }
+  ul.b { font-size: 13.5px; line-height: 1.62; color: #3f3f3f; padding-left: 18px; }
+  ul.b li { margin-bottom: 6px; }
+  ul.b strong, p.b strong { color: #222; }
+
+  /* ── question-driven feature slides ── */
+  .qrow { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .qwho { display: inline-flex; align-items: center; border-radius: 999px; background: #222; color: #fff; padding: 5px 14px; font-size: 12px; font-weight: 700; flex: none; }
+  h1.q { font-size: 29px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.3; }
+  h1.q .qm { color: #ff385c; }
+  .ctrl { display: inline-flex; align-items: center; gap: 6px; background: #f7f7f7; border: 1px solid #ebebeb; border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: #3f3f3f; flex: none; }
+  .ctrl .dot { color: #ff385c; }
+  .fx { display: flex; gap: 22px; align-items: flex-start; margin-top: 14px; }
+  .fx .img { flex: 2.3; min-width: 0; }
+  .fx .side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 11px; }
+  .ans { background: #fff8f9; border: 1px solid #ffd1da; border-radius: 12px; padding: 14px 16px; }
+  .ans .k { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #e00b41; margin-bottom: 4px; }
+  .ans .an { font-size: 34px; font-weight: 800; letter-spacing: -1px; color: #ff385c; line-height: 1.1; }
+  .ans .an small { font-size: 15px; font-weight: 700; color: #3f3f3f; margin-left: 4px; }
+  .ans p { font-size: 12.5px; line-height: 1.55; color: #3f3f3f; margin-top: 5px; }
+  .ans p strong { color: #222; }
+  .mini { border: 1px solid #ebebeb; border-radius: 12px; padding: 13px 15px; }
+  .mini .k { font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 5px; color: #929292; }
+  .mini p { font-size: 12.5px; line-height: 1.55; color: #3f3f3f; }
+  .mini p strong { color: #222; }
+  .mini.dark { background: #222; border-color: #222; }
+  .mini.dark .k { color: #ff8ba0; }
+  .mini.dark p { color: #fff; }
+  .mini.dark p strong { color: #ffd1da; }
+
+  .hbars { display: flex; align-items: flex-end; gap: 3px; height: 150px; }
+  .hbars .bar { flex: 1; background: #dddddd; border-radius: 3px 3px 0 0; }
+  .hbars .bar.peak { background: #ff385c; }
+  .hx { display: flex; gap: 3px; font-size: 9px; color: #929292; margin-top: 4px; }
+  .hx span { flex: 1; text-align: center; }
+
+  .rowbar { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .rowbar .nm { width: 64px; font-size: 12.5px; font-weight: 700; flex: none; }
+  .rowbar .track { flex: 1; height: 18px; background: #f2f2f2; border-radius: 999px; overflow: hidden; }
+  .rowbar .fill { height: 100%; border-radius: 999px; display: flex; align-items: center; padding-left: 8px; color: #fff; font-size: 10px; font-weight: 700; }
+  .rowbar .v { width: 52px; text-align: right; font-size: 12.5px; font-weight: 800; flex: none; }
+
+  .cover { padding: 0; display: flex; flex-direction: column; }
+  .cover-top { padding: 60px 72px 0; }
+  .cover-badge { display: inline-block; background: #222; color: #fff; border-radius: 999px; padding: 7px 18px; font-size: 12.5px; font-weight: 700; margin-bottom: 24px; }
+  .cover h1 { font-size: 50px; font-weight: 800; letter-spacing: -1.8px; line-height: 1.22; }
+  .cover h1 .red { color: #ff385c; }
+  .cover .tag { margin-top: 15px; font-size: 16.5px; color: #6a6a6a; line-height: 1.6; }
+  .cover .meta { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+  .cover-hero { margin-top: 30px; flex: 1; overflow: hidden; border-top: 1px solid #ebebeb; }
+  .cover-hero img { width: 92%; margin: 0 4%; display: block; border-radius: 14px 14px 0 0; border: 1px solid #ddd; border-bottom: none; box-shadow: rgba(0,0,0,.06) 0 -4px 24px; }
+
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+  .toc .item { border: 1px solid #ebebeb; border-radius: 14px; padding: 22px 24px; }
+  .toc .no { font-size: 26px; font-weight: 800; color: #ff385c; margin-bottom: 8px; }
+  .toc .ti { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .toc .de { font-size: 12.5px; color: #6a6a6a; line-height: 1.6; }
+
+  .flow { display: flex; align-items: center; gap: 10px; }
+  .flow .node { background: #f7f7f7; border: 1px solid #ebebeb; border-radius: 12px; padding: 10px 14px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.45; }
+  .flow .node small { display: block; font-weight: 500; color: #6a6a6a; font-size: 10.5px; }
+  .flow .arr { color: #ff385c; font-size: 16px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="slide cover">
+  <div class="cover-top">
+    <div class="cover-badge">DIVE 2026 글로벌 데이터 해커톤 · 부산시설공단 × 윌체어(WillChair)</div>
+    <h1>모두가 다닐 수 있는 부산의 길,<br><span class="red">데이터로 만듭니다</span></h1>
+    <div style="display:flex; align-items:center; gap:18px; margin-top:30px;">
+      <span style="font-size:28px; font-weight:800; letter-spacing:-0.6px;">팀 <span style="color:#ff385c;">SZLL</span></span>
+      <span style="width:1px; height:24px; background:#dddddd;"></span>
+      <span style="font-size:17px; font-weight:600; color:#3f3f3f;">이승연 · Zin Ko Naing · Lieng Hongky · LI JAR</span>
+    </div>
+  </div>
+  <div class="cover-hero"><img src="s-cover.png" alt="대시보드"></div>
+</section>
+
+<!-- 2. 목차 -->
+<section class="slide">
+  <div class="kicker">CONTENTS</div>
+  <h1 class="t">목차</h1>
+  <div class="toc">
+    <div class="item"><div class="no">01</div><div class="ti">해결하려는 문제</div><div class="de">데이터 없이 일하는 세 실무자 · 배경 데이터 — 정보 공백 93.7%</div></div>
+    <div class="item"><div class="no">02</div><div class="ti">제안 솔루션</div><div class="de">외출완성지수 — 수요×공급을 처음으로 한 지표에 · 3가지 창의적 분석</div></div>
+    <div class="item"><div class="no">03</div><div class="ti">데이터 분석 및 시각화</div><div class="de">11종 전수 결합 파이프라인 · 인사이트 — 발현 수요의 사각지대, 물리적 장벽의 삼각측량</div></div>
+    <div class="item"><div class="no">04</div><div class="ti">개발 내용 및 결과</div><div class="de"><strong style="color:#3f3f3f;">실무자의 질문 9개 → 기능이 숫자로 답합니다</strong> — 탭·체크·토글 화면별 · 완성도와 실현 가능성</div></div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">02</span></div>
+</section>
+
+<!-- 3. 1-a 문제 정의 -->
+<section class="slide">
+  <div class="kicker">01 · 해결하려는 문제 <span class="sub">ⓐ 문제 정의</span></div>
+  <h1 class="t">데이터 없이 결정하는 세 사람 — <span class="hl">이 대시보드의 사용자</span></h1>
+  <div class="cards" style="margin-bottom:18px;">
+    <div class="card">
+      <div class="pill ink" style="margin-bottom:12px;">부산시설공단 · 운영기획</div>
+      <h3 class="h">"보고서 한 장에 3일"</h3>
+      <p class="b" style="font-size:12.5px;">두리발 43,891행 엑셀을 수작업 피벗으로 월간보고 작성. 의회의 <strong>"내려서 갈 데는 있나?"</strong> 질문에 답할 데이터가 없음 — 시설 데이터는 다른 기관 소관.</p>
+    </div>
+    <div class="card">
+      <div class="pill ink" style="margin-bottom:12px;">구청 · 장애인복지팀</div>
+      <h3 class="h">"후보지 선정 근거가 민원 순"</h3>
+      <p class="b" style="font-size:12.5px;">화장실·승강기 신설 예산이 와도 <strong>어디에 지을지 근거가 없어</strong> 감사 리스크. 음식점 5,147곳 실태 파악은 직원 2명으로 불가능 — 전국 지자체 현장조사는 5~8개월.</p>
+    </div>
+    <div class="card">
+      <div class="pill ink" style="margin-bottom:12px;">윌체어 · 데이터 오퍼레이션</div>
+      <h3 class="h">"4,826곳, 어디부터 조사?"</h3>
+      <p class="b" style="font-size:12.5px;">조사원 1명이 하루 10곳 실사. 무작위로 돌면 <strong>2년</strong> — 수요가 실제로 몰리는 곳부터 조사해야 하는데 그 수요 데이터(두리발)를 볼 방법이 지금까지 없었음.</p>
+    </div>
+  </div>
+  <div style="background:#222; border-radius:14px; padding:26px 32px; margin-top:22px;">
+    <div style="font-size:12px; font-weight:800; letter-spacing:2px; color:#ff8ba0; margin-bottom:12px;">세 사람의 공통 문제</div>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <span style="background:#3a3a3a; color:#fff; border-radius:999px; padding:8px 18px; font-size:16px; font-weight:700;">수요 <span style="color:#929292; font-size:13px;">공단</span></span>
+      <span style="color:#ff385c; font-size:20px; font-weight:800;">╱</span>
+      <span style="background:#3a3a3a; color:#fff; border-radius:999px; padding:8px 18px; font-size:16px; font-weight:700;">시설 <span style="color:#929292; font-size:13px;">구청·국토부</span></span>
+      <span style="color:#ff385c; font-size:20px; font-weight:800;">╱</span>
+      <span style="background:#3a3a3a; color:#fff; border-radius:999px; padding:8px 18px; font-size:16px; font-weight:700;">접근성 정보 <span style="color:#929292; font-size:13px;">민간</span></span>
+      <span style="color:#ff385c; font-size:17px; font-weight:800; margin-left:6px;">→ 기관별로 단절</span>
+    </div>
+    <div style="font-size:26px; font-weight:800; color:#fff; letter-spacing:-0.7px; line-height:1.35;">
+      예산이 아니라, 어디에 얼마나 필요한지 알려주는<br>
+      <span style="color:#ff385c;">하나의 화면</span>이 없습니다.
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">03</span></div>
+</section>
+
+<!-- 4. 1-b 배경 데이터 -->
+<section class="slide">
+  <div class="kicker">01 · 해결하려는 문제 <span class="sub">ⓑ 문제 배경 데이터</span></div>
+  <h1 class="t">수요는 확인됐지만, <span class="hl">정보의 93.7%가 공백</span></h1>
+  <div class="cards" style="margin-bottom:16px;">
+    <div class="card"><div class="label">두리발 이동수요 (13개월)</div><div class="big">43,891건</div><div class="sub">실제 발생한 수요 · 휠체어 66%</div></div>
+    <div class="card"><div class="label">음식점 접근성 정보</div><div class="big red">6.2%</div><div class="sub">5,147곳 중 321곳만 확인</div></div>
+    <div class="card"><div class="label">휠체어 충전소</div><div class="big red">16곳</div><div class="sub">18개 동 중 8개 동은 0곳</div></div>
+    <div class="card"><div class="label">예약 취소</div><div class="big red">6,238건</div><div class="sub">14.2% — 분석되지 않던 신호</div></div>
+    <div class="card"><div class="label">등록장애인 (해운대구)</div><div class="big">17,293명</div><div class="sub">65세 이상 59% · 전국 교통약자 31.5%</div></div>
+  </div>
+
+  <div style="font-size:12px; font-weight:800; letter-spacing:2.5px; color:#ff385c; margin:26px 0 14px;">이 대시보드가 답하는 질문</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+    <div style="display:flex; align-items:center; gap:18px; border:1px solid #ebebeb; border-radius:14px; padding:20px 24px;">
+      <span style="font-size:34px; font-weight:800; color:#ffd1da; letter-spacing:-1px; flex:none;">Q1</span>
+      <span style="font-size:21px; font-weight:800; letter-spacing:-0.5px; line-height:1.35;">교통약자 이동수요가 높은 지역은 어디인가<span style="color:#ff385c;">?</span></span>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px; border:1px solid #ebebeb; border-radius:14px; padding:20px 24px;">
+      <span style="font-size:34px; font-weight:800; color:#ffd1da; letter-spacing:-1px; flex:none;">Q2</span>
+      <span style="font-size:21px; font-weight:800; letter-spacing:-0.5px; line-height:1.35;">그 지역의 무장애 인프라는 충분한가<span style="color:#ff385c;">?</span></span>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px; border:1px solid #ebebeb; border-radius:14px; padding:20px 24px; background:#fff8f9; border-color:#ffd1da;">
+      <span style="font-size:34px; font-weight:800; color:#ff385c; letter-spacing:-1px; flex:none;">Q3</span>
+      <span style="font-size:21px; font-weight:800; letter-spacing:-0.5px; line-height:1.35;">수요 대비 인프라가 부족한 사각지대는 어디인가<span style="color:#ff385c;">?</span></span>
+    </div>
+    <div style="display:flex; align-items:center; gap:18px; border:1px solid #ebebeb; border-radius:14px; padding:20px 24px; background:#fff8f9; border-color:#ffd1da;">
+      <span style="font-size:34px; font-weight:800; color:#ff385c; letter-spacing:-1px; flex:none;">Q4</span>
+      <span style="font-size:21px; font-weight:800; letter-spacing:-0.5px; line-height:1.35;">어느 지역의 어떤 시설부터 개선해야 하는가<span style="color:#ff385c;">?</span></span>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">04</span></div>
+</section>
+
+<!-- 5. 02-a 차별성 -->
+<section class="slide">
+  <div class="kicker">02 · 제안 솔루션 <span class="sub">ⓐ 해결 방안의 차별성</span></div>
+  <h1 class="t">따로 보던 두 데이터를, <span class="hl">하나의 지표로</span></h1>
+
+  <div style="display:flex; gap:16px; margin-bottom:14px;">
+    <div class="card" style="text-align:center; padding:20px;">
+      <div class="pill gray" style="margin-bottom:10px;">지금까지 ①</div>
+      <div style="font-size:20px; font-weight:800; margin-bottom:8px;">수요 데이터만 본다</div>
+      <div style="font-size:13.5px; color:#6a6a6a;">→ 사람이 많은 <strong style="color:#222;">관광 중심지</strong>에 투자하게 됩니다</div>
+    </div>
+    <div class="card" style="text-align:center; padding:20px;">
+      <div class="pill gray" style="margin-bottom:10px;">지금까지 ②</div>
+      <div style="font-size:20px; font-weight:800; margin-bottom:8px;">시설 목록만 본다</div>
+      <div style="font-size:13.5px; color:#6a6a6a;">→ <strong style="color:#222;">"우2동은 193개나 있네"</strong>로 끝납니다</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:14px; font-weight:800; color:#ff385c; margin-bottom:12px;">▼ &nbsp;두 데이터를 <span style="text-decoration:underline;">나눕니다</span></div>
+
+  <div style="background:#222; border-radius:14px; padding:24px 28px; text-align:center; margin-bottom:14px;">
+    <div style="font-size:28px; font-weight:800; color:#fff; letter-spacing:-0.8px;">
+      외출완성지수 = <span style="color:#ff8ba0;">z(휠체어 수요)</span> − <span style="color:#ffd1da;">z(편의시설 공급)</span>
+    </div>
+    <div style="font-size:12.5px; color:#c9c9c9; margin-top:8px;">행정동 + 400m 격자 이중 해상도 · 시설유형별 부족 점수로 <b style="color:#fff;">"어디에 무엇을"</b>까지</div>
+  </div>
+
+  <div class="callout" style="text-align:center; font-size:15px;">
+    그 결과 — 수요 1위 <strong>좌4동</strong>의 시설은 26개, <strong style="font-size:22px;">1개당 283건</strong>.
+    관광지 우2동(26.1건)의 <strong>10배</strong> — 아무도 나눠보지 않아 몰랐던 사각지대입니다.
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">05</span></div>
+</section>
+
+<!-- 6. 02-b 창의적 접근 -->
+<section class="slide">
+  <div class="kicker">02 · 제안 솔루션 <span class="sub">ⓑ 창의적인 접근 및 분석 방법</span></div>
+  <h1 class="t">데이터에 <span class="hl">없는 것</span>까지 읽는 세 가지 분석</h1>
+
+  <div class="cards" style="margin-bottom:18px;">
+    <div class="card" style="padding:22px 22px 24px;">
+      <div class="pill red" style="margin-bottom:14px;">창의 1</div>
+      <div style="font-size:40px; font-weight:800; color:#ff385c; letter-spacing:-1.5px; line-height:1;">6,238건</div>
+      <div style="font-size:12px; color:#929292; margin-top:4px; margin-bottom:12px;">아무도 분석하지 않던 취소 기록</div>
+      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">취소 = 미충족 수요</div>
+      <p class="b" style="font-size:13px;">가려다 <strong>포기한 외출</strong>의 흔적. 완료 데이터에는 없는 수요를 지도에 올립니다.</p>
+    </div>
+    <div class="card" style="padding:22px 22px 24px;">
+      <div class="pill red" style="margin-bottom:14px;">창의 2</div>
+      <div style="font-size:40px; font-weight:800; color:#ff385c; letter-spacing:-1.5px; line-height:1;">17,293명</div>
+      <div style="font-size:12px; color:#929292; margin-top:4px; margin-bottom:12px;">등록장애인 대비 이동 발현율</div>
+      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">숨은수요지수</div>
+      <p class="b" style="font-size:13px;">트립 데이터는 <strong>이미 이동하는 사람만</strong> 보여줍니다. 인구를 겹쳐 <strong>외출을 포기한 동네</strong>를 찾습니다.</p>
+    </div>
+    <div class="card" style="padding:22px 22px 24px;">
+      <div class="pill red" style="margin-bottom:14px;">창의 3</div>
+      <div style="font-size:40px; font-weight:800; color:#ff385c; letter-spacing:-1.5px; line-height:1;">4,826곳</div>
+      <div style="font-size:12px; color:#929292; margin-top:4px; margin-bottom:12px;">접근성 정보가 없는 음식점</div>
+      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">조사 우선순위</div>
+      <p class="b" style="font-size:13px;">정보 공백 자체를 타깃 — <strong>수요가 실증된 순서</strong>로 정렬해 조사 2년치를 로드맵으로.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">06</span></div>
+</section>
+
+<!-- 6. 3-a 데이터 과정 -->
+<section class="slide">
+  <div class="kicker">03 · 데이터 분석 및 시각화 <span class="sub">ⓐ 데이터 선택·확보·분석 과정</span></div>
+  <h1 class="t">제공 데이터 11종 <span class="hl">전수 활용</span> + 공공 API 자체 확보</h1>
+  <div class="two">
+    <div style="flex:1.3;">
+      <table class="tbl">
+        <tr><th>데이터</th><th class="r">규모</th><th>역할</th></tr>
+        <tr><td>01 두리발 이동수요</td><td class="r">43,891건</td><td>수요 축 — 시간·목적지·휠체어·취소</td></tr>
+        <tr><td>02 상가(음식점)</td><td class="r">5,147곳</td><td>정보 공백 분모 · 조사 대상</td></tr>
+        <tr><td>03 무장애가게(윌체어)</td><td class="r">321곳</td><td>공급 축 — 접근성 12항목</td></tr>
+        <tr><td>04–07 화장실·주차장·충전소·승강기</td><td class="r">1,258개소</td><td>공급 축 — 좌표 기반</td></tr>
+        <tr><td>08 장애인 등록현황</td><td class="r">17,293명</td><td>숨은 수요 — 심한장애·고령 가중</td></tr>
+        <tr><td>09 주민등록인구</td><td class="r">371,470명</td><td>숨은 수요 — 밀도·고령화</td></tr>
+        <tr><td>10·11 건축물대장</td><td class="r">22,806동</td><td>물리 장벽 — 층수·승강기</td></tr>
+        <tr><td>+α 부산 관광 API (자체)</td><td class="r">213곳</td><td>관광지 접근성 레이어</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="flow" style="flex-direction:column; align-items:stretch; gap:6px;">
+        <div class="node">원본 xlsx (읽기 전용)<small>좌표 뒤바뀜·병합셀·전각공백 등 품질 이슈 정제</small></div>
+        <div style="text-align:center;" class="arr">▼</div>
+        <div class="node">Python 결합 · 400m 격자 집계<small>행정동 정규화 · 점-폴리곤 재배정</small></div>
+        <div style="text-align:center;" class="arr">▼</div>
+        <div class="node">정적 JSON → 웹 대시보드<small>서버 없음 — 시연 중 죽을 것이 없음</small></div>
+        <div style="text-align:center;" class="arr">▼</div>
+        <div class="node" style="background:#fff8f9; border-color:#ffd1da;">자동 검증 게이트 <b style="color:#e00b41;">ALL PASS</b><small>70여 개 어서션 — 발표 수치 전부의 출처</small></div>
+      </div>
+      <div class="callout" style="margin-top:12px; font-size:12px;">개인정보는 설계로 차단 — 격자 3건 미만 억제, 개인 단위 레코드·경로 미포함</div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">07</span></div>
+</section>
+
+<!-- 7. 3-b 인사이트 ① -->
+<section class="slide">
+  <div class="kicker">03 · 데이터 분석 및 시각화 <span class="sub">ⓑ 인사이트 ① — 발현된 수요의 사각지대</span></div>
+  <h1 class="t">수요 1위 좌4동, 시설 1개당 <span class="hl">283건</span> — 관광지의 10배</h1>
+  <div class="two">
+    <div>
+      <h3 class="h">수요는 병원의 모양 — 10~11시 · 14~15시 이중 피크</h3>
+      <div class="hbars">
+        <div class="bar" style="height:2%"></div><div class="bar" style="height:1%"></div><div class="bar" style="height:1%"></div><div class="bar" style="height:6%"></div><div class="bar" style="height:1%"></div><div class="bar" style="height:16%"></div><div class="bar" style="height:24%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:71%"></div><div class="bar" style="height:65%"></div><div class="bar peak" style="height:82%"></div><div class="bar peak" style="height:100%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:44%"></div><div class="bar peak" style="height:71%"></div><div class="bar peak" style="height:80%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:30%"></div><div class="bar" style="height:21%"></div><div class="bar" style="height:22%"></div><div class="bar" style="height:15%"></div><div class="bar" style="height:7%"></div><div class="bar" style="height:4%"></div><div class="bar" style="height:4%"></div>
+      </div>
+      <div class="hx"><span>0시</span><span></span><span></span><span></span><span></span><span></span><span>6시</span><span></span><span></span><span></span><span></span><span>11시</span><span></span><span></span><span></span><span>15시</span><span></span><span></span><span>18시</span><span></span><span></span><span></span><span></span><span>23시</span></div>
+      <p class="b" style="margin-top:12px;">수요 1위는 해수욕장이 아니라 <strong>해운대백병원이 있는 좌4동</strong> — 7,358건, 휠체어 82%.</p>
+    </div>
+    <div>
+      <table class="tbl">
+        <tr><th>순위</th><th>행정동</th><th class="r">수요</th><th class="r">시설</th><th class="r">수요/시설</th></tr>
+        <tr class="hot"><td>1</td><td>좌4동</td><td class="r">7,358</td><td class="r">26</td><td class="r" style="color:#e00b41;">283.0</td></tr>
+        <tr class="hot"><td>2</td><td>반송2동</td><td class="r">3,103</td><td class="r">38</td><td class="r" style="color:#e00b41;">81.7</td></tr>
+        <tr><td>3</td><td>반여4동</td><td class="r">1,119</td><td class="r">27</td><td class="r">41.4</td></tr>
+        <tr><td style="color:#929292;">참고</td><td style="color:#929292;">우2동 (관광지)</td><td class="r" style="color:#929292;">5,038</td><td class="r" style="color:#929292;">193</td><td class="r" style="color:#929292;">26.1</td></tr>
+      </table>
+      <div class="callout" style="margin-top:12px; font-size:13px;"><strong>가장 많이 가는 동네가, 가장 내릴 수 없는 동네</strong> — 관광지 인프라는 충분한데 장애인이 실제 가는 동네는 비어 있습니다.</div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">08</span></div>
+</section>
+
+<!-- 8. 3-b 인사이트 ② 수직 장벽 + 삼각측량 -->
+<section class="slide">
+  <div class="kicker">03 · 데이터 분석 및 시각화 <span class="sub">ⓑ 인사이트 ② — 물리적 장벽과 삼각측량</span></div>
+  <h1 class="t">3층 이상 건물 11,020동 중 <span class="hl">9,206동(83.5%)에 승강기가 없다</span></h1>
+  <div class="two">
+    <div>
+      <div class="rowbar"><span class="nm">반송동</span><div class="track"><div class="fill" style="width:98%; background:#ff385c;">3,530동</div></div><span class="v" style="color:#e00b41;">97.7%</span></div>
+      <div class="rowbar"><span class="nm">반여동</span><div class="track"><div class="fill" style="width:95%; background:#ff385c;">2,689동</div></div><span class="v" style="color:#e00b41;">94.7%</span></div>
+      <div class="rowbar"><span class="nm">재송동</span><div class="track"><div class="fill" style="width:79%; background:#ff8ba0;">1,060동</div></div><span class="v">78.5%</span></div>
+      <div class="rowbar"><span class="nm">중동</span><div class="track"><div class="fill" style="width:68%; background:#ff8ba0;">724동</div></div><span class="v">67.5%</span></div>
+      <div class="rowbar"><span class="nm">우동</span><div class="track"><div class="fill" style="width:59%; background:#ffd1da; color:#c1102f;">581동</div></div><span class="v">59.1%</span></div>
+      <div class="rowbar"><span class="nm">좌동</span><div class="track"><div class="fill" style="width:51%; background:#ffd1da; color:#c1102f;">368동</div></div><span class="v">50.8%</span></div>
+      <div class="callout" style="margin-top:12px; font-size:13px;"><strong>노유자시설 64곳</strong> — 어르신·아동 시설이 3층 이상인데 승강기 없음 → 승강기 지원사업 <strong>1순위 목록</strong></div>
+    </div>
+    <div>
+      <div class="flow" style="flex-direction:column; align-items:stretch; gap:7px;">
+        <div class="node">① 트립 (43,891건) → 갭 지도<small>반송2동 시설 1개당 81.7건</small></div>
+        <div class="node">② 인구 (388,763명) → 숨은수요<small>1~4위: 반송·반여 벨트</small></div>
+        <div class="node">③ 건물 (22,806동) → 무승강기<small>반송동 97.7%</small></div>
+        <div style="text-align:center;" class="arr">▼</div>
+        <div class="node" style="background:#222; color:#fff; border-color:#222;">독립적인 세 방법, 같은 동네<small style="color:#c9c9c9;">우연이 아니라 구조 — 반송·반여 벨트</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">09</span></div>
+</section>
+
+<!-- 9. 기능① 사각지대 지도 + 랭킹 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ① — 사각지대 지도 + 우선순위 랭킹</span></div>
+  <div class="qrow"><span class="qwho">의회 · 구청</span><h1 class="q">"어느 동부터 개선해야 합니까<span class="qm">?</span>"</h1><span class="ctrl">좌측 내비 [<span class="dot">사각지대 지도</span>] · [<span class="dot">랭킹</span>] 탭 · <span class="dot">☑</span> 갭 지수</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-map.png" alt="갭 지도와 랭킹"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">좌4동<small>시설 1개당 283건</small></div><p>지도가 <strong>즉시 가장 붉게</strong> — 수요 7,358건(1위)에 시설은 26개뿐</p></div>
+      <div class="mini"><div class="k">증거</div><p>랭킹 탭: 18개 동 전체를 <strong>같은 기준</strong>으로 정렬 + 동별 <strong>"무엇이" 부족한지</strong>(주차장·승강기…)까지 표시</p></div>
+      <div class="mini dark"><div class="k">비교</div><p>관광지 우2동은 시설 1개당 <strong>26.1건</strong> — 좌4동과 <strong>10배</strong> 차이</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">10</span></div>
+</section>
+
+<!-- 10. 기능② 시설 레이어 필터 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ② — 시설 레이어 필터</span></div>
+  <div class="qrow"><span class="qwho">공단 · 구청</span><h1 class="q">"시설이 실제로 어디에 있는지 종류별로 볼 수 있나요<span class="qm">?</span>"</h1><span class="ctrl">지도 위 <span class="dot">칩 선택</span> — 6종 토글</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-layers.png" alt="시설 레이어 필터"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">1,792<small>개 시설을 점으로</small></div><p>화장실 310 · 주차장 348 · 충전소 16 · 승강기 584 · 무장애가게 321 · 관광지 213 — <strong>칩 하나로 켜고 끄기</strong></p></div>
+      <div class="mini"><div class="k">증거</div><p>점을 겹치는 순간 보임 — 시설은 <strong>해안에 몰리고</strong>, 붉은 사각지대 동네는 <strong>비어 있음</strong></p></div>
+      <div class="mini dark"><div class="k">한 칩의 발견</div><p>충전소 칩만 켜면 점이 <strong>16개</strong> — 8개 동은 0곳, 희소성 자체가 발견</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">11</span></div>
+</section>
+
+<!-- 11. 기능③ 격자 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ③ — 400m 격자 수요 밀도</span></div>
+  <div class="qrow"><span class="qwho">구청 · 예산부서</span><h1 class="q">"동 단위는 너무 넓습니다 — 정확히 어느 블록입니까<span class="qm">?</span>"</h1><span class="ctrl">[행정동 | <span class="dot">격자</span>] 전환</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-grid.png" alt="격자 수요 밀도"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">400m<small>격자 단위로</small></div><p>"좌4동 어딘가"가 아니라 <strong>병원 앞 몇 개 블록</strong> — 예산서에 쓸 수 있는 해상도</p></div>
+      <div class="mini"><div class="k">증거</div><p>동 평균이 희석하던 <strong>골목 단위 수요 집중</strong>이 붉은 셀로 드러남</p></div>
+      <div class="mini dark"><div class="k">신뢰 장치</div><p>3건 미만 격자는 표시 안 함 — <strong>개인 비식별 집계</strong> 설계</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">12</span></div>
+</section>
+
+<!-- 12. 기능④ 취소율 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ④ — 취소율 오버레이</span></div>
+  <div class="qrow"><span class="qwho">공단 · 운영기획</span><h1 class="q">"완료된 운행만 보면 충분하지 않나요<span class="qm">?</span>"</h1><span class="ctrl"><span class="dot">☑</span> 취소율 체크</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-cancel.png" alt="취소율 오버레이"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">6,238건<small>이 안 보입니다</small></div><p>전체 예약의 <strong>14.2%가 취소</strong> — 완료 데이터에는 없는 '가려다 포기한 외출'</p></div>
+      <div class="mini"><div class="k">증거</div><p>체크 하나로 지도가 <strong>목적지별 취소율</strong>로 재색칠 — 미충족 수요의 지도</p></div>
+      <div class="mini dark"><div class="k">발견</div><p>취소가 몰리는 동네가 <strong>갭 사각지대 벨트와 겹침</strong> — 인프라 부족의 또 다른 증거</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">13</span></div>
+</section>
+
+<!-- 13. 기능⑤ 동 상세 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑤ — 동 상세 (자동 요약)</span></div>
+  <div class="qrow"><span class="qwho">공단 · 운영기획</span><h1 class="q">"보고서에 바로 쓸 자료를 받을 수 있나요<span class="qm">?</span>"</h1><span class="ctrl">동 클릭 → [<span class="dot">상세</span>] 탭</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-detail.png" alt="좌4동 상세"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">3클릭<small>← 기존 3일</small></div><p>동 클릭 → <strong>요약 문장 자동 생성</strong> + 12개 지표 + 유형별 부족 진단 — 캡처하면 보고서 완성</p></div>
+      <div class="mini"><div class="k">증거</div><p>"좌4동은 수요 1위(7,358건)이나 시설 26개 — 1개당 <strong>283건</strong>" — 문장이 화면에 이미 쓰여 있음</p></div>
+      <div class="mini dark"><div class="k">의회 답변</div><p>"내려서 갈 데는 있나?"에 <strong>숫자로 답하는 화면</strong>이 처음 생김</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">14</span></div>
+</section>
+
+<!-- 14. 기능⑥ 매트릭스 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑥ — 수요×공급 매트릭스</span></div>
+  <div class="qrow"><span class="qwho">구청 · 감사 대응</span><h1 class="q">"왜 우리 동은 선정되지 않았나요<span class="qm">?</span>"</h1><span class="ctrl">[<span class="dot">매트릭스</span>] 탭</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-matrix.png" alt="매트릭스"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">사분면<small>이 근거입니다</small></div><p>수요(세로)×공급(가로) — <strong>좌상단(고수요·저공급)이 1순위</strong>, 18개 동 전부가 같은 기준 위에</p></div>
+      <div class="mini"><div class="k">증거</div><p>좌4동·반송2동이 1순위 사분면에, 관광지 우2동·중1동은 <strong>충족 사분면</strong>에 — 점 클릭 → 상세</p></div>
+      <div class="mini dark"><div class="k">감사 대응</div><p>선정·탈락 근거가 <strong>차트 그 자체</strong> — 민원 순 선정의 리스크 제거</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">15</span></div>
+</section>
+
+<!-- 15. 기능⑦ 조사 우선순위 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑦ — 조사 우선순위</span></div>
+  <div class="qrow"><span class="qwho">윌체어 · 오퍼레이션</span><h1 class="q">"미조사 4,826곳, 어디부터 가야 하죠<span class="qm">?</span>"</h1><span class="ctrl">[<span class="dot">조사 우선순위</span>] 탭</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-survey.png" alt="조사 우선순위"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">5,407건<small>— 1순위 가게의 주변 수요</small></div><p>1순위: <strong>백병원 앞 돈까스집</strong> — 휠체어 이용자가 이미 몰리는데 접근성 정보 없음</p></div>
+      <div class="mini"><div class="k">증거</div><p>동별 <strong>휠체어 수요 × 정보 공백</strong> 점수 + 가게별 주변 수요 — 조사 동선이 그대로 나옴</p></div>
+      <div class="mini dark"><div class="k">효과</div><p>하루 10곳 실사 기준 <strong>무작위 2년치</strong> 조사가 수요순 로드맵으로</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">16</span></div>
+</section>
+
+<!-- 16. 기능⑧ 충전 사각지대 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑧ — 충전 사각지대</span></div>
+  <div class="qrow"><span class="qwho">공단 · 구청</span><h1 class="q">"올해 남은 예산으로 당장 할 수 있는 건 뭔가요<span class="qm">?</span>"</h1><span class="ctrl"><span class="dot">⚡</span> 충전 사각지대 토글</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-charger.png" alt="충전 사각지대"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">충전소<small>— 콘센트와 표지판</small></div><p>공사가 아닙니다 — <strong>가장 저비용·고임팩트</strong> 개선. 전동휠체어 방전은 안전 사고</p></div>
+      <div class="mini"><div class="k">증거</div><p>토글 하나로 충전소 16곳 <strong>반경 500m</strong> + 그 밖의 고수요 격자가 <strong>붉은 점선</strong>으로 — 설치 후보가 좌표 수준</p></div>
+      <div class="mini dark"><div class="k">현황</div><p>구 전체 <strong>16곳</strong> · 8개 동 0곳 — 사각지대 벨트와 병원 주변부터</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">17</span></div>
+</section>
+
+<!-- 17. 기능⑨ 숨은 수요 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑨ — 숨은 수요 뷰</span></div>
+  <div class="qrow"><span class="qwho">구청 · 복지정책</span><h1 class="q">"이동 기록이 없으면 수요가 없는 것 아닌가요<span class="qm">?</span>"</h1><span class="ctrl">좌측 내비 [<span class="dot">숨은 수요</span>] 탭</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-latent.png" alt="숨은 수요 뷰"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">2,591명<small>vs 연 0.86건</small></div><p>반송2동 — 등록장애인 <strong>구 1위(2위의 2.3배)</strong>인데 1인당 이동은 좌4동의 <strong>1/10</strong></p></div>
+      <div class="mini"><div class="k">증거</div><p>산점도 좌상단(장애인 많음·이동 적음)에 <strong>반송·반여 벨트</strong>가 몰림 — 숨은수요 1~4위</p></div>
+      <div class="mini dark"><div class="k">의미</div><p>수요가 없는 게 아니라 <strong>발현되지 못한 것</strong> — 외출 포기 66.8%가 사는 곳을 데이터로 특정</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">18</span></div>
+</section>
+
+<!-- 18. 4-b 완성도·실현 가능성 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 구현 완성도 및 실현 가능성</span></div>
+  <h1 class="t">오늘 데이터를 바꿔 끼우면, <span class="hl">내일 다른 구에서</span> 돌아갑니다</h1>
+  <div class="cards" style="margin-bottom:16px;">
+    <div class="card"><div class="label">완성도</div><p class="b" style="font-size:12.5px;">동작하는 대시보드 · 전 수치 <strong>자동 검증 ALL PASS</strong> · 무서버 정적 구조 · 집계-only 개인정보 설계</p></div>
+    <div class="card"><div class="label">즉시 활용</div><p class="b" style="font-size:12.5px;"><strong>공단</strong> 의회 답변·증차 근거 / <strong>구청</strong> 공모 신청서·노유자 64곳 승강기 / <strong>윌체어</strong> 조사 동선 + SaaS 모듈</p></div>
+    <div class="card"><div class="label">확장성</div><p class="b" style="font-size:12.5px;">두리발 데이터 공공개방 → <strong>부산 16개 구·군</strong> → 전국 226개 지자체의 5~8개월 현장조사 대체</p></div>
+  </div>
+  <table class="tbl" style="margin-bottom:14px;">
+    <tr><th>우선순위</th><th>지역</th><th>근거 (데이터)</th><th>개선 내용</th></tr>
+    <tr class="hot"><td>1순위</td><td>좌4동 (병원 상권)</td><td>발현 수요 1위 · 시설 1개당 283건</td><td>충전소·화장실 신설, 무장애가게 집중 조사</td></tr>
+    <tr class="hot"><td>2순위</td><td>반송·반여 벨트</td><td>숨은수요 1~4위 · 무승강기 94~98%</td><td>노유자시설 승강기, 1층 점포 전환, 충전소</td></tr>
+    <tr><td>유지</td><td>우2동·중1동 (관광지)</td><td>시설 1개당 26~33건</td><td>신규 투자 대신 정보 연결</td></tr>
+  </table>
+  <div class="callout"><strong>두리발이 데려다준 그곳에, 내릴 수 있는 도시.</strong> 우선순위는 저희가 아니라 데이터가 정했습니다.</div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL · 데이터 준수: 원본 비공개 · 개인 비식별 · 집계만 공표</span><span class="pagenum">19</span></div>
+</section>
+
+</body>
+</html>

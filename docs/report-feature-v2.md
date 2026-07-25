@@ -1,123 +1,123 @@
-# Report — Feature v2: 전 데이터셋 활용 확장 (숨은 수요 · 건물 접근성 · 관광지)
+# Report — Feature v2: Using Every Dataset (Hidden Demand · Building Access · Attractions)
 
-> DIVE 2026 · 부산시설공단 × 윌체어(WillChair)
-> v1 대비 추가분: 커밋 `fd1baa7`(관광지) + `4327ec3`(좌측 내비 + 2개 신규 뷰)
-> 선행 문서: `docs/report-v1.md` (F1–F10) · `docs/PRD.md` · `docs/persona-dashboard-user.md`
-
----
-
-## 0. v2의 한 문장
-
-**"이동한 사람(v1)만 보던 대시보드가, 이동하지 못한 사람과 오르지 못하는 건물까지 봅니다."**
-
-v1은 두리발 43,891건 — *이미 이동한 사람들* — 로 사각지대를 찾았습니다. v2는 제공된 11개 데이터셋을 **전부** 결합해, 트립 데이터가 구조적으로 볼 수 없는 두 개의 사각지대를 추가로 밝힙니다:
-
-1. **숨은 수요** — 장애인·고령 인구는 많은데 이동이 발현되지 않는 동네 (file 08+09)
-2. **수직 장벽** — 승강기 없는 3층 이상 건물 9,206동 (file 11)
-3. (+) **관광지 접근성 공백** — 부산 명소 213곳의 접근성 정보 유무 (공공 API 확장 데이터)
-
-세 방법이 서로 독립적인데도 **같은 반송·반여 벨트**를 가리킵니다 — 삼각측량(triangulation)이 v2의 핵심 설득 구조입니다.
+> DIVE 2026 · Busan Facilities Corporation × WillChair
+> Delta over v1: commits `fd1baa7` (attractions layer) + `4327ec3` (left nav + two new views)
+> Prior docs: `docs/report-v1.md` (F1–F10) · `docs/PRD.md` · `docs/persona-dashboard-user.md`
 
 ---
 
-## 1. 새 정보 구조 — 좌측 내비게이션 (SideNav)
+## 0. The v2 Thesis in One Sentence
 
-**What** — 화면 왼쪽 세로 레일로 3개 뷰 전환: ① 사각지대 지도(v1 전체) ② 숨은 수요 ③ 건물 접근성. 헤더 부제와 하단 KPI 4종이 뷰에 맞춰 바뀌고, 지도 전용 컨트롤(행정동/격자, 갭/취소율, 충전 사각지대)은 지도 뷰에서만 노출됩니다.
+**"A dashboard that only watched people who travel (v1) now also sees the people who can't — and the buildings they can't climb."**
 
-**Why (문제)** — v1의 우측 탭(상세/랭킹/조사/매트릭스)은 *하나의 질문*(어디가 부족한가)의 각도들이었습니다. v2의 신규 분석은 질문 자체가 다릅니다("누가 못 나오고 있나", "건물이 오를 수 있나") — 같은 탭 줄에 끼우면 이야기가 섞입니다.
+v1 located blind spots using 43,891 Duriball trips — records of *people who already move*. v2 joins **all 11 provided datasets** and exposes two blind spots that trip data is structurally incapable of seeing:
 
-**Value** — 발표 동선이 곧 UI 동선이 됩니다: 지도(현상) → 숨은 수요(원인) → 건물(구조) 순서로 클릭 세 번이면 논증이 완결됩니다. 김정훈의 "3클릭" 성공 기준을 뷰 전환에도 유지.
+1. **Hidden demand** — dongs full of disabled and elderly residents whose mobility never materializes into trips (files 08+09)
+2. **The vertical barrier** — 9,206 multi-floor buildings without elevators (file 11)
+3. (+) **The tourism information vacuum** — accessibility info coverage for 213 Busan attractions (public-API extension data)
+
+Three independent methods, three different datasets — and they all point at **the same Bansong·Banyeo belt**. That triangulation is v2's core persuasive structure.
 
 ---
 
-## 2. N1 — 숨은 수요 뷰 (좌측 내비 ②) · file 08 + 09
+## 1. New Information Architecture — Left Navigation Rail (SideNav)
 
-### 데이터 파이프라인
-- **File 08 (장애인 연령·정도별 등록현황)**: 병합셀 보고서 포맷 15개 월별 시트 중 최신(25.12) 파싱 — 동별 등록장애인·심한장애·65세 이상 장애인. 검증: 합계 17,293명, 반송2동 2,591명(심한장애 1,132명).
-- **File 09 (읍면동별 5세별 주민등록인구)**: 전각공백·제-표기(반송제2동)·forward-fill 구조 정규화, 최신월(2026.03) — 동별 총인구·65세 이상. 검증: 구 전체 371,470명.
-- 산출 지표 (dong_summary.json 확장):
+**What** — A vertical rail on the far left switches between three views: ① Blind-Spot Map (all of v1) ② Hidden Demand ③ Building Access. The header subtitle and the four bottom KPIs swap per view; map-only controls (행정동/격자, gap/cancel overlays, charger dead-zones) appear only on the map view. Styled per `DESIGN-airbnb.md`: lucide glyphs in surface-strong icon circles, ink/muted transparent tabs, and a Rausch underline rule on the active tab.
 
-| 지표 | 정의 | 뜻 |
+**Why (problem)** — v1's right-rail tabs (Detail/Ranking/Survey/Matrix) were four angles on *one question*: "where is infrastructure lacking?" The v2 analyses ask different questions entirely ("who never gets to leave home?", "can the buildings even be entered?"). Cramming them into the same tab row would blur the argument.
+
+**Value** — The presentation flow becomes the UI flow: Map (the symptom) → Hidden Demand (the people) → Buildings (the structure). Three clicks complete the argument — extending 김정훈's "3-click" success criterion to view switching.
+
+---
+
+## 2. N1 — Hidden Demand View (left nav ②) · files 08 + 09
+
+### Data pipeline
+- **File 08 (registered disabled by age & severity)**: merged-cell report format, 15 monthly sheets — latest (25.12) parsed for per-dong registered disabled, severe-disability, and 65+ counts. Verified: gu total 17,293; 반송2동 2,591 (1,132 severe).
+- **File 09 (resident population by 5-year age band)**: full-width spaces, 제-format names (반송제2동), forward-fill structure normalized; latest month (2026.03) — per-dong total and 65+ population. Verified: gu total 371,470.
+- Metrics added to `dong_summary.json`:
+
+| Metric | Definition | Meaning |
 |---|---|---|
-| `disabled_per_1k` | 등록장애인 ÷ 인구 × 1,000 | 장애인 밀도 |
-| `elderly_share` | 65세+ ÷ 총인구 | 고령화 |
-| `demand_rate` | 휠체어 트립 ÷ 등록장애인 | **수요 발현율** (1인당 연간 이동) |
-| `latent_z` | z(밀도) + z(고령) − z(발현율) | **숨은수요지수** |
+| `disabled_per_1k` | registered disabled ÷ population × 1,000 | disability density |
+| `elderly_share` | 65+ ÷ total population | aging level |
+| `demand_rate` | wheelchair trips ÷ registered disabled | **demand-expression rate** (trips per person per year) |
+| `latent_z` | z(density) + z(aging) − z(expression rate) | **Hidden-Demand Index** |
 
-### 화면
-숨은수요지수 초로플레스(선택·툴팁 연동) + 밀도×발현율 산점도(좌상단 = 숨은 수요, 점 크기 = 인구) + 랭킹 TOP 10 + 동별 자동 요약 문장(`latent_summary_ko`) + 방법론 캐비앳 칩("이동수요는 목적지 기준 — 발현율은 근사치").
+### The screen
+Hidden-Demand Index choropleth (selection + tooltips synced app-wide) + a density-vs-expression scatter (top-left quadrant = hidden demand, dot size = population) + a top-10 latent ranking + an auto-generated per-dong summary sentence (`latent_summary_ko`) + a methodology caveat chip ("trips are destination-based — the per-person rate is an approximation").
 
-### 발견 (검증 게이트 통과 수치)
-- **반송2동: 등록장애인 구 1위 2,591명 — 2위의 2.3배 — 인데 1인당 휠체어 이동은 연 0.86건.** 좌4동(약 9건)의 1/10.
-- **숨은수요 랭킹 1–4위 = 반송2동·반송1동·반여3동·반여2동** — v1 갭 지도의 사각지대 벨트와 동일 지역. 65세 이상 인구 40%+ 동네들.
-- 구 전체: 장애인 중 65세 이상 59%, 심한장애 37% — "장애와 고령화의 중첩"이 수치로.
+### Findings (all enforced by the verify gate)
+- **반송2동: the most registered disabled residents in the gu — 2,591, 2.3× the runner-up — yet only 0.86 wheelchair trips per person per year.** One-tenth of 좌4동 (~9/year).
+- **Latent ranks 1–4 are 반송2동 · 반송1동 · 반여3동 · 반여2동** — precisely the blind-spot belt from the v1 gap map, in neighborhoods where over 40% of residents are 65+.
+- Gu-wide: 59% of registered disabled are 65+, 37% severely disabled — "the overlap of disability and aging" as hard numbers.
 
-### 문제 해결 / 가치 (페르소나)
-- **구조적 블라인드스팟 제거**: 트립 데이터는 이동을 포기한 66.8%를 못 봅니다. 낮은 수요처럼 보이는 동네가 실은 *가장 못 나가는* 동네일 수 있음 — 이제 그걸 지도로 증명합니다.
-- **김정훈(공단)**: 의회 단골 질문 "인구 대비로 봐도 그런가?"에 대한 선제 답변. 좌4동(절대수요 1위)과 반송2동(잠재수요 1위)을 분리해 이중 근거로 방어.
-- **박소연(구청)**: 심한장애 가중 수치는 복지예산 신청서의 심사 통과 언어. "반송2동, 심한장애 1,132명, 발현율 최하위" — 복사해서 붙이는 한 줄.
-- **정미경(이용자)**: 예약을 끊은 이웃들이 통계에서 처음으로 '보이는 사람'이 됨.
-
----
-
-## 3. N2 — 건물 접근성 뷰 (좌측 내비 ③) · file 11
-
-### 데이터 파이프라인
-- **File 11 (건축물대장 표제부, 22,806동)**: 주건축물만 필터(22,188동) → 대지위치에서 법정동 추출 → 지상층수 ≥ 3 & 승용승강기수 = 0 집계 → `building_access.json` (법정동별 총수/무승강기수/비율/용도 분류 + 법정동→행정동 매핑).
-- 좌표가 없는 대장 데이터의 정직한 처리: **지도를 그리지 않고** 법정동 막대로 표현, 캐비앳 칩 명시. (가짜 정밀도로 심사에서 역공당하지 않기.)
-
-### 발견 (검증 게이트 통과 수치)
-- **3층 이상 주건축물 11,020동 중 9,206동(83.5%)에 승강기 없음.**
-- **반송동 97.7% · 반여동 94.7%** — 사각지대 벨트의 세 번째 독립 증거.
-- 용도별: 단독주택 4,670 · 공동주택 2,617 · 근린생활 1,471 · **노유자시설 64**.
-
-### 화면
-KPI 밴드(11,020 / 9,206 / 83.5% / 노유자 64) + 법정동 막대 랭킹(포함 행정동 표기) + 용도 스택바 + "사각지대 지도와 겹칩니다" 내러티브 카드 + 정책 제안 카드 3종.
-
-### 문제 해결 / 가치 (페르소나)
-- **두 번째 구조적 블라인드스팟**: 편의시설 카운트는 공공 인프라만 봅니다. 건물 자체가 장벽이면 — 휠체어에게 2층 위는 존재하지 않는 도시.
-- **가장 날카로운 팩트 하나**: **노유자시설 64곳 — 어르신·아동이 이용하는 시설이 3층 이상인데 승강기가 없음.** 박소연의 승강기 설치 지원사업 1순위 리스트가 그대로 나옵니다 (감사 대비 근거 포함).
-- **이수민(윌체어)**: 수직 접근이 불가능한 벨트에서는 1층 점포의 무장애 전환이 유일한 대안 → 조사 우선순위(F8)와 연동되는 영업 논리.
-- **삼각측량 완성**: 갭 지도(트립) × 숨은 수요(인구) × 수직 장벽(건물) — 서로 다른 세 데이터가 같은 동네를 가리킴. "우연이 아니라 구조"라는 창의성 20점용 논증.
+### Problems solved / value (personas)
+- **Removes a structural blind spot**: trip data cannot see the 66.8% who gave up going out. A dong that looks "low demand" may simply be the one people can't leave — and now the map proves it.
+- **김정훈 (Facilities Corp.)**: a pre-built answer to the standing council question "does it still hold per capita?" — 좌4동 (No. 1 in absolute demand) and 반송2동 (No. 1 in latent demand) become a two-pronged defense.
+- **박소연 (district office)**: severity-weighted numbers are the language that passes welfare-budget review. "반송2동 — 1,132 severely disabled residents, lowest expression rate in the gu" is a copy-paste sentence for a funding application.
+- **정미경 (wheelchair user)**: the neighbors who stopped booking rides finally become visible in the statistics.
 
 ---
 
-## 4. A1 — 관광지 접근성 레이어 (지도 뷰 토글) · 공공 API 확장 데이터
+## 3. N2 — Building Access View (left nav ③) · file 11
 
-**What** — 부산 공공데이터 관광 API(AttractionService)에서 수집한 명소 213곳을 지도 레이어로 추가 (`fetch_busan_data.py` → `attractions.json`). 툴팁에 명소명·주소·**접근성 정보 유무**(♿ 보유 / ❌ Not Available)를 표시.
+### Data pipeline
+- **File 11 (building ledger 표제부, 22,806 buildings)**: filter to primary buildings (22,188) → extract 법정동 from the parcel address → aggregate `floors ≥ 3 AND passenger elevators = 0` → `building_access.json` (per-법정동 totals, no-elevator counts/percentages, use-type breakdown, plus a 법정동→행정동 mapping for narrative cross-links).
+- Honest handling of a coordinate-less ledger: **no map is drawn.** The data renders as per-법정동 bars with an explicit caveat chip. (No fake precision for judges to attack in Q&A.)
 
-**Why (문제)** — 제공 데이터는 '생활 접근성'(식당·화장실·주차장) 중심. 그러나 외출의 목적에는 여가도 있습니다 — 관광도시 부산에서 휠체어 이용자의 '갈 만한 곳' 정보 공백은 무장애가게 93.7% 공백의 관광 버전입니다.
+### Findings (all enforced by the verify gate)
+- **Of 11,020 primary buildings with 3+ floors, 9,206 (83.5%) have no elevator.**
+- **반송동 97.7% · 반여동 94.7%** — a third, fully independent piece of evidence against the same belt.
+- By use: detached housing 4,670 · apartment housing 2,617 · neighborhood commercial 1,471 · **elderly/childcare facilities (노유자시설) 64**.
 
-**Value** — (a) 두리발 수요 히트맵 위에 명소를 겹치면 *휠체어로 갈 수 있다고 확인된 명소*가 얼마나 드문지 즉시 보임; (b) 외부 공공 API를 자발적으로 결합한 확장성 시연 — "제공 데이터만 썼다"를 넘어서는 가점 요소; (c) 윌체어 SaaS의 관광 버전(무장애 여행 코스) 비전으로 연결.
+### The screen
+KPI band (11,020 / 9,206 / 83.5% / 64) + per-법정동 bar ranking (covered 행정동 listed under each name) + use-type stacked bar + an "it overlaps the blind-spot map" narrative card + three policy-proposal cards.
 
-*한계 (정직하게)*: 시 전역 213곳 중 해운대구는 17곳뿐이라 동 단위 분석에는 미편입 — 레이어·스토리텔링 용도로 한정. 접근성 필드도 '정보 유무'이지 실사 검증이 아님.
+### Problems solved / value (personas)
+- **The second structural blind spot**: facility counts only measure public infrastructure. When the building stock itself is the barrier, anything above the second floor is a city that doesn't exist for a wheelchair.
+- **The single sharpest fact**: **64 노유자시설 — facilities built *for* the elderly and children — have 3+ floors and no elevator.** That is 박소연's audit-proof priority list for the elevator-installation subsidy program, ready as printed.
+- **이수민 (WillChair)**: in a belt where vertical access is impossible, converting ground-floor stores is the only viable path — a sales argument that plugs directly into the survey-priority feature (F8).
+- **Triangulation complete**: gap map (trips) × hidden demand (population) × vertical barrier (buildings) — three different datasets indict the same neighborhoods by three different methods. "Not a coincidence — a structure." That is the argument aimed at the 20-point creativity criterion.
 
 ---
 
-## 5. 검증 · 데이터 규칙 (v2 추가분)
+## 4. A1 — Attractions Accessibility Layer (map-view toggle) · public-API extension data
 
-- `verify_outputs.py`에 **13개 신규 어서션** 추가, 전부 PASS: 17,293 / 6,467 / 반송2동 2,591·1,132 / 371,470 / 11,020 / 9,206 / 83.5% / 반송동 97.7% / 반여동 94.7% / 반송2동 latent_rank ≤ 3 등.
-- 신규 산출물은 전부 동/법정동 **집계**만 — 개인 단위 정보 없음 (인구·등록 통계는 공표 자료).
-- File 10(총괄표제부)은 의도적 미사용: file 11의 요약본이며 주최측이 참고용으로 명시 — Q&A 답변 준비 완료.
+**What** — 213 Busan attractions collected from the public tourism API (`AttractionService`) via `fetch_busan_data.py` → `attractions.json`, rendered as a toggleable map layer. Tooltips show name, address, and **accessibility info availability** (♿ available / ❌ not available), with per-feature accessibility badges.
 
-## 6. 데이터셋 활용 현황 (v2 완료 시점)
+**Why (problem)** — The provided datasets cover *daily-life* accessibility (restaurants, restrooms, parking). But outings also mean leisure — and in a tourism city like Busan, the information vacuum about "places worth going" is the tourism version of the 93.7% restaurant vacuum.
 
-| # | 데이터셋 | v1 | v2 | 쓰임 |
+**Value** — (a) overlaying attractions on the demand heatmap instantly shows how few destinations are *confirmed* wheelchair-accessible; (b) voluntarily joining an external public API demonstrates extensibility beyond "we used what we were given"; (c) it seeds the tourism edition of WillChair's SaaS vision (barrier-free travel courses).
+
+*Limitations (stated honestly)*: only 17 of the 213 attractions fall inside Haeundae-gu, so the layer is excluded from dong-level analytics — it serves overlay/storytelling purposes only. The accessibility field also records *information availability*, not a field-verified audit.
+
+---
+
+## 5. Verification & Data Rules (v2 delta)
+
+- **13 new assertions** added to `verify_outputs.py`, all PASS: 17,293 / 6,467 / 반송2동 2,591 · 1,132 / 371,470 / 11,020 / 9,206 / 83.5% / 반송동 97.7% / 반여동 94.7% / 반송2동 latent_rank ≤ 3, etc.
+- Every new output is a dong- or 법정동-level **aggregate** — no individual-level records (population and registration statistics are officially published data).
+- File 10 (총괄표제부) deliberately unused: it is a summary of file 11 and marked reference-only by the organizers — the Q&A answer is ready.
+
+## 6. Dataset Usage Matrix (as of v2)
+
+| # | Dataset | v1 | v2 | Role |
 |---|---|---|---|---|
-| 01 | 두리발 이동수요 | ✅ | ✅ | 모든 수요 지표 + 발현율 분자 |
-| 02 | 상가(음식점) | ✅ | ✅ | BF 커버리지 분모, 조사 우선순위 |
-| 03 | 무장애가게 | ✅ | ✅ | 공급 레이어, 커버리지 |
-| 04–07 | 화장실/주차장/충전소/승강기 | ✅ | ✅ | 공급 레이어, F9 |
-| 08 | 장애인 등록현황 | — | ✅ **N1** | 숨은수요지수 분모·심한장애 가중 |
-| 09 | 주민등록인구 | — | ✅ **N1** | 밀도·고령화 |
-| 10 | 총괄표제부 | — | 참고용 (의도적 미사용) | — |
-| 11 | 표제부 | — | ✅ **N2** | 수직 장벽 |
-| +α | 부산 관광 API | — | ✅ **A1** | 관광지 접근성 레이어 |
+| 01 | Duriball mobility demand | ✅ | ✅ | every demand metric + expression-rate numerator |
+| 02 | Commercial registry (restaurants) | ✅ | ✅ | BF-coverage denominator, survey priority |
+| 03 | Barrier-free stores | ✅ | ✅ | supply layer, coverage |
+| 04–07 | Restrooms / parking / chargers / elevators | ✅ | ✅ | supply layer, F9 |
+| 08 | Registered disabled statistics | — | ✅ **N1** | Hidden-Demand Index denominator, severity weighting |
+| 09 | Resident population | — | ✅ **N1** | density, aging |
+| 10 | Building ledger summary | — | reference-only (deliberate) | — |
+| 11 | Building ledger per-building | — | ✅ **N2** | vertical barrier |
+| +α | Busan tourism API | — | ✅ **A1** | attractions accessibility layer |
 
-## 7. 발표 스토리라인 업데이트 (v2 반영)
+## 7. Updated Presentation Storyline (with v2)
 
-1. **훅**: "두리발은 데려다줍니다. 그런데 내릴 수 있습니까?" (v1)
-2. **Q1–Q4**: 갭 지도 → 좌4동 283건/시설 (v1)
-3. **반전 (v2)**: "그런데 지도에 안 보이는 사람들이 있습니다" → 숨은 수요 뷰: 반송2동, 장애인 1위·이동 최하위
-4. **구조 (v2)**: 건물 접근성 뷰: 같은 벨트, 승강기 없는 건물 97.7% — *세 데이터가 같은 곳을 가리킵니다*
-5. **클로징**: 좌4동엔 시설을(발현된 수요), 반송·반여엔 승강기·충전소·조사를(숨은 수요) — 우선순위는 데이터가 정했습니다.
+1. **Hook**: "Duriball gets you there. But can you get out of the van?" (v1)
+2. **Q1–Q4**: gap map → 좌4동, 283 trips per facility (v1)
+3. **The twist (v2)**: "But some people never appear on this map at all" → Hidden Demand view: 반송2동 — most disabled residents, lowest per-person mobility
+4. **The structure (v2)**: Building Access view: same belt, 97.7% of multi-floor buildings without elevators — *three datasets, one neighborhood*
+5. **Closing**: facilities for 좌4동 (expressed demand); elevators, chargers, and surveys for 반송·반여 (hidden demand) — the priorities were set by the data, not by us.
