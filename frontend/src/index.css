@@ -94,6 +94,19 @@
   transform: scale(1.12);
 }
 
+.adive-marker.facility-analysis {
+  background: #0f6b6a;
+}
+
+.adive-marker.facility-analysis.is-pair {
+  outline: 3px solid #e26d2a;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px rgba(226, 109, 42, 0.25),
+    0 6px 16px rgba(16, 35, 43, 0.35);
+  transform: scale(1.2);
+}
+
 .adive-marker.restaurant {
   background: #0f6b6a;
 }
@@ -105,6 +118,15 @@
 }
 .adive-marker.charging {
   background: #e26d2a;
+}
+.adive-marker.duribal {
+  background: #c45c1a;
+}
+.adive-marker.store {
+  background: #0f6b6a;
+}
+.adive-marker.elevator {
+  background: #5b6b75;
 }
 
 .leaflet-container {

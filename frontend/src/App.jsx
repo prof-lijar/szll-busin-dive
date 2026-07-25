@@ -1,17 +1,19 @@
 import { Navigate, Route, Router, useRouter } from "./components/router/Router"
 import MapPage from "./pages/dashboard/MapPage"
-import PrioritiesPlaceholderPage from "./pages/dashboard/PrioritiesPlaceholderPage"
 import CitizenView from "./components/citizen/CitizenView"
-import DashboardView from "./components/dashboard/DashboardView"
 import VerifyView from "./components/verify/VerifyView"
 import AdminLayout from "./layouts/AdminLayout"
 import { useLocale } from "./i18n/LocaleContext"
 import MainPage from "./pages/main/MainPage"
 
-function LegacyShell({ title, subtitle, children }) {
+function LegacyShell({ title, subtitle, flush = false, children }) {
   return (
-    <AdminLayout title={title} subtitle={subtitle}>
-      <div className="mx-auto max-w-[1600px]">{children}</div>
+    <AdminLayout title={title} subtitle={subtitle} flush={flush}>
+      {flush ? (
+        <div className="h-full min-h-0">{children}</div>
+      ) : (
+        <div className="mx-auto max-w-[1600px]">{children}</div>
+      )}
     </AdminLayout>
   )
 }
@@ -30,20 +32,19 @@ function Routes() {
         <MapPage />
       </Route>
       <Route path="/dashboard/priorities">
-        <PrioritiesPlaceholderPage />
-      </Route>
-      <Route path="/dashboard/demand">
-        <LegacyShell title={t.demandPage.title} subtitle={t.demandPage.subtitle}>
-          <DashboardView />
-        </LegacyShell>
+        <Navigate to="/dashboard/map" />
       </Route>
       <Route path="/citizen">
-        <LegacyShell title={t.citizenPage.title} subtitle={t.citizenPage.subtitle}>
+        <LegacyShell flush>
           <CitizenView />
         </LegacyShell>
       </Route>
       <Route path="/verify">
-        <LegacyShell title={t.verifyPage.title} subtitle={t.verifyPage.subtitle}>
+        <LegacyShell
+          title={t.verifyPage.title}
+          subtitle={t.verifyPage.subtitle || t.facilityAnalysisPage?.subtitle}
+          flush
+        >
           <VerifyView />
         </LegacyShell>
       </Route>

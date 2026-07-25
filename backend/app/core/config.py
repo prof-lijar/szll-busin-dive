@@ -43,6 +43,11 @@ class Settings:
     # Security Configuration
     SECRET_KEY: str = os.getenv("SECRET_KEY", "dev_secret_key_busan_accessibility_2026_demo_only")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
+
+    # Governor agent (Letsur OpenAI-compatible gateway via Google ADK / LiteLLM)
+    LETSUR_API_KEY: str = os.getenv("LETSUR_API_KEY") or os.getenv("OPENAI_API_KEY") or ""
+    LETSUR_BASE_URL: str = os.getenv("LETSUR_BASE_URL", "https://gw.letsur.ai/v1")
+    LETSUR_MODEL: str = os.getenv("LETSUR_MODEL", "claude-sonnet-4-6")
     
     # Database Connection Parameters from ENV
     POSTGRES_HOST: str = os.getenv("POSTGRES_HOST", "db")

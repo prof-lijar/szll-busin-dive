@@ -15,6 +15,19 @@ export const FACILITY_NEEDS = [
   { id: "charging", label: "충전시설" },
 ]
 
+/** 맵 페이지 편의시설 레이어 (API에 없는 타입은 제외) */
+export const MAP_LAYERS = [
+  { id: "restroom", label: "장애인 화장실" },
+  { id: "elevator", label: "엘리베이터" },
+  { id: "duribal", label: "두리발" },
+  { id: "restaurant", label: "레스토랑" },
+  { id: "parking", label: "장애인 주차장" },
+]
+
+/** 두리발 수요 핫스팟 기준 (맵 레이어) */
+export const DURIBAL_HOTSPOT_MIN = 30
+
+
 export const TIME_SLOTS = [
   { id: "all", label: "전체 시간" },
   { id: "morning", label: "오전 (06–12)" },
@@ -33,6 +46,29 @@ export const REGIONS = [
   { id: "busanjin", name: "부산진구", passRate: 61, places: 31 },
   { id: "yeonje", name: "연제구", passRate: 69, places: 17 },
 ]
+
+/**
+ * 해운대 구역(동) — 데이터 범위가 해운대라 구 단위 대신 구역 필터로 사용
+ * match: 주소/동명에 대한 정규식
+ */
+export const ZONES = [
+  { id: "songjeong", name: "송정동", match: /송정/ },
+  { id: "udong", name: "우동", match: /우동|해운대해수욕장|달맞이/ },
+  { id: "jungdong", name: "중동", match: /중동/ },
+  { id: "jwadong", name: "좌동", match: /좌동/ },
+  { id: "jaesong", name: "재송동", match: /재송/ },
+  { id: "banyeo", name: "반여동", match: /반여/ },
+  { id: "bansong", name: "반송동", match: /반송/ },
+]
+
+export function getZone(id) {
+  return ZONES.find((z) => z.id === id)
+}
+
+export function zoneFromText(text = "") {
+  const hit = ZONES.find((z) => z.match.test(text))
+  return hit?.id ?? null
+}
 
 /** Origins for journey preview (MVP: select only) */
 export const ORIGINS = [
@@ -442,37 +478,91 @@ export const PLACES = [
     duribalWalkMin: 2,
     timeSlots: ["afternoon", "evening"],
   },
-]
-
-export const DURIBAL_STATS = {
-  completedTrips: 1284,
-  cancelCount: 96,
-  peakHour: 18,
-  topDemandArea: "busanjin",
-}
-
-export const HOURLY_DEMAND = [
-  { hour: "06", value: 12 },
-  { hour: "08", value: 28 },
-  { hour: "10", value: 35 },
-  { hour: "12", value: 48 },
-  { hour: "14", value: 41 },
-  { hour: "16", value: 39 },
-  { hour: "18", value: 56 },
-  { hour: "20", value: 44 },
-  { hour: "22", value: 21 },
-]
-
-export const WHEELCHAIR_DEMAND = [
-  { label: "수동", value: 42 },
-  { label: "전동", value: 38 },
-  { label: "스쿠터", value: 20 },
-]
-
-export const STATUS_BREAKDOWN = [
-  { status: "PASS", count: 5, color: "#1a7f4b" },
-  { status: "UNKNOWN", count: 4, color: "#9a6b12" },
-  { status: "FAIL", count: 3, color: "#b42318" },
+  {
+    id: "s5",
+    name: "해운대 해수욕장 장애인화장실",
+    nameEn: "Haeundae Beach Accessible Restroom",
+    category: "화장실",
+    type: "restroom",
+    regionId: "haeundae",
+    address: "부산 해운대구 우동",
+    addressEn: "U-dong, Haeundae-gu, Busan",
+    hours: "06:00–24:00",
+    lat: 35.1588,
+    lng: 129.1604,
+    status: "PASS",
+    wheelchair: ["manual", "power", "scooter"],
+    facilities: {
+      stepFree: "PASS",
+      ramp: "PASS",
+      restroom: "PASS",
+      parking: "PASS",
+      elevator: "FAIL",
+      charging: "UNKNOWN",
+    },
+    note: "해변 메인 접근로 인근",
+    noteEn: "Near main beach access path",
+    duribalDemand: 34,
+    duribalWalkMin: 2,
+    timeSlots: ["morning", "afternoon", "evening", "night"],
+  },
+  {
+    id: "s6",
+    name: "동래온천 공영 화장실",
+    nameEn: "Dongnae Oncheon Public Restroom",
+    category: "화장실",
+    type: "restroom",
+    regionId: "dongnae",
+    address: "부산 동래구 온천동",
+    addressEn: "Oncheon-dong, Dongnae-gu, Busan",
+    hours: "06:00–22:00",
+    lat: 35.2215,
+    lng: 129.0852,
+    status: "PASS",
+    wheelchair: ["manual", "power"],
+    facilities: {
+      stepFree: "PASS",
+      ramp: "PASS",
+      restroom: "PASS",
+      parking: "PASS",
+      elevator: "FAIL",
+      charging: "FAIL",
+    },
+    note: "온천 일대 공영 지원시설",
+    noteEn: "Public support near hot springs",
+    duribalDemand: 19,
+    duribalWalkMin: 4,
+    timeSlots: ["morning", "afternoon", "evening"],
+  },
+  {
+    id: "s7",
+    name: "서면 중앙공원 화장실",
+    nameEn: "Seomyeon Central Park Restroom",
+    category: "화장실",
+    type: "restroom",
+    regionId: "busanjin",
+    address: "부산 부산진구 부전동",
+    addressEn: "Bujeon-dong, Busanjin-gu, Busan",
+    hours: "24시간",
+    hoursEn: "24 hours",
+    lat: 35.1572,
+    lng: 129.0596,
+    status: "PASS",
+    wheelchair: ["manual", "power", "scooter"],
+    facilities: {
+      stepFree: "PASS",
+      ramp: "PASS",
+      restroom: "PASS",
+      parking: "UNKNOWN",
+      elevator: "FAIL",
+      charging: "UNKNOWN",
+    },
+    note: "서면 중심부 · 수요 높은 구역",
+    noteEn: "Seomyeon center · high-demand zone",
+    duribalDemand: 40,
+    duribalWalkMin: 3,
+    timeSlots: ["morning", "afternoon", "evening", "night"],
+  },
 ]
 
 export const VERIFY_TARGETS = [
@@ -559,15 +649,23 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
 export function filterPlaces(places, { region, wheelchair, timeSlot, status, needs, query, types }) {
   const q = (query ?? "").trim().toLowerCase()
   return places.filter((place) => {
-    if (types?.length && !types.includes(place.type)) return false
+    if (types != null) {
+      if (!types.length) return false
+      const typeSet = new Set(types)
+      const byType = typeSet.has(place.type)
+      const byDuribalDemand =
+        typeSet.has("duribal") &&
+        place.type !== "duribal" &&
+        (place.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN
+      if (!byType && !byDuribalDemand) return false
+    }
     if (region && region !== "all" && place.regionId !== region) return false
-    if (wheelchair && wheelchair !== "all" && !place.wheelchair.includes(wheelchair)) {
+    if (wheelchair && wheelchair !== "all" && !(place.wheelchair ?? []).includes(wheelchair)) {
       return false
     }
     if (timeSlot && timeSlot !== "all" && !place.timeSlots?.includes(timeSlot)) return false
     if (status && status !== "all" && place.status !== status) return false
     if (needs?.length) {
-      // 필요 시설이 FAIL인 장소만 제외 (UNKNOWN은 검색·선택 가능)
       const blocked = needs.some((need) => place.facilities?.[need] === "FAIL")
       if (blocked) return false
     }
@@ -577,6 +675,21 @@ export function filterPlaces(places, { region, wheelchair, timeSlot, status, nee
     }
     return true
   })
+}
+
+export function regionFacilityStats(places = PLACES, regionId = null) {
+  const scoped = regionId
+    ? places.filter((p) => p.regionId === regionId)
+    : places
+  const countType = (type) => scoped.filter((p) => p.type === type).length
+  return {
+    total: scoped.length,
+    restaurant: countType("restaurant"),
+    restroom: countType("restroom"),
+    parking: countType("parking"),
+    charging: countType("charging"),
+    duribalHotspots: scoped.filter((p) => (p.duribalDemand ?? 0) >= DURIBAL_HOTSPOT_MIN).length,
+  }
 }
 
 export function overallFromFacilities(facilities) {

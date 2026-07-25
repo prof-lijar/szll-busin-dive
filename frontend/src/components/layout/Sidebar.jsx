@@ -1,5 +1,6 @@
 import { NavLink } from "../router/nav"
 import { useLocale } from "../../i18n/LocaleContext"
+import { SIDEBAR_ICONS, SidebarIcon } from "./sidebarIcons"
 
 export default function Sidebar({
   mobileOpen,
@@ -37,27 +38,34 @@ export default function Sidebar({
 }
 
 function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) {
-  const { t } = useLocale()
+  const { locale, setLocale, t } = useLocale()
   const nav = [
     {
-      section: t.nav.analysis,
+      section: t.nav.ops,
       items: [
-        { to: "/dashboard/map", label: t.nav.map, short: t.nav.mapShort, hint: t.nav.mapHint },
         {
-          to: "/dashboard/priorities",
-          label: t.nav.priorities,
-          short: t.nav.prioritiesShort,
-          hint: t.nav.prioritiesHint,
-          soon: true,
+          to: "/citizen",
+          label: t.nav.citizen,
+          hint: t.nav.citizenHint,
+          icon: SIDEBAR_ICONS.citizen,
+        },
+        {
+          to: "/verify",
+          label: t.nav.verify,
+          hint: t.nav.verifyHint,
+          icon: SIDEBAR_ICONS.verify,
         },
       ],
     },
     {
-      section: t.nav.ops,
+      section: t.nav.analysis,
       items: [
-        { to: "/citizen", label: t.nav.citizen, short: t.nav.citizenShort, hint: t.nav.citizenHint },
-        { to: "/verify", label: t.nav.verify, short: t.nav.verifyShort, hint: t.nav.verifyHint },
-        { to: "/dashboard/demand", label: t.nav.demand, short: t.nav.demandShort, hint: t.nav.demandHint },
+        {
+          to: "/dashboard/map",
+          label: t.nav.map,
+          hint: t.nav.mapHint,
+          icon: SIDEBAR_ICONS.map,
+        },
       ],
     },
   ]
@@ -82,11 +90,15 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden size-8 shrink-0 items-center justify-center text-base font-semibold text-white/85 hover:text-white lg:inline-flex"
+            className="hidden size-8 shrink-0 items-center justify-center text-white/85 hover:text-white lg:inline-flex"
             aria-label={collapsed ? t.expand : t.collapse}
             title={collapsed ? t.expand : t.collapse}
           >
-            {collapsed ? ">" : "<"}
+            <SidebarIcon
+              src={collapsed ? SIDEBAR_ICONS.expand : SIDEBAR_ICONS.collapse}
+              alt=""
+              className="opacity-80"
+            />
           </button>
         ) : null}
 
@@ -94,10 +106,10 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           <button
             type="button"
             onClick={onMobileClose}
-            className="inline-flex size-8 shrink-0 items-center justify-center text-base font-semibold text-white/85 hover:text-white lg:hidden"
+            className="inline-flex size-8 shrink-0 items-center justify-center text-white/85 hover:text-white lg:hidden"
             aria-label={t.menuClose}
           >
-            ＜
+            <SidebarIcon src={SIDEBAR_ICONS.close} alt="" className="opacity-80" />
           </button>
         ) : null}
       </div>
@@ -121,7 +133,7 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
                     title={item.label}
                     className={({ isActive }) =>
                       `flex items-center rounded-xl transition-colors ${
-                        collapsed ? "justify-center px-1 py-2.5" : "gap-0 px-3 py-2.5"
+                        collapsed ? "justify-center px-1 py-2.5" : "gap-2.5 px-3 py-2.5"
                       } ${
                         isActive
                           ? "bg-white/15 text-white"
@@ -129,16 +141,10 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
                       }`
                     }
                   >
-                    <span
-                      className={`shrink-0 text-[11px] font-bold transition-opacity duration-150 ${
-                        collapsed ? "opacity-100" : "w-0 overflow-hidden opacity-0"
-                      }`}
-                    >
-                      {item.short}
-                    </span>
+                    <SidebarIcon src={item.icon} alt="" className={collapsed ? "opacity-95" : ""} />
                     <span
                       className={`min-w-0 overflow-hidden transition-opacity duration-150 ${
-                        collapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                        collapsed ? "w-0 opacity-0" : "w-auto flex-1 opacity-100"
                       }`}
                     >
                       <span className="flex items-center justify-between gap-2 whitespace-nowrap">
@@ -162,11 +168,58 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
       </nav>
 
       <div
-        className={`border-t border-white/10 text-[11px] text-white/45 transition-opacity duration-150 ${
-          collapsed ? "h-0 overflow-hidden p-0 opacity-0" : "px-4 py-3 opacity-100"
+        className={`border-t border-white/10 transition-opacity duration-150 ${
+          collapsed ? "px-1 py-2" : "px-3 py-3"
         }`}
       >
-        {t.brandSubtitle}
+        <div
+          className={`inline-flex w-full overflow-hidden rounded-lg border border-white/15 bg-white/5 ${
+            collapsed ? "flex-col" : ""
+          }`}
+          role="group"
+          aria-label="Language"
+          title="KO / EN"
+        >
+          <button
+            type="button"
+            onClick={() => setLocale("ko")}
+            className={`${collapsed ? "px-1 py-1.5 text-[10px]" : "flex-1 px-2.5 py-1.5 text-xs"} font-bold transition ${
+              locale === "ko"
+                ? "bg-white/20 text-white"
+                : "text-white/65 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            KO
+          </button>
+          <button
+            type="button"
+            onClick={() => setLocale("en")}
+            className={`${collapsed ? "px-1 py-1.5 text-[10px]" : "flex-1 px-2.5 py-1.5 text-xs"} font-bold transition ${
+              locale === "en"
+                ? "bg-white/20 text-white"
+                : "text-white/65 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            EN
+          </button>
+        </div>
+        <p
+          className={`mt-2 text-[11px] text-white/45 transition-opacity duration-150 ${
+            collapsed ? "hidden" : "block"
+          }`}
+        >
+          {t.brandSubtitle}
+        </p>
+        <a
+          href="https://icons8.com"
+          target="_blank"
+          rel="noreferrer"
+          className={`mt-1.5 block text-[10px] text-white/30 hover:text-white/55 ${
+            collapsed ? "hidden" : "block"
+          }`}
+        >
+          Icons by Icons8
+        </a>
       </div>
     </>
   )
