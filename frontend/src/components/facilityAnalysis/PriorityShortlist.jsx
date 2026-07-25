@@ -58,7 +58,7 @@ export default function PriorityShortlist({
   const typeLabel = p?.facilityTypes?.[facilityType] ?? facilityType
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className={compactHeader ? "flex flex-col" : "flex h-full min-h-0 flex-col"}>
       {!compactHeader ? (
         <div className="mb-2 shrink-0 px-1">
           <h3 className="font-display text-base font-bold text-[var(--color-ink)]">
@@ -80,7 +80,13 @@ export default function PriorityShortlist({
         </p>
       )}
 
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
+      <div
+        className={
+          compactHeader
+            ? "space-y-4 pr-1"
+            : "min-h-0 flex-1 space-y-4 overflow-y-auto pr-1"
+        }
+      >
         <section>
           <h4 className="mb-1.5 px-1 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-ink-soft)] uppercase">
             {p?.gapSection ?? "Facility gap"}
