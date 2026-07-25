@@ -33,10 +33,47 @@ export function useRouter() {
   return useContext(RouterContext)
 }
 
+function matchRoute(routePath, currentPath) {
+  if (routePath === currentPath) return { matches: true, params: {} }
+
+  if (routePath.includes(":")) {
+    const routeParts = routePath.split("/")
+    const currentParts = currentPath.split("/")
+
+    if (routeParts.length !== currentParts.length) return { matches: false, params: {} }
+
+    const params = {}
+    for (let i = 0; i < routeParts.length; i++) {
+      if (routeParts[i].startsWith(":")) {
+        const paramName = routeParts[i].slice(1)
+        params[paramName] = currentParts[i]
+      } else if (routeParts[i] !== currentParts[i]) {
+        return { matches: false, params: {} }
+      }
+    }
+    return { matches: true, params }
+  }
+
+  return { matches: false, params: {} }
+}
+
 export function Route({ path, children }) {
   const { path: current } = useRouter()
-  if (current !== path) return null
+  const { matches, params } = matchRoute(path, current)
+
+  if (!matches) return null
+
+  if (typeof children === "function") {
+    return children(params)
+  }
+
   return children
+}
+
+export function useParams(routePath) {
+  const { path: current } = useRouter()
+  const { params } = matchRoute(routePath, current)
+  return params
 }
 
 export function Navigate({ to }) {

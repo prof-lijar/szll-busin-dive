@@ -4,6 +4,7 @@ import CitizenView from "./components/citizen/CitizenView"
 import VerifyView from "./components/verify/VerifyView"
 import AdminLayout from "./layouts/AdminLayout"
 import { useLocale } from "./i18n/LocaleContext"
+import MainPage from "./pages/main/MainPage"
 
 function LegacyShell({ title, subtitle, flush = false, children }) {
   return (
@@ -46,6 +47,33 @@ function Routes() {
         >
           <VerifyView />
         </LegacyShell>
+      </Route>
+      <Route path="/main">
+        <MainPage />
+      </Route>
+      <Route path="/main/guide">
+        <MainPage />
+      </Route>
+      <Route path="/main/home">
+        <MainPage />
+      </Route>
+      <Route path="/main/explore">
+        <MainPage />
+      </Route>
+      <Route path="/main/planner">
+        <MainPage />
+      </Route>
+      <Route path="/main/community">
+        <MainPage />
+      </Route>
+      <Route path="/main/profile">
+        <MainPage />
+      </Route>
+      <Route path="/main/place/:id">
+        <MainPage />
+      </Route>
+      <Route path="/main/navigation">
+        <MainPage />
       </Route>
     </>
   )
