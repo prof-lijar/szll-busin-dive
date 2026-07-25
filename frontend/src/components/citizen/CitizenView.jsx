@@ -78,17 +78,33 @@ export default function CitizenView() {
   )
 
   const mapPlaces = useMemo(() => {
-    return filterPlaces(regionPlaces, { types: layers, query })
-  }, [regionPlaces, layers, query])
+    const list = filterPlaces(regionPlaces, { types: layers })
+    if (!selectedId) return list
+    if (list.some((p) => p.id === selectedId)) return list
+    const sel = places.find((p) => p.id === selectedId)
+    return sel ? [...list, sel] : list
+  }, [regionPlaces, layers, selectedId, places])
+
+  const searchSuggestions = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return []
+    return places
+      .filter((p) => {
+        const hay = `${p.name ?? ""} ${p.address ?? ""} ${p.category ?? ""}`.toLowerCase()
+        return hay.includes(q)
+      })
+      .slice(0, 8)
+  }, [places, query])
 
   const layerCounts = useMemo(() => {
     const counts = Object.fromEntries(MAP_LAYERS.map((l) => [l.id, 0]))
-    for (const place of mapPlaces) {
+    const scoped = filterPlaces(regionPlaces, { types: layers })
+    for (const place of scoped) {
       if (place.type === "duribal") counts.duribal += 1
       else if (counts[place.type] != null) counts[place.type] += 1
     }
     return counts
-  }, [mapPlaces])
+  }, [regionPlaces, layers])
 
   const selectedRaw = selectedId ? places.find((p) => p.id === selectedId) : null
   const selected = localizePlace(selectedRaw, locale)
@@ -104,6 +120,16 @@ export default function CitizenView() {
 
   function selectPlace(id) {
     setSelectedId(id)
+    setPanelOpen(true)
+  }
+
+  function pickFromSearch(place) {
+    if (!place) return
+    if (place.regionId) setRegionId(place.regionId)
+    if (place.type && !layers.includes(place.type)) {
+      setLayers((prev) => [...prev, place.type])
+    }
+    setSelectedId(place.id)
     setPanelOpen(true)
   }
 
@@ -185,6 +211,8 @@ export default function CitizenView() {
           value={query}
           onChange={setQuery}
           placeholder={c.searchPlaceholder ?? "장소·주소 검색"}
+          suggestions={searchSuggestions}
+          onPick={pickFromSearch}
         />
       </div>
 
