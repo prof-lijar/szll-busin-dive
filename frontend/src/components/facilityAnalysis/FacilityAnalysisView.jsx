@@ -70,7 +70,7 @@ export default function FacilityAnalysisView() {
 
   const filteredFacilities = useMemo(() => {
     const byType = filterInfrastructure(infra, facilityType)
-    return filterInfraByRegion(byType, region === "all" ? "해운대구" : region)
+    return filterInfraByRegion(byType, region)
   }, [infra, facilityType, region])
 
   const analysis = useMemo(
@@ -161,11 +161,7 @@ export default function FacilityAnalysisView() {
         <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-2">
           <div className="flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-white/60 bg-white/95 p-1.5 shadow-md backdrop-blur-sm">
             <FacilityTypeFilter value={facilityType} onChange={setFacilityType} />
-            <RegionFilter
-              value={region}
-              onChange={setRegion}
-              availableRegionNames={availableRegions}
-            />
+            <RegionFilter value={region} onChange={setRegion} />
           </div>
         </div>
         <p className="pointer-events-none max-w-xl rounded-lg bg-black/45 px-2.5 py-1.5 text-[10px] leading-snug text-white/95 shadow-sm sm:text-[11px]">
