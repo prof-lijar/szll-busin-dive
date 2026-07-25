@@ -40,6 +40,13 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
   const { t } = useLocale()
   const nav = [
     {
+      section: t.nav.ops,
+      items: [
+        { to: "/citizen", label: t.nav.citizen, short: t.nav.citizenShort, hint: t.nav.citizenHint },
+        { to: "/verify", label: t.nav.verify, short: t.nav.verifyShort, hint: t.nav.verifyHint },
+      ],
+    },
+    {
       section: t.nav.analysis,
       items: [
         { to: "/dashboard/map", label: t.nav.map, short: t.nav.mapShort, hint: t.nav.mapHint },
@@ -50,13 +57,6 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onMobileClose }) 
           hint: t.nav.prioritiesHint,
           soon: true,
         },
-      ],
-    },
-    {
-      section: t.nav.ops,
-      items: [
-        { to: "/citizen", label: t.nav.citizen, short: t.nav.citizenShort, hint: t.nav.citizenHint },
-        { to: "/verify", label: t.nav.verify, short: t.nav.verifyShort, hint: t.nav.verifyHint },
       ],
     },
   ]
