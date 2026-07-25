@@ -1,70 +1,124 @@
-"""Sample questions governors are likely to ask about Build-here-first analysis."""
+"""Generate exactly 3 data-driven sample questions for the governor agent.
 
-from .schemas import AnalysisContext
+Questions are derived from the actual analysis signals — top gap place, most
+deficient facility type, alternative types, walk threshold — so each set is
+unique to the current dong and data state, not a static template.
+"""
 
-FACILITY_LABELS = {
-    "ko": {
-        "toilet": "화장실",
-        "parking": "주차",
-        "elevator": "엘리베이터",
-        "store": "매장",
-        "restaurant": "식당",
-    },
-    "en": {
-        "toilet": "restroom",
-        "parking": "parking",
-        "elevator": "elevator",
-        "store": "store",
-        "restaurant": "restaurant",
-    },
+from __future__ import annotations
+
+from .schemas import AnalysisContext, FacilityTypeAnalysis
+
+FACILITY_KO = {
+    "toilet":   "장애인 화장실",
+    "parking":  "장애인 주차장",
+    "charging": "휠체어 충전소",
+    "elevator": "장애인용 승강기",
+    "bf_store": "무장애가게",
+    "store":    "무장애가게",
+}
+
+FACILITY_EN = {
+    "toilet":   "accessible restroom",
+    "parking":  "accessible parking",
+    "charging": "wheelchair charging station",
+    "elevator": "accessible elevator",
+    "bf_store": "barrier-free store",
+    "store":    "barrier-free store",
 }
 
 
-def build_sample_questions(analysis: AnalysisContext | None, locale: str = "ko") -> list[str]:
-    top = analysis.gaps[0].placeName if analysis and analysis.gaps else None
-    ftype_id = analysis.facilityType if analysis else "toilet"
-    labels = FACILITY_LABELS["en" if locale == "en" else "ko"]
-    ftype = labels.get(ftype_id, ftype_id)
-    region = analysis.region if analysis else "해운대구"
-    n_gaps = len(analysis.gaps) if analysis else 0
-    walk = analysis.walkGapM if analysis else 350
-    other_types = []
-    if analysis and analysis.byFacilityType:
-        other_types = [
-            s.facilityType
-            for s in analysis.byFacilityType
-            if s.facilityType != ftype_id and s.facilityCount > 0
+def _label(ftype: str, locale: str) -> str:
+    d = FACILITY_EN if locale == "en" else FACILITY_KO
+    return d.get(ftype, ftype)
+
+
+def _most_urgent_type(analysis: AnalysisContext) -> str | None:
+    """Return the facility type with the most gap places across byFacilityType."""
+    if not analysis.byFacilityType:
+        return None
+    ranked: list[FacilityTypeAnalysis] = sorted(
+        analysis.byFacilityType, key=lambda s: len(s.gaps), reverse=True
+    )
+    return ranked[0].facilityType if ranked else None
+
+
+def _alt_type(analysis: AnalysisContext) -> str | None:
+    """Return a second facility type (different from primary) that has gaps."""
+    primary = analysis.facilityType
+    for s in analysis.byFacilityType:
+        if s.facilityType != primary and len(s.gaps) > 0:
+            return s.facilityType
+    return None
+
+
+def build_sample_questions(
+    analysis: AnalysisContext | None,
+    locale: str = "ko",  # kept for API compatibility; questions are always Korean
+) -> list[str]:
+    """Return exactly 3 Korean questions tailored to the current analysis context."""
+
+    if analysis is None:
+        return [
+            "해운대구에서 접근성 격차가 가장 큰 동은 어디인가요?",
+            "휠체어 충전소가 가장 시급한 지역은 어디인가요?",
+            "WillChair가 먼저 조사해야 할 음식점은 어디인가요?",
         ]
 
-    if locale == "en":
-        qs = [
-            f"Where should we add {ftype} facilities first in {region}?",
-            "Which destinations have high Duribal demand but poor facility access?",
-            "Explain the top priority place in plain language for a briefing.",
-            f"How many gap places exceed the {walk}m nearest-facility threshold?",
-            "What should we tell residents about why this site was prioritized?",
-        ]
-        if top:
-            qs.insert(1, f"Why is “{top}” ranked as a priority build site?")
-        if other_types:
-            alt = labels.get(other_types[0], other_types[0])
-            qs.append(f"What about {alt} — where are the biggest gaps?")
-        if n_gaps:
-            qs.append(f"Summarize the top {min(3, n_gaps)} gap places and nearest facilities.")
-        return qs[:6]
+    region = analysis.region
+    primary = analysis.facilityType
+    top_gap = analysis.gaps[0].placeName if analysis.gaps else None
+    n_gaps = len(analysis.gaps)
+    walk = analysis.walkGapM
+    urgent = _most_urgent_type(analysis) or primary
+    alt = _alt_type(analysis)
 
-    qs = [
-        f"{region}에서 {ftype} 시설을 어디에 먼저 설치해야 하나요?",
-        "두리발 수요는 높은데 시설이 부족한 목적지는 어디인가요?",
-        "브리핑용으로 최우선 장소를 쉬운 말로 설명해 주세요.",
-        f"최근접 시설이 {walk}m를 넘는 공백 장소는 몇 곳인가요?",
-        "주민에게 왜 이곳이 우선인지 어떻게 설명하면 좋을까요?",
-    ]
-    if top:
-        qs.insert(1, f"「{top}」이(가) 우선 설치 대상인 이유는 무엇인가요?")
-    if other_types:
-        alt = labels.get(other_types[0], other_types[0])
-        qs.append(f"{alt}는 어떤가요 — 가장 큰 공백은 어디인가요?")
-    if n_gaps:
-        qs.append(f"상위 {min(3, n_gaps)}개 공백 장소와 최근접 시설을 요약해 주세요.")
-    return qs[:6]
+    urgent_label = _label(urgent, "ko")
+    primary_label = _label(primary, "ko")
+
+    # Q1 — most urgent facility in this specific dong
+    if urgent == primary:
+        q1 = (
+            f"{region}에서 {urgent_label}이(가) {n_gaps}곳 부족한데, "
+            f"어디부터 설치해야 하나요?"
+        )
+    else:
+        urgent_gaps = next(
+            (len(s.gaps) for s in analysis.byFacilityType if s.facilityType == urgent), 0
+        )
+        q1 = (
+            f"{region}에서 가장 시급한 시설은 {urgent_label}({urgent_gaps}곳 공백)인가요, "
+            f"아니면 {primary_label}({n_gaps}곳 공백)인가요?"
+        )
+
+    # Q2 — specific top-gap place, or walk-distance insight
+    if top_gap:
+        q2 = (
+            f"「{top_gap}」이(가) 우선 설치 대상인 이유를 "
+            f"주민 브리핑용으로 간단히 설명해 주세요."
+        )
+    else:
+        q2 = (
+            f"{region}에서 최근접 {primary_label}이(가) {walk}m를 넘는 "
+            f"두리발 목적지는 몇 곳이고, 가장 먼 곳은 어디인가요?"
+        )
+
+    # Q3 — alternative facility type, top-3 coverage, or survey fallback
+    if alt:
+        alt_label = _label(alt, "ko")
+        q3 = (
+            f"{primary_label} 외에도 {alt_label}이(가) 부족한데, "
+            f"예산이 한정될 경우 어느 시설을 먼저 설치해야 하나요?"
+        )
+    elif n_gaps >= 3:
+        q3 = (
+            f"상위 3개 공백 장소에 {primary_label}을(를) 동시에 설치하면 "
+            f"커버되는 두리발 수요는 얼마나 되나요?"
+        )
+    else:
+        q3 = (
+            f"WillChair가 {region}에서 배리어프리 조사를 "
+            f"가장 먼저 해야 할 음식점은 어디인가요?"
+        )
+
+    return [q1, q2, q3]
