@@ -42,7 +42,7 @@ export default function CitizenView() {
   const [layers, setLayers] = useState(DEFAULT_LAYERS)
   const [selectedId, setSelectedId] = useState(null)
   const [places, setPlaces] = useState(PLACES)
-  const [loadState, setLoadState] = useState("loading") // loading | api | mock | error
+  const [loadState, setLoadState] = useState("loading")
 
   useEffect(() => {
     let cancelled = false
@@ -111,153 +111,157 @@ export default function CitizenView() {
   }
 
   return (
-    <div className="flex h-full min-h-full flex-col">
-      <section className="shrink-0 border-b border-[var(--color-line)] bg-white px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
-              {c.heading}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{c.lead}</p>
-          </div>
-          {loadState === "loading" ? (
-            <p className="text-xs text-[var(--color-ink-soft)]">데이터 불러오는 중…</p>
-          ) : loadState === "mock" ? (
-            <p className="text-xs text-[var(--color-unknown)]">API 연결 전 · mock 데이터</p>
-          ) : null}
-        </div>
-
-        <div className="mt-4">
-          <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            {c.regionLabel}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => selectRegion("all")}
-              className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                regionId === "all"
-                  ? "bg-[var(--color-sea)] text-white"
-                  : "bg-[var(--color-sand)] text-[var(--color-ink-soft)] hover:bg-[var(--color-sea-mist)]"
-              }`}
-            >
-              {c.regionAll}
-            </button>
-            {REGIONS.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => selectRegion(r.id)}
-                className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                  regionId === r.id
-                    ? "bg-[var(--color-sea)] text-white"
-                    : "bg-[var(--color-sand)] text-[var(--color-ink-soft)] hover:bg-[var(--color-sea-mist)]"
-                }`}
-              >
-                {enumLabel(t, "region", r.id, r.name)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4">
-          <p className="mb-2 text-[11px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
-            {c.facilityStatsLabel ?? "시설"}
-          </p>
-          <div className="flex items-center gap-3">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2">
-              {MAP_LAYERS.map((layer) => {
-                const Icon = LAYER_ICONS[layer.id]
-                const label = layerLabels[layer.id]
-                const count = layerCounts[layer.id] ?? 0
-                return (
-                  <div
-                    key={layer.id}
-                    title={`${label} ${count}`}
-                    className="inline-flex items-center gap-1.5 text-[var(--color-ink)]"
-                  >
-                    <Icon className="size-4 shrink-0 text-[var(--color-ink-soft)]" strokeWidth={2.2} aria-hidden />
-                    <span className="text-xs text-[var(--color-ink-soft)]">{label}</span>
-                    <span className="font-num text-sm font-bold">{count}</span>
-                  </div>
-                )
-              })}
-            </div>
-            <FacilityFilterDropdown
-              className="shrink-0"
-              layers={layers}
-              onChange={setLayers}
-              labels={layerLabels}
-              allLabel={c.regionAll}
-            />
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <div className="flex h-full min-h-0 flex-col gap-3 p-3 sm:p-4 lg:p-5">
+      {/* 지도 박스 — UI는 이 박스 안 위에 오버레이 */}
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[#d9e8e5] shadow-sm">
         <BusanMap
-          className="h-[min(58vh,620px)] w-full !rounded-none sm:!rounded-2xl"
+          className="absolute inset-0 h-full w-full !rounded-none !border-0"
           places={mapPlaces}
           selectedId={selectedId}
           onSelectPlace={selectPlace}
           focus={mapFocus}
+          scrollWheelZoom
+          showLegend={false}
         />
 
-        {selected ? (
-          <article className="panel rounded-2xl p-5 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
-                  {c.selectedPlace} ·{" "}
-                  {enumLabel(t, "region", selected.regionId, getRegion(selected.regionId)?.name)}
-                </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
-                  {selected.name}
-                </h3>
-                <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{selected.address}</p>
-                <p className="text-xs text-[var(--color-ink-soft)]">
-                  {enumLabel(t, "category", selected.category, selected.category)}
-                  {selected.hours && selected.hours !== "—"
-                    ? ` · ${formatMessage(t.common.hours, { hours: selected.hours })}`
-                    : null}
-                </p>
-              </div>
-              <StatusBadge status={selected.status} />
-            </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1100] p-3 sm:p-4">
+          <div className="pointer-events-auto rounded-xl border border-white/50 bg-white/80 px-3 py-3 shadow-md backdrop-blur-md sm:px-4">
+            {loadState === "loading" || loadState === "mock" ? (
+              <p className="mb-2 text-[11px] text-[var(--color-ink-soft)]">
+                {loadState === "loading" ? "데이터 불러오는 중…" : "API 연결 전 · mock"}
+              </p>
+            ) : null}
 
-            <ul className="mt-4 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white/80 px-3">
-              {FACILITY_NEEDS.map((f) => (
-                <li key={f.id} className="flex items-center justify-between py-2.5 text-sm">
-                  <span className="text-[var(--color-ink-soft)]">
-                    {enumLabel(t, "facilityNeed", f.id, f.label)}
-                  </span>
-                  <StatusBadge status={selected.facilities?.[f.id] ?? "UNKNOWN"} size="sm" />
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-sm">
-              <div className="rounded-xl bg-[var(--color-sea-deep)] px-3 py-3 text-white">
-                <p className="text-[10px] text-white/70">{c.demandLabel}</p>
-                <p className="font-num text-xl font-bold">{selected.duribalDemand ?? "—"}</p>
-              </div>
-              <div className="rounded-xl bg-[var(--color-sand)] px-3 py-3">
-                <p className="text-[10px] text-[var(--color-ink-soft)]">{c.walkLabel}</p>
-                <p className="font-num text-xl font-bold text-[var(--color-ink)]">
-                  {selected.duribalWalkMin ?? "—"}
-                  {selected.duribalWalkMin != null ? c.walkUnit : ""}
-                </p>
+            <div>
+              <p className="mb-1 text-[10px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
+                {c.regionLabel}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => selectRegion("all")}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    regionId === "all"
+                      ? "bg-[var(--color-sea)] text-white"
+                      : "bg-white/95 text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
+                  }`}
+                >
+                  {c.regionAll}
+                </button>
+                {REGIONS.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => selectRegion(r.id)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      regionId === r.id
+                        ? "bg-[var(--color-sea)] text-white"
+                        : "bg-white/95 text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]"
+                    }`}
+                  >
+                    {enumLabel(t, "region", r.id, r.name)}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-[var(--color-ink-soft)]">{selected.note}</p>
-          </article>
-        ) : (
-          <article className="panel rounded-2xl px-5 py-6 text-sm text-[var(--color-ink-soft)] shadow-sm">
-            {c.pickPlace}
-          </article>
-        )}
+            <div className="mt-2.5">
+              <p className="mb-1 text-[10px] font-semibold tracking-wide text-[var(--color-ink-soft)]">
+                {c.facilityStatsLabel ?? "시설"}
+              </p>
+              <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+                  {MAP_LAYERS.map((layer) => {
+                    const Icon = LAYER_ICONS[layer.id]
+                    const label = layerLabels[layer.id]
+                    const count = layerCounts[layer.id] ?? 0
+                    return (
+                      <div
+                        key={layer.id}
+                        title={`${label} ${count}`}
+                        className="inline-flex items-center gap-1 text-[var(--color-ink)]"
+                      >
+                        <Icon
+                          className="size-3.5 shrink-0 text-[var(--color-ink-soft)]"
+                          strokeWidth={2.2}
+                          aria-hidden
+                        />
+                        <span className="text-[11px] text-[var(--color-ink-soft)]">{label}</span>
+                        <span className="font-num text-xs font-bold">{count}</span>
+                      </div>
+                    )
+                  })}
+                </div>
+                <FacilityFilterDropdown
+                  className="shrink-0"
+                  layers={layers}
+                  onChange={setLayers}
+                  labels={layerLabels}
+                  allLabel={c.regionAll}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* 상세는 지도 박스 아래 */}
+      {selected ? (
+        <article className="panel shrink-0 rounded-2xl p-4 shadow-sm sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
+                {c.selectedPlace} ·{" "}
+                {enumLabel(t, "region", selected.regionId, getRegion(selected.regionId)?.name)}
+              </p>
+              <h3 className="mt-1 font-display text-xl font-bold text-[var(--color-ink)]">
+                {selected.name}
+              </h3>
+              <p className="mt-1 text-sm text-[var(--color-ink-soft)]">{selected.address}</p>
+              <p className="text-xs text-[var(--color-ink-soft)]">
+                {enumLabel(t, "category", selected.category, selected.category)}
+                {selected.hours && selected.hours !== "—"
+                  ? ` · ${formatMessage(t.common.hours, { hours: selected.hours })}`
+                  : null}
+              </p>
+            </div>
+            <StatusBadge status={selected.status} />
+          </div>
+
+          <ul className="mt-3 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-white/80 px-3">
+            {FACILITY_NEEDS.map((f) => (
+              <li key={f.id} className="flex items-center justify-between py-2 text-sm">
+                <span className="text-[var(--color-ink-soft)]">
+                  {enumLabel(t, "facilityNeed", f.id, f.label)}
+                </span>
+                <StatusBadge status={selected.facilities?.[f.id] ?? "UNKNOWN"} size="sm" />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:max-w-sm">
+            <div className="rounded-xl bg-[var(--color-sea-deep)] px-3 py-2.5 text-white">
+              <p className="text-[10px] text-white/70">{c.demandLabel}</p>
+              <p className="font-num text-lg font-bold">{selected.duribalDemand ?? "—"}</p>
+            </div>
+            <div className="rounded-xl bg-[var(--color-sand)] px-3 py-2.5">
+              <p className="text-[10px] text-[var(--color-ink-soft)]">{c.walkLabel}</p>
+              <p className="font-num text-lg font-bold text-[var(--color-ink)]">
+                {selected.duribalWalkMin ?? "—"}
+                {selected.duribalWalkMin != null ? c.walkUnit : ""}
+              </p>
+            </div>
+          </div>
+
+          {selected.note ? (
+            <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-soft)]">{selected.note}</p>
+          ) : null}
+        </article>
+      ) : (
+        <p className="shrink-0 rounded-xl bg-white/80 px-4 py-3 text-center text-sm text-[var(--color-ink-soft)] ring-1 ring-[var(--color-line)]">
+          {c.pickPlace}
+        </p>
+      )}
     </div>
   )
 }

@@ -53,6 +53,8 @@ export default function BusanMap({
   onSelectPlace,
   focus,
   className = "",
+  scrollWheelZoom = true,
+  showLegend = true,
 }) {
   const { locale, t } = useLocale()
   const c = t.citizenPage
@@ -73,7 +75,7 @@ export default function BusanMap({
       <MapContainer
         center={[BUSAN_CENTER.lat, BUSAN_CENTER.lng]}
         zoom={12}
-        scrollWheelZoom
+        scrollWheelZoom={scrollWheelZoom}
         className="h-full w-full"
       >
         <TileLayer
@@ -108,12 +110,14 @@ export default function BusanMap({
         })}
       </MapContainer>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex flex-wrap gap-2 rounded-xl bg-white/95 px-3 py-2 text-[11px] shadow-sm">
-        <Legend swatch="bg-[#0f6b6a]" label={c.layers?.restaurant ?? c.layerRestaurant} />
-        <Legend swatch="bg-[#2f6fed]" label={c.layers?.restroom ?? c.layerRestroom} />
-        <Legend swatch="bg-[#5b4b8a]" label={c.layers?.parking ?? c.layerParking} />
-        <Legend swatch="bg-[#e26d2a]" label={c.layers?.charging ?? c.layerCharging} />
-      </div>
+      {showLegend ? (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex flex-wrap gap-2 rounded-xl bg-white/95 px-3 py-2 text-[11px] shadow-sm">
+          <Legend swatch="bg-[#0f6b6a]" label={c.layers?.restaurant ?? c.layerRestaurant} />
+          <Legend swatch="bg-[#2f6fed]" label={c.layers?.restroom ?? c.layerRestroom} />
+          <Legend swatch="bg-[#5b4b8a]" label={c.layers?.parking ?? c.layerParking} />
+          <Legend swatch="bg-[#e26d2a]" label={c.layers?.charging ?? c.layerCharging} />
+        </div>
+      ) : null}
     </div>
   )
 }

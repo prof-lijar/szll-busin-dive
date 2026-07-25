@@ -35,7 +35,7 @@ function Routes() {
         <PrioritiesPlaceholderPage />
       </Route>
       <Route path="/citizen">
-        <LegacyShell title={t.citizenPage.title} subtitle={t.citizenPage.subtitle}>
+        <LegacyShell flush>
           <CitizenView />
         </LegacyShell>
       </Route>
