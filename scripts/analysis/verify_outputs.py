@@ -90,6 +90,25 @@ def main():
     top = surv["dongs"][0]
     check("top survey dong has unsurveyed list", len(top["top_unsurveyed"]) > 0, True)
 
+    print("== hidden demand (files 08+09) ==")
+    check("total_disabled", ds["meta"]["kpi"]["total_disabled"], 17293)
+    check("total_disabled_severe", ds["meta"]["kpi"]["total_disabled_severe"], 6467)
+    check("반송2동.disabled", dongs["반송2동"]["disabled"], 2591)
+    check("반송2동.disabled_severe", dongs["반송2동"]["disabled_severe"], 1132)
+    check("total_population (2026.03)", ds["meta"]["kpi"]["total_population"], 371470)
+    check("all dongs have population", all(d["population"] > 0 for d in ds["dongs"]), True)
+    check("all dongs have disabled", all(d["disabled"] > 0 for d in ds["dongs"]), True)
+    check("반송2동 latent_rank", dongs["반송2동"]["latent_rank"] <= 3, True)
+
+    print("== building access (file 11) ==")
+    ba = json.loads((OUT / "building_access.json").read_text(encoding="utf-8"))
+    check("multi-floor buildings", ba["meta"]["total_multi"], 11020)
+    check("no-elevator buildings", ba["meta"]["total_noelev"], 9206)
+    check("no-elevator pct", ba["meta"]["pct"], 83.5, tol=0.2)
+    by_name = {b["name"]: b for b in ba["bdongs"]}
+    check("반송동 no-elev pct", by_name["반송동"]["pct"], 97.7, tol=0.2)
+    check("반여동 no-elev pct", by_name["반여동"]["pct"], 94.7, tol=0.2)
+
     print()
     if failures:
         print(f"RESULT: {len(failures)} FAILURE(S)")

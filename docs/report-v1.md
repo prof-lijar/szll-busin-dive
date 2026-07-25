@@ -109,6 +109,22 @@ Every feature below exists to answer one of the four challenge questions (Q1 dem
 
 ---
 
+## 11-A. N1 — 숨은 수요 (Hidden Demand View) · 좌측 내비 2번
+
+**What it does** — Fuses registered-disabled statistics (file 08, 17,293명) and resident population (file 09, 371,470명) with trip data: choropleth of the **숨은수요지수** `z(장애인/1천명) + z(65+ 비율) − z(1인당 이동 발현율)`, a density-vs-expression scatter, and a per-dong latent ranking with auto-written summary.
+
+**Problem it solves** — The structural blind spot of every trip-based analysis: **Duriball data only counts people who already travel.** The 66.8% who stopped going out generate zero rows. A dong can look "low demand" precisely because it is the most inaccessible.
+
+**Value delivered** — The finding that reframes the whole deck: **반송2동 has the most registered disabled residents in the gu (2,591, including 1,132 severe — 2.3× the runner-up) but near the lowest per-person trip rate (0.86/year vs 좌4동's ~9)**. The entire 반송·반여 belt occupies latent ranks 1–4. It's not low demand — it's suppressed demand. For 김정훈 this pre-answers the council question "per-capita로 봐도 그런가?"; for 박소연 it's severity-weighted welfare-budget evidence; for 정미경 it means the neighbors who quit booking finally count.
+
+## 11-B. N2 — 건물 접근성 (Vertical Access View) · 좌측 내비 3번
+
+**What it does** — Parses the building ledger (file 11, 22,806 buildings) into the vertical dimension: of **11,020 buildings with 3+ floors, 9,206 (83.5%) have no elevator**, broken down per 법정동 (bars) and by use type, with an explicit "no coordinates in the ledger" caveat instead of a fake map.
+
+**Problem it solves** — Facility counts measure public infrastructure; the building stock itself is the barrier nobody quantified. 반송동 97.7% / 반여동 94.7% elevator-less — the same belt again, by a third independent method.
+
+**Value delivered** — Triangulation (gap map × hidden demand × building stock all point at one belt) and the sharpest single fact for policy: **64 노유자시설 — facilities *for* the elderly and children — have 3+ floors and no elevator.** That's 박소연's audit-proof 승강기 지원사업 target list, and for 이수민 it identifies where ground-floor store surveys are the only viable accessibility path.
+
 ## 12. How the Features Answer the Four Questions
 
 | Challenge question | Answered by | The answer |

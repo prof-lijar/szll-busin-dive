@@ -20,8 +20,14 @@ function PillGroup({ options, value, onChange }) {
   )
 }
 
+const VIEW_SUBTITLE = {
+  map: "교통약자 이동수요 × 무장애 인프라 — 접근성 사각지대 대시보드",
+  latent: "등록장애인·고령인구 × 이동수요 — 발현되지 못한 숨은 수요",
+  building: "건축물대장 × 접근성 — 승강기 없는 다층 건물, 도시의 수직 장벽",
+}
+
 export default function Header() {
-  const { viewMode, setViewMode, overlay, toggleOverlay, showChargerRadius, setShowChargerRadius } =
+  const { view, viewMode, setViewMode, overlay, toggleOverlay, showChargerRadius, setShowChargerRadius } =
     useDashboard()
 
   const isGap = typeof overlay === "object" ? !!overlay.gap : overlay === "gap"
@@ -34,10 +40,12 @@ export default function Header() {
           외출완성지수 <span className="text-[var(--ab-primary)]">·</span> 해운대구
         </h1>
         <p className="text-[12px] text-[var(--ab-muted)]">
-          교통약자 이동수요 × 무장애 인프라 — 접근성 사각지대 대시보드
+          {VIEW_SUBTITLE[view] ?? VIEW_SUBTITLE.map}
         </p>
       </div>
 
+      {view === "map" && (
+        <>
       <PillGroup
         options={[
           { value: "dong", label: "행정동" },
@@ -77,6 +85,8 @@ export default function Header() {
       >
         ⚡ 충전 사각지대
       </button>
+        </>
+      )}
     </header>
   )
 }
