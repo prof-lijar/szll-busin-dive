@@ -1,0 +1,1104 @@
+[KEYWORD] &<>\n\t]|^\s|\s$/,xm=`address applet area article aside base basefont bgsound blockquote body br button caption center col colgroup dd details dir div dl dt embed fieldset figcaption figure footer form frame frameset h1 h2 h3 h4 h5 h6 head header hgroup hr html iframe img input isindex li link listing main marquee menu menuitem meta nav noembed noframes noscript object ol p param plaintext pre script section select source style summary table tbody td template textarea tfoot th thead title tr track ul wbr xmp`.split(` `),Sm=`applet caption html table td th marquee object template foreignObject desc title`.split(` `),Cm=Sm.concat([`button`]),wm=`dd dt li option optgroup p rp rt`.split(` `),Tm={current:null,formTag:null,aTagInScope:null,buttonTagInScope:null,nobrTagInScope:null,pTagInButtonScope:null,listItemTagAutoclosing:null,dlItemTagAutoclosing:null,containerTagInScope:null,implicitRootScope:!1},Em={},Dm={animation:`animationDelay animationDirection animationDuration animationFillMode animationIterationCount animationName animationPlayState animationTimingFunction`.split(` `),background:`backgroundAttachment backgroundClip backgroundColor backgroundImage backgroundOrigin backgroundPositionX backgroundPositionY backgroundRepeat backgroundSize`.split(` `),backgroundPosition:[`backgroundPositionX`,`backgroundPositionY`],border:`borderBottomColor borderBottomStyle borderBottomWidth borderImageOutset borderImageRepeat borderImageSlice borderImageSource borderImageWidth borderLeftColor borderLeftStyle borderLeftWidth borderRightColor borderRightStyle borderRightWidth borderTopColor borderTopStyle borderTopWidth`.split(` `),borderBlockEnd:[`borderBlockEndColor`,`borderBlockEndStyle`,`borderBlockEndWidth`],borderBlockStart:[`borderBlockStartColor`,`borderBlockStartStyle`,`borderBlockStartWidth`],borderBottom:[`borderBottomColor`,`borderBottomStyle`,`borderBottomWidth`],borderColor:[`borderBottomColor`,`borderLeftColor`,`borderRightColor`,`borderTopColor`],borderImage:[`borderImageOutset`,`borderImageRepeat`,`borderImageSlice`,`borderImageSource`,`borderImageWidth`],borderInlineEnd:[`borderInlineEndColor`,`borderInlineEndStyle`,`borderInlineEndWidth`],borderInlineStart:[`borderInlineStartColor`,`borderInlineStartStyle`,`borderInlineStartWidth`],borderLeft:[`borderLeftColor`,`borderLeftStyle`,`borderLeftWidth`],borderRadius:[`borderBottomLeftRadius`,`borderBottomRightRadius`,`borderTopLeftRadius`,`borderTopRightRadius`],borderRight:[`borderRightColor`,`borderRightStyle`,`borderRightWidth`],borderStyle:[`borderBottomStyle`,`borderLeftStyle`,`borderRightStyle`,`borderTopStyle`],borderTop:[`borderTopColor`,`borderTopStyle`,`borderTopWidth`],borderWidth:[`borderBottomWidth`,`borderLeftWidth`,`borderRightWidth`,`borderTopWidth`],columnRule:[`columnRuleColor`,`columnRuleStyle`,`columnRuleWidth`],columns:[`columnCount`,`columnWidth`],flex:[`flexBasis`,`flexGrow`,`flexShrink`],flexFlow:[`flexDirection`,`flexWrap`],font:`fontFamily fontFeatureSettings fontKerning fontLanguageOverride fontSize fontSizeAdjust fontStretch fontStyle fontVariant fontVariantAlternates fontVariantCaps fontVariantEastAsian fontVariantLigatures fontVariantNumeric fontVariantPosition fontWeight lineHeight`.split(` `),fontVariant:`fontVariantAlternates fontVariantCaps fontVariantEastAsian fontVariantLigatures fontVariantNumeric fontVariantPosition`.split(` `),gap:[`columnGap`,`rowGap`],grid:`gridAutoColumns gridAutoFlow gridAutoRows gridTemplateAreas gridTemplateColumns gridTemplateRows`.split(` `),gridArea:[`gridColumnEnd`,`gridColumnStart`,`gridRowEnd`,`gridRowStart`],gridColumn:[`gridColumnEnd`,`gridColumnStart`],gridColumnGap:[`columnGap`],gridGap:[`columnGap`,`rowGap`],gridRow:[`gridRowEnd`,`gridRowStart`],gridRowGap:[`rowGap`],gridTemplate:[`gridTemplateAreas`,`gridTemplateColumns`,`gridTemplateRows`],listStyle:[`listStyleImage`,`listStylePosition`,`listStyleType`],margin:[`marginBottom`,`marginLeft`,`marginRight`,`marginTop`],marker:[`markerEnd`,`markerMid`,`markerStart`],mask:`maskClip maskComposite maskImage maskMode maskOrigin maskPositionX maskPositionY maskRepeat maskSize`.split(` `),maskPosition:[`maskPositionX`,`maskPositionY`],outline:[`outlineColor`,`outlineStyle`,`outlineWidth`],overflow:[`overflowX`,`overflowY`],padding:[`paddingBottom`,`paddingLeft`,`paddingRight`,`paddingTop`],placeContent:[`alignContent`,`justifyContent`],placeItems:[`alignItems`,`justifyItems`],placeSelf:[`alignSelf`,`justifySelf`],textDecoration:[`textDecorationColor`,`textDecorationLine`,`textDecorationStyle`],textEmphasis:[`textEmphasisColor`,`textEmphasisStyle`],transition:[`transitionDelay`,`transitionDuration`,`transitionProperty`,`transitionTimingFunction`],wordWrap:[`overflowWrap`]},Om=/([A-Z])/g,km=/^ms-/,Am=/^(?:webkit|moz|o)[A-Z]/,jm=/^-ms-/,Mm=/-(.)/g,Nm=/;\s*$/,Pm={},Fm={},Im=!1,Lm=!1,Rm=new Set(`animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp`.split(` `)),zm=`http://www.w3.org/1998/Math/MathML`,Bm=`http://www.w3.org/2000/svg`,Vm=new Map([[`acceptCharset`,`accept-charset`],[`htmlFor`,`for`],[`httpEquiv`,`http-equiv`],[`crossOrigin`,`crossorigin`],[`accentHeight`,`accent-height`],[`alignmentBaseline`,`alignment-baseline`],[`arabicForm`,`arabic-form`],[`baselineShift`,`baseline-shift`],[`capHeight`,`cap-height`],[`clipPath`,`clip-path`],[`clipRule`,`clip-rule`],[`colorInterpolation`,`color-interpolation`],[`colorInterpolationFilters`,`color-interpolation-filters`],[`colorProfile`,`color-profile`],[`colorRendering`,`color-rendering`],[`dominantBaseline`,`dominant-baseline`],[`enableBackground`,`enable-background`],[`fillOpacity`,`fill-opacity`],[`fillRule`,`fill-rule`],[`floodColor`,`flood-color`],[`floodOpacity`,`flood-opacity`],[`fontFamily`,`font-family`],[`fontSize`,`font-size`],[`fontSizeAdjust`,`font-size-adjust`],[`fontStretch`,`font-stretch`],[`fontStyle`,`font-style`],[`fontVariant`,`font-variant`],[`fontWeight`,`font-weight`],[`glyphName`,`glyph-name`],[`glyphOrientationHorizontal`,`glyph-orientation-horizontal`],[`glyphOrientationVertical`,`glyph-orientation-vertical`],[`horizAdvX`,`horiz-adv-x`],[`horizOriginX`,`horiz-origin-x`],[`imageRendering`,`image-rendering`],[`letterSpacing`,`letter-spacing`],[`lightingColor`,`lighting-color`],[`markerEnd`,`marker-end`],[`markerMid`,`marker-mid`],[`markerStart`,`marker-start`],[`overlinePosition`,`overline-position`],[`overlineThickness`,`overline-thickness`],[`paintOrder`,`paint-order`],[`panose-1`,`panose-1`],[`pointerEvents`,`pointer-events`],[`renderingIntent`,`rendering-intent`],[`shapeRendering`,`shape-rendering`],[`stopColor`,`stop-color`],[`stopOpacity`,`stop-opacity`],[`strikethroughPosition`,`strikethrough-position`],[`strikethroughThickness`,`strikethrough-thickness`],[`strokeDasharray`,`stroke-dasharray`],[`strokeDashoffset`,`stroke-dashoffset`],[`strokeLinecap`,`stroke-linecap`],[`strokeLinejoin`,`stroke-linejoin`],[`strokeMiterlimit`,`stroke-miterlimit`],[`strokeOpacity`,`stroke-opacity`],[`strokeWidth`,`stroke-width`],[`textAnchor`,`text-anchor`],[`textDecoration`,`text-decoration`],[`textRendering`,`text-rendering`],[`transformOrigin`,`transform-origin`],[`underlinePosition`,`underline-position`],[`underlineThickness`,`underline-thickness`],[`unicodeBidi`,`unicode-bidi`],[`unicodeRange`,`unicode-range`],[`unitsPerEm`,`units-per-em`],[`vAlphabetic`,`v-alphabetic`],[`vHanging`,`v-hanging`],[`vIdeographic`,`v-ideographic`],[`vMathematical`,`v-mathematical`],[`vectorEffect`,`vector-effect`],[`vertAdvY`,`vert-adv-y`],[`vertOriginX`,`vert-origin-x`],[`vertOriginY`,`vert-origin-y`],[`wordSpacing`,`word-spacing`],[`writingMode`,`writing-mode`],[`xmlnsXlink`,`xmlns:xlink`],[`xHeight`,`x-height`]]),Hm={accept:`accept`,acceptcharset:`acceptCharset`,"accept-charset":`acceptCharset`,accesskey:`accessKey`,action:`action`,allowfullscreen:`allowFullScreen`,alt:`alt`,as:`as`,async:`async`,autocapitalize:`autoCapitalize`,autocomplete:`autoComplete`,autocorrect:`autoCorrect`,autofocus:`autoFocus`,autoplay:`autoPlay`,autosave:`autoSave`,capture:`capture`,cellpadding:`cellPadding`,cellspacing:`cellSpacing`,challenge:`challenge`,charset:`charSet`,checked:`checked`,children:`children`,cite:`cite`,class:`className`,classid:`classID`,classname:`className`,cols:`cols`,colspan:`colSpan`,content:`content`,contenteditable:`contentEditable`,contextmenu:`contextMenu`,controls:`controls`,controlslist:`controlsList`,coords:`coords`,crossorigin:`crossOrigin`,dangerouslysetinnerhtml:`dangerouslySetInnerHTML`,data:`data`,datetime:`dateTime`,default:`default`,defaultchecked:`defaultChecked`,defaultvalue:`defaultValue`,defer:`defer`,dir:`dir`,disabled:`disabled`,disablepictureinpicture:`disablePictureInPicture`,disableremoteplayback:`disableRemotePlayback`,download:`download`,draggable:`draggable`,enctype:`encType`,enterkeyhint:`enterKeyHint`,fetchpriority:`fetchPriority`,for:`htmlFor`,form:`form`,formmethod:`formMethod`,formaction:`formAction`,formenctype:`formEncType`,formnovalidate:`formNoValidate`,formtarget:`formTarget`,frameborder:`frameBorder`,headers:`headers`,height:`height`,hidden:`hidden`,high:`high`,href:`href`,hreflang:`hrefLang`,htmlfor:`htmlFor`,httpequiv:`httpEquiv`,"http-equiv":`httpEquiv`,icon:`icon`,id:`id`,imagesizes:`imageSizes`,imagesrcset:`imageSrcSet`,inert:`inert`,innerhtml:`innerHTML`,inputmode:`inputMode`,integrity:`integrity`,is:`is`,itemid:`itemID`,itemprop:`itemProp`,itemref:`itemRef`,itemscope:`itemScope`,itemtype:`itemType`,keyparams:`keyParams`,keytype:`keyType`,kind:`kind`,label:`label`,lang:`lang`,list:`list`,loop:`loop`,low:`low`,manifest:`manifest`,marginwidth:`marginWidth`,marginheight:`marginHeight`,max:`max`,maxlength:`maxLength`,media:`media`,mediagroup:`mediaGroup`,method:`method`,min:`min`,minlength:`minLength`,multiple:`multiple`,muted:`muted`,name:`name`,nomodule:`noModule`,nonce:`nonce`,novalidate:`noValidate`,open:`open`,optimum:`optimum`,pattern:`pattern`,placeholder:`placeholder`,playsinline:`playsInline`,poster:`poster`,preload:`preload`,profile:`profile`,radiogroup:`radioGroup`,readonly:`readOnly`,referrerpolicy:`referrerPolicy`,rel:`rel`,required:`required`,reversed:`reversed`,role:`role`,rows:`rows`,rowspan:`rowSpan`,sandbox:`sandbox`,scope:`scope`,scoped:`scoped`,scrolling:`scrolling`,seamless:`seamless`,selected:`selected`,shape:`shape`,size:`size`,sizes:`sizes`,span:`span`,spellcheck:`spellCheck`,src:`src`,srcdoc:`srcDoc`,srclang:`srcLang`,srcset:`srcSet`,start:`start`,step:`step`,style:`style`,summary:`summary`,tabindex:`tabIndex`,target:`target`,title:`title`,type:`type`,usemap:`useMap`,value:`value`,width:`width`,wmode:`wmode`,wrap:`wrap`,about:`about`,accentheight:`accentHeight`,"accent-height":`accentHeight`,accumulate:`accumulate`,additive:`additive`,alignmentbaseline:`alignmentBaseline`,"alignment-baseline":`alignmentBaseline`,allowreorder:`allowReorder`,alphabetic:`alphabetic`,amplitude:`amplitude`,arabicform:`arabicForm`,"arabic-form":`arabicForm`,ascent:`ascent`,attributename:`attributeName`,attributetype:`attributeType`,autoreverse:`autoReverse`,azimuth:`azimuth`,basefrequency:`baseFrequency`,baselineshift:`baselineShift`,"baseline-shift":`baselineShift`,baseprofile:`baseProfile`,bbox:`bbox`,begin:`begin`,bias:`bias`,by:`by`,calcmode:`calcMode`,capheight:`capHeight`,"cap-height":`capHeight`,clip:`clip`,clippath:`clipPath`,"clip-path":`clipPath`,clippathunits:`clipPathUnits`,cliprule:`clipRule`,"clip-rule":`clipRule`,color:`color`,colorinterpolation:`colorInterpolation`,"color-interpolation":`colorInterpolation`,colorinterpolationfilters:`colorInterpolationFilters`,"color-interpolation-filters":`colorInterpolationFilters`,colorprofile:`colorProfile`,"color-profile":`colorProfile`,colorrendering:`colorRendering`,"color-rendering":`colorRendering`,contentscripttype:`contentScriptType`,contentstyletype:`contentStyleType`,cursor:`cursor`,cx:`cx`,cy:`cy`,d:`d`,datatype:`datatype`,decelerate:`decelerate`,descent:`descent`,diffuseconstant:`diffuseConstant`,direction:`direction`,display:`display`,divisor:`divisor`,dominantbaseline:`dominantBaseline`,"dominant-baseline":`dominantBaseline`,dur:`dur`,dx:`dx`,dy:`dy`,edgemode:`edgeMode`,elevation:`elevation`,enablebackground:`enableBackground`,"enable-background":`enableBackground`,end:`end`,exponent:`exponent`,externalresourcesrequired:`externalResourcesRequired`,fill:`fill`,fillopacity:`fillOpacity`,"fill-opacity":`fillOpacity`,fillrule:`fillRule`,"fill-rule":`fillRule`,filter:`filter`,filterres:`filterRes`,filterunits:`filterUnits`,floodopacity:`floodOpacity`,"flood-opacity":`floodOpacity`,floodcolor:`floodColor`,"flood-color":`floodColor`,focusable:`focusable`,fontfamily:`fontFamily`,"font-family":`fontFamily`,fontsize:`fontSize`,"font-size":`fontSize`,fontsizeadjust:`fontSizeAdjust`,"font-size-adjust":`fontSizeAdjust`,fontstretch:`fontStretch`,"font-stretch":`fontStretch`,fontstyle:`fontStyle`,"font-style":`fontStyle`,fontvariant:`fontVariant`,"font-variant":`fontVariant`,fontweight:`fontWeight`,"font-weight":`fontWeight`,format:`format`,from:`from`,fx:`fx`,fy:`fy`,g1:`g1`,g2:`g2`,glyphname:`glyphName`,"glyph-name":`glyphName`,glyphorientationhorizontal:`glyphOrientationHorizontal`,"glyph-orientation-horizontal":`glyphOrientationHorizontal`,glyphorientationvertical:`glyphOrientationVertical`,"glyph-orientation-vertical":`glyphOrientationVertical`,glyphref:`glyphRef`,gradienttransform:`gradientTransform`,gradientunits:`gradientUnits`,hanging:`hanging`,horizadvx:`horizAdvX`,"horiz-adv-x":`horizAdvX`,horizoriginx:`horizOriginX`,"horiz-origin-x":`horizOriginX`,ideographic:`ideographic`,imagerendering:`imageRendering`,"image-rendering":`imageRendering`,in2:`in2`,in:`in`,inlist:`inlist`,intercept:`intercept`,k1:`k1`,k2:`k2`,k3:`k3`,k4:`k4`,k:`k`,kernelmatrix:`kernelMatrix`,kernelunitlength:`kernelUnitLength`,kerning:`kerning`,keypoints:`keyPoints`,keysplines:`keySplines`,keytimes:`keyTimes`,lengthadjust:`lengthAdjust`,letterspacing:`letterSpacing`,"letter-spacing":`letterSpacing`,lightingcolor:`lightingColor`,"lighting-color":`lightingColor`,limitingconeangle:`limitingConeAngle`,local:`local`,markerend:`markerEnd`,"marker-end":`markerEnd`,markerheight:`markerHeight`,markermid:`markerMid`,"marker-mid":`markerMid`,markerstart:`markerStart`,"marker-start":`markerStart`,markerunits:`markerUnits`,markerwidth:`markerWidth`,mask:`mask`,maskcontentunits:`maskContentUnits`,maskunits:`maskUnits`,mathematical:`mathematical`,mode:`mode`,numoctaves:`numOctaves`,offset:`offset`,opacity:`opacity`,operator:`operator`,order:`order`,orient:`orient`,orientation:`orientation`,origin:`origin`,overflow:`overflow`,overlineposition:`overlinePosition`,"overline-position":`overlinePosition`,overlinethickness:`overlineThickness`,"overline-thickness":`overlineThickness`,paintorder:`paintOrder`,"paint-order":`paintOrder`,panose1:`panose1`,"panose-1":`panose1`,pathlength:`pathLength`,patterncontentunits:`patternContentUnits`,patterntransform:`patternTransform`,patternunits:`patternUnits`,pointerevents:`pointerEvents`,"pointer-events":`pointerEvents`,points:`points`,pointsatx:`pointsAtX`,pointsaty:`pointsAtY`,pointsatz:`pointsAtZ`,popover:`popover`,popovertarget:`popoverTarget`,popovertargetaction:`popoverTargetAction`,prefix:`prefix`,preservealpha:`preserveAlpha`,preserveaspectratio:`preserveAspectRatio`,primitiveunits:`primitiveUnits`,property:`property`,r:`r`,radius:`radius`,refx:`refX`,refy:`refY`,renderingintent:`renderingIntent`,"rendering-intent":`renderingIntent`,repeatcount:`repeatCount`,repeatdur:`repeatDur`,requiredextensions:`requiredExtensions`,requiredfeatures:`requiredFeatures`,resource:`resource`,restart:`restart`,result:`result`,results:`results`,rotate:`rotate`,rx:`rx`,ry:`ry`,scale:`scale`,security:`security`,seed:`seed`,shaperendering:`shapeRendering`,"shape-rendering":`shapeRendering`,slope:`slope`,spacing:`spacing`,specularconstant:`specularConstant`,specularexponent:`specularExponent`,speed:`speed`,spreadmethod:`spreadMethod`,startoffset:`startOffset`,stddeviation:`stdDeviation`,stemh:`stemh`,stemv:`stemv`,stitchtiles:`stitchTiles`,stopcolor:`stopColor`,"stop-color":`stopColor`,stopopacity:`stopOpacity`,"stop-opacity":`stopOpacity`,strikethroughposition:`strikethroughPosition`,"strikethrough-position":`strikethroughPosition`,strikethroughthickness:`strikethroughThickness`,"strikethrough-thickness":`strikethroughThickness`,string:`string`,stroke:`stroke`,strokedasharray:`strokeDasharray`,"stroke-dasharray":`strokeDasharray`,strokedashoffset:`strokeDashoffset`,"stroke-dashoffset":`strokeDashoffset`,strokelinecap:`strokeLinecap`,"stroke-linecap":`strokeLinecap`,strokelinejoin:`strokeLinejoin`,"stroke-linejoin":`strokeLinejoin`,strokemiterlimit:`strokeMiterlimit`,"stroke-miterlimit":`strokeMiterlimit`,strokewidth:`strokeWidth`,"stroke-width":`strokeWidth`,strokeopacity:`strokeOpacity`,"stroke-opacity":`strokeOpacity`,suppresscontenteditablewarning:`suppressContentEditableWarning`,suppresshydrationwarning:`suppressHydrationWarning`,surfacescale:`surfaceScale`,systemlanguage:`systemLanguage`,tablevalues:`tableValues`,targetx:`targetX`,targety:`targetY`,textanchor:`textAnchor`,"text-anchor":`textAnchor`,textdecoration:`textDecoration`,"text-decoration":`textDecoration`,textlength:`textLength`,textrendering:`textRendering`,"text-rendering":`textRendering`,to:`to`,transform:`transform`,transformorigin:`transformOrigin`,"transform-origin":`transformOrigin`,typeof:`typeof`,u1:`u1`,u2:`u2`,underlineposition:`underlinePosition`,"underline-position":`underlinePosition`,underlinethickness:`underlineThickness`,"underline-thickness":`underlineThickness`,unicode:`unicode`,unicodebidi:`unicodeBidi`,"unicode-bidi":`unicodeBidi`,unicoderange:`unicodeRange`,"unicode-range":`unicodeRange`,unitsperem:`unitsPerEm`,"units-per-em":`unitsPerEm`,unselectable:`unselectable`,valphabetic:`vAlphabetic`,"v-alphabetic":`vAlphabetic`,values:`values`,vectoreffect:`vectorEffect`,"vector-effect":`vectorEffect`,version:`version`,vertadvy:`vertAdvY`,"vert-adv-y":`vertAdvY`,vertoriginx:`vertOriginX`,"vert-origin-x":`vertOriginX`,vertoriginy:`vertOriginY`,"vert-origin-y":`vertOriginY`,vhanging:`vHanging`,"v-hanging":`vHanging`,videographic:`vIdeographic`,"v-ideographic":`vIdeographic`,viewbox:`viewBox`,viewtarget:`viewTarget`,visibility:`visibility`,vmathematical:`vMathematical`,"v-mathematical":`vMathematical`,vocab:`vocab`,widths:`widths`,wordspacing:`wordSpacing`,"word-spacing":`wordSpacing`,writingmode:`writingMode`,"writing-mode":`writingMode`,x1:`x1`,x2:`x2`,x:`x`,xchannelselector:`xChannelSelector`,xheight:`xHeight`,"x-height":`xHeight`,xlinkactuate:`xlinkActuate`,"xlink:actuate":`xlinkActuate`,xlinkarcrole:`xlinkArcrole`,"xlink:arcrole":`xlinkArcrole`,xlinkhref:`xlinkHref`,"xlink:href":`xlinkHref`,xlinkrole:`xlinkRole`,"xlink:role":`xlinkRole`,xlinkshow:`xlinkShow`,"xlink:show":`xlinkShow`,xlinktitle:`xlinkTitle`,"xlink:title":`xlinkTitle`,xlinktype:`xlinkType`,"xlink:type":`xlinkType`,xmlbase:`xmlBase`,"xml:base":`xmlBase`,xmllang:`xmlLang`,"xml:lang":`xmlLang`,xmlns:`xmlns`,"xml:space":`xmlSpace`,xmlnsxlink:`xmlnsXlink`,"xmlns:xlink":`xmlnsXlink`,xmlspace:`xmlSpace`,y1:`y1`,y2:`y2`,y:`y`,ychannelselector:`yChannelSelector`,z:`z`,zoomandpan:`zoomAndPan`},Um={"aria-current":0,"aria-description":0,"aria-details":0,"aria-disabled":0,"aria-hidden":0,"aria-invalid":0,"aria-keyshortcuts":0,"aria-label":0,"aria-roledescription":0,"aria-autocomplete":0,"aria-checked":0,"aria-expanded":0,"aria-haspopup":0,"aria-level":0,"aria-modal":0,"aria-multiline":0,"aria-multiselectable":0,"aria-orientation":0,"aria-placeholder":0,"aria-pressed":0,"aria-readonly":0,"aria-required":0,"aria-selected":0,"aria-sort":0,"aria-valuemax":0,"aria-valuemin":0,"aria-valuenow":0,"aria-valuetext":0,"aria-atomic":0,"aria-busy":0,"aria-live":0,"aria-relevant":0,"aria-dropeffect":0,"aria-grabbed":0,"aria-activedescendant":0,"aria-colcount":0,"aria-colindex":0,"aria-colspan":0,"aria-controls":0,"aria-describedby":0,"aria-errormessage":0,"aria-flowto":0,"aria-labelledby":0,"aria-owns":0,"aria-posinset":0,"aria-rowcount":0,"aria-rowindex":0,"aria-rowspan":0,"aria-setsize":0,"aria-braillelabel":0,"aria-brailleroledescription":0,"aria-colindextext":0,"aria-rowindextext":0},Wm={},Gm=RegExp(`^(aria)-[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$`),Km=RegExp(`^(aria)[A-Z][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$`),qm=!1,Jm={},Ym=/^on./,Xm=/^on[^A-Z]/,Zm=RegExp(`^(aria)-[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$`),Qm=RegExp(`^(aria)[A-Z][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$`),$m=/^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i,eh=null,th=null,nh=null,rh=!1,ih=!(typeof window>`u`||window.document===void 0||window.document.createElement===void 0),ah=!1;if(ih)try{var oh={};Object.defineProperty(oh,`passive`,{get:function(){ah=!0}}),window.addEventListener(`test`,oh,oh),window.removeEventListener(`test`,oh,oh)}catch{ah=!1}var sh=null,ch=null,lh=null,uh={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(e){return e.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},dh=yn(uh),fh=F({},uh,{view:0,detail:0}),ph=yn(fh),mh,hh,gh,_h=F({},fh,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:xn,button:0,buttons:0,relatedTarget:function(e){return e.relatedTarget===void 0?e.fromElement===e.srcElement?e.toElement:e.fromElement:e.relatedTarget},movementX:function(e){return`movementX`in e?e.movementX:(e!==gh&&(gh&&e.type===`mousemove`?(mh=e.screenX-gh.screenX,hh=e.screenY-gh.screenY):hh=mh=0,gh=e),mh)},movementY:function(e){return`movementY`in e?e.movementY:hh}}),vh=yn(_h),yh=yn(F({},_h,{dataTransfer:0})),bh=yn(F({},fh,{relatedTarget:0})),xh=yn(F({},uh,{animationName:0,elapsedTime:0,pseudoElement:0})),Sh=yn(F({},uh,{clipboardData:function(e){return`clipboardData`in e?e.clipboardData:window.clipboardData}})),Ch=yn(F({},uh,{data:0})),wh=Ch,Th={Esc:`Escape`,Spacebar:` `,Left:`ArrowLeft`,Up:`ArrowUp`,Right:`ArrowRight`,Down:`ArrowDown`,Del:`Delete`,Win:`OS`,Menu:`ContextMenu`,Apps:`ContextMenu`,Scroll:`ScrollLock`,MozPrintableKey:`Unidentified`},Eh={8:`Backspace`,9:`Tab`,12:`Clear`,13:`Enter`,16:`Shift`,17:`Control`,18:`Alt`,19:`Pause`,20:`CapsLock`,27:`Escape`,32:` `,33:`PageUp`,34:`PageDown`,35:`End`,36:`Home`,37:`ArrowLeft`,38:`ArrowUp`,39:`ArrowRight`,40:`ArrowDown`,45:`Insert`,46:`Delete`,112:`F1`,113:`F2`,114:`F3`,115:`F4`,116:`F5`,117:`F6`,118:`F7`,119:`F8`,120:`F9`,121:`F10`,122:`F11`,123:`F12`,144:`NumLock`,145:`ScrollLock`,224:`Meta`},Dh={Alt:`altKey`,Control:`ctrlKey`,Meta:`metaKey`,Shift:`shiftKey`},Oh=yn(F({},fh,{key:function(e){if(e.key){var t=Th[e.key]||e.key;if(t!==`Unidentified`)return t}return e.type===`keypress`?(e=gn(e),e===13?`Enter`:String.fromCharCode(e)):e.type===`keydown`||e.type===`keyup`?Eh[e.keyCode]||`Unidentified`:``},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:xn,charCode:function(e){return e.type===`keypress`?gn(e):0},keyCode:function(e){return e.type===`keydown`||e.type===`keyup`?e.keyCode:0},which:function(e){return e.type===`keypress`?gn(e):e.type===`keydown`||e.type===`keyup`?e.keyCode:0}})),kh=yn(F({},_h,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0})),Ah=yn(F({},fh,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:xn})),jh=yn(F({},uh,{propertyName:0,elapsedTime:0,pseudoElement:0})),Mh=yn(F({},_h,{deltaX:function(e){return`deltaX`in e?e.deltaX:`wheelDeltaX`in e?-e.wheelDeltaX:0},deltaY:function(e){return`deltaY`in e?e.deltaY:`wheelDeltaY`in e?-e.wheelDeltaY:`wheelDelta`in e?-e.wheelDelta:0},deltaZ:0,deltaMode:0})),Nh=yn(F({},uh,{newState:0,oldState:0})),Ph=[9,13,27,32],Fh=229,Ih=ih&&`CompositionEvent`in window,Lh=null;ih&&`documentMode`in document&&(Lh=document.documentMode);var Rh=ih&&`TextEvent`in window&&!Lh,zh=ih&&(!Ih||Lh&&8<Lh&&11>=Lh),Bh=32,Vh=String.fromCharCode(Bh),Hh=!1,Uh=!1,Wh={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0},Gh=null,Kh=null,qh=!1;ih&&(qh=Dn(`input`)&&(!document.documentMode||9<document.documentMode));var Jh=typeof Object.is==`function`?Object.is:Rn,Yh=ih&&`documentMode`in document&&11>=document.documentMode,Xh=null,Zh=null,Qh=null,$h=!1,eg={animationend:Kn(`Animation`,`AnimationEnd`),animationiteration:Kn(`Animation`,`AnimationIteration`),animationstart:Kn(`Animation`,`AnimationStart`),transitionrun:Kn(`Transition`,`TransitionRun`),transitionstart:Kn(`Transition`,`TransitionStart`),transitioncancel:Kn(`Transition`,`TransitionCancel`),transitionend:Kn(`Transition`,`TransitionEnd`)},tg={},ng={};ih&&(ng=document.createElement(`div`).style,`AnimationEvent`in window||(delete eg.animationend.animation,delete eg.animationiteration.animation,delete eg.animationstart.animation),`TransitionEvent`in window||delete eg.transitionend.transition);var rg=qn(`animationend`),ig=qn(`animationiteration`),ag=qn(`animationstart`),og=qn(`transitionrun`),sg=qn(`transitionstart`),cg=qn(`transitioncancel`),lg=qn(`transitionend`),ug=new Map,dg=`abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel`.split(` `);dg.push(`scrollEnd`);var fg=0;if(typeof performance==`object`&&typeof performance.now==`function`)var pg=performance,mg=function(){return pg.now()};else{var hg=Date;mg=function(){return hg.now()}}var gg=typeof reportError==`function`?reportError:function(e){if(typeof window==`object`&&typeof window.ErrorEvent==`function`){var t=new window.ErrorEvent(`error`,{bubbles:!0,cancelable:!0,message:typeof e==`object`&&e&&typeof e.message==`string`?String(e.message):String(e),error:e});if(!window.dispatchEvent(t))return}else if(typeof process==`object`&&typeof process.emit==`function`){process.emit(`uncaughtException`,e);return}console.error(e)},_g=`This object has been omitted by React in the console log to avoid sending too much data from the server. Try logging smaller or more specific objects.`,vg=0,yg=1,bg=2,xg=3,Sg=`–\xA0`,Cg=`+\xA0`,wg=` \xA0`,Tg=typeof console<`u`&&typeof console.timeStamp==`function`&&typeof performance<`u`&&typeof performance.measure==`function`,Eg=`Components ⚛`,R=`Scheduler ⚛`,z=`Blocking`,Dg=!1,Og={color:`primary`,properties:null,tooltipText:``,track:Eg},kg={start:-0,end:-0,detail:{devtools:Og}},Ag=[`Changed Props`,``],jg=`This component received deeply equal props. It might benefit from useMemo or the React Compiler in its owner.`,Mg=[`Changed Props`,jg],Ng=1,Pg=2,Fg=[],Ig=0,Lg=0,Rg={};Object.freeze(Rg);var zg=null,Bg=null,B=0,Vg=1,V=2,Hg=8,Ug=16,Wg=32,Gg=!1;try{var Kg=Object.preventExtensions({});new Map([[Kg,null]]),new Set([Kg])}catch{Gg=!0}var qg=new WeakMap,Jg=[],Yg=0,Xg=null,Zg=0,Qg=[],$g=0,e_=null,t_=1,n_=``,r_=null,i_=null,H=!1,a_=!1,o_=null,s_=null,c_=!1,l_=Error(`Hydration Mismatch Exception: This is not a real error, and should not leak into userspace. If you
+[KEYWORD] ). This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] 1.5 km paved accessible boardwalk
+[KEYWORD] 4 accessible bays with drop-off zone at entrance
+[KEYWORD] A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() => {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+[KEYWORD] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch \`if (typeof window !== 'undefined')\`.
+- Variable input such as \`Date.now()\` or \`Math.random()\` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s
+[KEYWORD] Accessibility Profile
+[KEYWORD] Accessible Parking
+[KEYWORD] Accessible parking at entrance
+[KEYWORD] Accessible restrooms on-site
+[KEYWORD] An empty string ("") was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an empty string.
+[KEYWORD] An object is not an iterable. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] An update to %s inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+[KEYWORD] Assisted 20+ travelers
+[KEYWORD] Audio guides, Braille signage, tactile maps
+[KEYWORD] Award-winning fully accessible café with step-free entrance, wide aisles, height-adjustable tables, and braille menus.
+[KEYWORD] Barrier-Free Trip
+[KEYWORD] Based on your profile, Haeundae Beach and Gamcheon Village are your top matches this weekend. Accessibility score: 96%.
+[KEYWORD] Beautiful island connected by a causeway with a flat circular walking path offering panoramic views of Haeundae Bay.
+[KEYWORD] Building Your Itinerary
+[KEYWORD] Busan's iconic colorful hillside village with art installations and a curated accessible path through the key murals and sculptures.
+[KEYWORD] Café Momos — Accessible Lunch
+[KEYWORD] Cannot commit the same tree as before. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Cannot render <%s> outside the main document. Try moving it into the root <head> tag.
+[KEYWORD] Cannot render a <%s> outside the main document if it has an `itemProp` prop. `itemProp` suggests the tag belongs to an `itemScope` which can appear anywhere in the DOM. If you were intending for React to hoist this <%s> remove the `itemProp` prop. Otherwise, try moving this tag into the <head> or <body> of the Document.
+[KEYWORD] Cannot render a <link rel="stylesheet" /> outside the main document without knowing its precedence. Consider adding precedence="default" or moving it into the root <head> tag.
+[KEYWORD] Cannot render a <link> outside the main document without a `rel` and `href` prop. Try adding a `rel` and/or `href` prop to this <link> or moving the link into the <head> tag
+[KEYWORD] Cannot render a <link> with onLoad or onError listeners outside the main document. Try removing onLoad={...} and onError={...} or moving it into the root <head> tag or somewhere in the <body>.
+[KEYWORD] Cannot render a <script> outside the main document without `async={true}` and a non-empty `src` prop. Ensure there is a valid `src` and either make the script async or move it into the root <head> tag or somewhere in the <body>.
+[KEYWORD] Cannot render a <script> with onLoad or onError listeners outside the main document. Try removing onLoad={...} and onError={...} or moving it into the root <head> tag or somewhere in the <body>.
+[KEYWORD] Cannot render a <style> outside the main document without knowing its precedence and a unique href key. React can hoist and deduplicate <style> tags if you provide a `precedence` prop along with an `href` prop that does not conflict with the `href` values used in any other hoisted <style> or <link rel="stylesheet" ...> tags.  Note that hoisting <style> tags is considered an advanced feature that most will not use directly. Consider moving the <style> tag to the <head> or consider adding a `precedence="default"` and `href="some unique resource identifier"`.
+[KEYWORD] Cannot render a sync or defer <script> outside the main document without knowing its order. Try adding async="" or moving it into the root <head> tag.
+[KEYWORD] Cannot specify a formTarget for a button that specifies a function as a formAction. The function will always be executed in the same window.
+[KEYWORD] Cannot specify a target for a form that specifies a function as the action. The function will always be executed in the same window.
+[KEYWORD] Child was not found in either parent set. This indicates a bug in React related to the return pointer. Please file an issue.
+[KEYWORD] Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().
+[KEYWORD] Create Itinerary →
+[KEYWORD] Curated paved pathway loop
+[KEYWORD] Did not expect a listenToNativeEvent() call for "%s" in the bubble phase. This is a bug in React. Please file an issue.
+[KEYWORD] Did not expect a listenToNonDelegatedEvent() call for "%s". This is a bug in React. Please file an issue.
+[KEYWORD] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+[KEYWORD] Expected %s props to match memoized props before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.
+[KEYWORD] Expected %s props to match memoized props before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.
+[KEYWORD] Expected %s props to match memoized props before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.
+[KEYWORD] Expected %s props to match memoized props before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.
+[KEYWORD] Expected %s state to match memoized state before componentDidMount. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.
+[KEYWORD] Expected %s state to match memoized state before componentDidUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.
+[KEYWORD] Expected %s state to match memoized state before getSnapshotBeforeUpdate. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.
+[KEYWORD] Expected %s state to match memoized state before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.
+[KEYWORD] Expected a suspended thenable. This is a bug in React. Please file an issue.
+[KEYWORD] Expected a work-in-progress root. This is a bug in React. Please file an issue.
+[KEYWORD] Expected currently replaying event to be null. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected currently replaying event to not be null. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected host context to exist. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected to be hydrating. This is a bug in React. Please file an issue.
+[KEYWORD] Expected to find a StrictMode component in a strict mode tree. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected to find a host parent. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected to find the propagation root when scheduling context work. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected to have a hydrated activity instance. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Expected to have a hydrated suspense instance. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] First accessible route shared
+[KEYWORD] Free beach wheelchair rental
+[KEYWORD] Fresh seafood · Accessible stalls
+[KEYWORD] Fully Accessible
+[KEYWORD] Fully accessible restroom on ground floor
+[KEYWORD] Gamcheon tip: take the shuttle from the bottom entrance — the main art path is fully paved! The top viewpoint has a lift. Sunset from there is absolutely unforgettable 🌅
+[KEYWORD] Get a personalized barrier-free itinerary tailored to your accessibility needs and travel style in minutes.
+[KEYWORD] Hidden gem alert! ☕ Café Sol in Seomyeon has a beautiful garden terrace, smooth ramp, generous table spacing, and the most welcoming staff. Perfect for wheelchair users.
+[KEYWORD] Interactive Map
+[KEYWORD] Internal React error: A listener was unexpectedly attached to a "noop" thenable. This is a bug in React. Please file an issue.
+[KEYWORD] Invalid host parent fiber. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Jul 28–Aug 3 · Fully accessible beachfront
+[KEYWORD] Just completed the Haeundae to Dongbaekseom route! 🏖️ The new boardwalk extension is completely smooth the whole way. Beach wheelchairs are free — no booking needed. Staff were incredibly helpful too!
+[KEYWORD] Korea's most popular beach features a 1.5 km fully accessible boardwalk, complimentary beach wheelchairs, and accessible restrooms every 200m.
+[KEYWORD] Mostly Accessible
+[KEYWORD] Nearby Accessible
+[KEYWORD] Partially Accessible
+[KEYWORD] Personalized itineraries based on your mobility profile and travel style.
+[KEYWORD] Profile
+[KEYWORD] Profiler
+[KEYWORD] Profiler must specify an "id" of type `string` as a prop. Received the type `%s` instead.
+[KEYWORD] React Component in warnForMissingKey should have a _store. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://react.dev/link/react-polyfills
+[KEYWORD] React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills
+[KEYWORD] React expected a <body> element (document.body) to exist in the Document but one was not found. React never removes the body for any Document it renders into so the cause is likely in some other script running on this page.
+[KEYWORD] React expected a <head> element (document.head) to exist in the Document but one was not found. React never removes the head for any Document it renders into so the cause is likely in some other script running on this page.
+[KEYWORD] React expected an <html> element (document.documentElement) to exist in the Document but one was not found. React never removes the documentElement for any Document it renders into so the cause is likely in some other script running on this page.
+[KEYWORD] React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead.
+[KEYWORD] Real experiences from barrier-free travelers
+[KEYWORD] Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue.
+[KEYWORD] Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236).
+[KEYWORD] Remaining Effects
+[KEYWORD] Remaining Effects Errored
+[KEYWORD] Return fibers should always be each others' alternates. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Routes
+[KEYWORD] See Itinerary
+[KEYWORD] State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().
+[KEYWORD] Step-free routes, ramps, elevators throughout
+[KEYWORD] Suspense Exception: This is not a real error, and should not leak into userspace. If you're seeing this, it's likely a bug in React.
+[KEYWORD] Tactile maps at entrance
+[KEYWORD] The `style` prop expects a mapping from style properties to values, not a string. For example, style={{marginRight: spacing + 'em'}} when using JSX.
+[KEYWORD] The final argument passed to %s changed size between renders. The order and size of this array must remain constant.
+
+Previous: %s
+Incoming: %s
+[KEYWORD] This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/issues if you encounter this warning.
+[KEYWORD] This is not a real error. It's an implementation detail of React's selective hydration feature. If this leaks into userspace, it's a bug in React. Please file an issue.
+[KEYWORD] This should have a text node initialized. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] This unit of work tag should not have side-effects. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Threw in newly mounted dehydrated component. This is likely a bug in React. Please file an issue.
+[KEYWORD] Travel Vibe
+[KEYWORD] Travel Vibes
+[KEYWORD] Update hook called on initial render. This is likely a bug in React. Please file an issue.
+[KEYWORD] Using Maps as children is not supported. Use an array of keyed ReactElements instead.
+[KEYWORD] Verifying accessibility data
+[KEYWORD] We must have new props for new mounts. This error is likely caused by a bug in React. Please file an issue.
+[KEYWORD] Wheelchair
+[KEYWORD] Wheelchair-accessible entrance
+[KEYWORD] You are mounting a new %s component when a previous one has not first unmounted. It is an error to render more than one %s component at a time and attributes and children of these components will likely fail in unpredictable ways. Please only render a single instance of <%s> and if you need to mount a new one, ensure any previous ones have unmounted first.
+[KEYWORD] Your Accessibility Profile
+[KEYWORD] Your Barrier-Free Day in Busan
+[KEYWORD] accessible places
+[KEYWORD] color-profile
+[KEYWORD] didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch \`if (typeof window !== 'undefined')\`.
+- Variable input such as \`Date.now()\` or \`Math.random()\` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+[KEYWORD] disabledDepth fell below zero. This is a bug in React. Please file an issue.
+[KEYWORD] main
+[KEYWORD] profile
+[KEYWORD] react.profiler
+[KEYWORD] s likely a bug in React.`),u_=oe(null),d_=oe(null),f_={},p_=null,m_=null,h_=!1,g_=typeof AbortController<`u`?AbortController:function(){var e=[],t=this.signal={aborted:!1,addEventListener:function(t,n){e.push(n)}};this.abort=function(){t.aborted=!0,e.forEach(function(e){return e()})}},__=Mf.unstable_scheduleCallback,v_=Mf.unstable_NormalPriority,y_={$$typeof:Hf,Consumer:null,Provider:null,_currentValue:null,_currentValue2:null,_threadCount:0,_currentRenderer:null,_currentRenderer2:null},b_=Mf.unstable_now,x_=console.createTask?console.createTask:function(){return null},S_=1,C_=2,w_=-0,T_=-0,E_=-0,D_=null,O_=-1.1,k_=-0,A_=-0,U=-1.1,W=-1.1,j_=null,M_=!1,N_=-0,P_=-1.1,F_=null,I_=0,L_=null,R_=null,z_=-1.1,B_=null,V_=-1.1,H_=-1.1,U_=-0,W_=-1.1,G_=-1.1,K_=0,q_=null,J_=null,Y_=null,X_=-1.1,Z_=null,Q_=-1.1,$_=-1.1,ev=-0,tv=-0,nv=0,rv=null,iv=0,av=-1.1,ov=!1,sv=!1,cv=null,lv=0,uv=0,dv=null,fv=I.S;I.S=function(e,t){if(vx=Ep(),typeof t==`object`&&t&&typeof t.then==`function`){if(0>W_&&0>G_){W_=b_();var n=Xu(),r=Yu();(n!==Q_||r!==Z_)&&(Q_=-1.1),X_=n,Z_=r}Mi(e,t)}fv!==null&&fv(e,t)};var pv=oe(null),mv={recordUnsafeLifecycleWarnings:function(){},flushPendingUnsafeLifecycleWarnings:function(){},recordLegacyContextWarning:function(){},flushLegacyContextWarning:function(){},discardPendingWarnings:function(){}},hv=[],gv=[],_v=[],vv=[],yv=[],bv=[],xv=new Set;mv.recordUnsafeLifecycleWarnings=function(e,t){xv.has(e.type)||(typeof t.componentWillMount==`function`&&!0!==t.componentWillMount.__suppressDeprecationWarning&&hv.push(e),e.mode&Hg&&typeof t.UNSAFE_componentWillMount==`function`&&gv.push(e),typeof t.componentWillReceiveProps==`function`&&!0!==t.componentWillReceiveProps.__suppressDeprecationWarning&&_v.push(e),e.mode&Hg&&typeof t.UNSAFE_componentWillReceiveProps==`function`&&vv.push(e),typeof t.componentWillUpdate==`function`&&!0!==t.componentWillUpdate.__suppressDeprecationWarning&&yv.push(e),e.mode&Hg&&typeof t.UNSAFE_componentWillUpdate==`function`&&bv.push(e))},mv.flushPendingUnsafeLifecycleWarnings=function(){var e=new Set;0<hv.length&&(hv.forEach(function(t){e.add(w(t)||`Component`),xv.add(t.type)}),hv=[]);var t=new Set;0<gv.length&&(gv.forEach(function(e){t.add(w(e)||`Component`),xv.add(e.type)}),gv=[]);var n=new Set;0<_v.length&&(_v.forEach(function(e){n.add(w(e)||`Component`),xv.add(e.type)}),_v=[]);var r=new Set;0<vv.length&&(vv.forEach(function(e){r.add(w(e)||`Component`),xv.add(e.type)}),vv=[]);var i=new Set;0<yv.length&&(yv.forEach(function(e){i.add(w(e)||`Component`),xv.add(e.type)}),yv=[]);var a=new Set;if(0<bv.length&&(bv.forEach(function(e){a.add(w(e)||`Component`),xv.add(e.type)}),bv=[]),0<t.size){var o=h(t);console.error(`Using UNSAFE_componentWillMount in strict mode is not recommended and may indicate bugs in your code. See https://react.dev/link/unsafe-component-lifecycles for details.
+
+* Move code with side effects to componentDidMount, and set initial state in the constructor.
+
+Please update the following components: %s`,o)}0<r.size&&(o=h(r),console.error(`Using UNSAFE_componentWillReceiveProps in strict mode is not recommended and may indicate bugs in your code. See https://react.dev/link/unsafe-component-lifecycles for details.
+
+* Move data fetching code or side effects to componentDidUpdate.
+* If you
+[KEYWORD] ♿ 100% Barrier-Free
+[KEYWORD] ♿ Accessible Paths
+[KEYWORD] ♿ Step-Free Route
+[KEYWORD] ♿ Verified Route
+[KEYWORD] ✨ Generate My Itinerary
+[KEYWORD] 🗺️ Map
+[PATH] /$
+[PATH] /&
+[PATH] />
+[PATH] /workspaces/default/.publishing/src/App.tsx
+[PATH] /workspaces/default/.publishing/src/main.tsx
+[TEXT] "%s" is not a supported revealOrder on <SuspenseList />. Did you mean "independent", "together", "forwards" or "backwards"?
+[TEXT] "%s" is not a supported value for tail on <SuspenseList />. Did you mean "visible", "collapsed" or "hidden"?
+[TEXT] "%s" is not a valid value for revealOrder on <SuspenseList />. React uses the -s suffix in the spelling. Use "%ss" instead.
+[TEXT] "%s" is not a valid value for revealOrder on <SuspenseList />. Use lowercase "%s" instead.
+[TEXT] ". This is a bug in React.
+[TEXT] ". this is a bug in React.
+[TEXT] "resourceRoot" was expected to exist. This is a bug in React.
+[TEXT] #065F46
+[TEXT] #0D9488
+[TEXT] #1A6FEB
+[TEXT] #4ADE80
+[TEXT] #4B5563
+[TEXT] #6B7280
+[TEXT] #7C3AED
+[TEXT] #9CA3AF
+[TEXT] #C4C8D0
+[TEXT] #CCFBF1
+[TEXT] #D1FAE5
+[TEXT] #D6DCEF
+[TEXT] #D97706
+[TEXT] #DB2777
+[TEXT] #DCFCE7
+[TEXT] #E5E7EB
+[TEXT] #E8F1FE
+[TEXT] #EC4899
+[TEXT] #EDE9FE
+[TEXT] #F0F2F8
+[TEXT] #F0FDF4
+[TEXT] #F3F4F6
+[TEXT] #F59E0B
+[TEXT] #F5F7FF
+[TEXT] #F9FAFB
+[TEXT] #FCE7F3
+[TEXT] #FEF3C7
+[TEXT] #FEFCE8
+[TEXT] #FF6347
+[TEXT] #FFF0ED
+[TEXT] #FFFFFF
+[TEXT] ${n.badgeColor}18
+[TEXT] ${t}1A
+[TEXT] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools
+[TEXT] %s defines an invalid contextType. contextType should point to the Context object returned by React.createContext().%s
+[TEXT] %s has a method called UNSAFE_componentWillRecieveProps(). Did you mean UNSAFE_componentWillReceiveProps()?
+[TEXT] %s has a method called componentDidUnmount(). But there is no such lifecycle method. Did you mean componentWillUnmount()?
+[TEXT] %s has a method called componentShouldUpdate(). Did you mean shouldComponentUpdate()? The name is phrased as a question because the function is expected to return a value.
+[TEXT] %s has a method called componentWillRecieveProps(). Did you mean componentWillReceiveProps()?
+[TEXT] %s has a method called shouldComponentUpdate(). shouldComponentUpdate should not be used when extending React.PureComponent. Please extend React.Component if shouldComponentUpdate is used.
+[TEXT] %s is not a supported value for revealOrder on <SuspenseList />. Did you mean "independent", "together", "forwards" or "backwards"?
+[TEXT] %s must not return anything besides a function, which is used for clean-up.%s
+[TEXT] %s received a final argument during this render, but not during the previous render. Even though the final argument is optional, its type cannot change between renders.
+[TEXT] %s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.
+[TEXT] %s uses the legacy childContextTypes API which was removed in React 19. Use React.createContext() instead. (https://react.dev/link/legacy-context)
+[TEXT] %s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with React.useContext() instead. (https://react.dev/link/legacy-context)
+[TEXT] %s uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead. (https://react.dev/link/legacy-context)
+[TEXT] %s(...) is deprecated in plain JavaScript React classes. %s
+[TEXT] %s.componentWillMount(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.
+[TEXT] %s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.
+[TEXT] %s.getChildContext(): childContextTypes must be defined in order to use getChildContext().
+[TEXT] %s.getDerivedStateFromProps(): A valid state object (or null) must be returned. You have returned undefined.
+[TEXT] %s.getSnapshotBeforeUpdate(): A snapshot value (or null) must be returned. You have returned undefined.
+[TEXT] %s.shouldComponentUpdate(): Returned undefined instead of a boolean value. Make sure to return true or false.
+[TEXT] %s.state: must be set to an object or null
+[TEXT] %s: Error boundaries should implement getDerivedStateFromError(). In that method, return a state update to display an error message or fallback UI.
+[TEXT] %s: Function components do not support contextType.
+[TEXT] %s: Function components do not support getDerivedStateFromProps.
+[TEXT] %s: It is not recommended to assign props directly to state because updates to props won't be reflected in state. In most cases, it is better to use props directly.
+[TEXT] %s: getDerivedStateFromError() is defined as an instance method and will be ignored. Instead, declare it as a static method.
+[TEXT] %s: getDerivedStateFromProps() is defined as an instance method and will be ignored. Instead, declare it as a static method.
+[TEXT] %s: getSnapshotBeforeUpdate() is defined as a static method and will be ignored. Instead, declare it as an instance method.
+[TEXT] %s: getSnapshotBeforeUpdate() should be used with componentDidUpdate(). This component defines getSnapshotBeforeUpdate() only.
+[TEXT] (async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:
+[TEXT] ). If you meant to render a collection of children, use an array instead.
+[TEXT] ). This is a bug in React.
+[TEXT] - react-dom:  19.2.4
+Learn more: https://react.dev/warnings/version-mismatch
+[TEXT] . Lazy element type must resolve to a class or function.
+[TEXT] .Consumer
+[TEXT] 0 -4px 24px rgba(0,0,0,0.07)
+[TEXT] 0 -4px 24px rgba(0,0,0,0.09)
+[TEXT] 0 0 12px
+[TEXT] 0 0 20px
+[TEXT] 0 0 auto
+[TEXT] 0 16px
+[TEXT] 0 16px 18px
+[TEXT] 0 16px 20px
+[TEXT] 0 2px 10px rgba(0,0,0,0.06)
+[TEXT] 0 2px 10px rgba(0,0,0,0.12)
+[TEXT] 0 2px 12px rgba(0,0,0,0.15)
+[TEXT] 0 2px 14px rgba(0,0,0,0.05)
+[TEXT] 0 2px 14px rgba(0,0,0,0.07)
+[TEXT] 0 3px 16px rgba(0,0,0,0.06)
+[TEXT] 0 3px 18px rgba(0,0,0,0.07)
+[TEXT] 0 4px 14px ${w.blue}55
+[TEXT] 0 4px 20px rgba(0,0,0,0.08)
+[TEXT] 0 4px 22px rgba(0,0,0,0.07)
+[TEXT] 0 4px 22px rgba(0,0,0,0.08)
+[TEXT] 0 4px 24px rgba(0,0,0,0.08)
+[TEXT] 0 6px 22px ${w.blue}44
+[TEXT] 0 6px 22px ${w.coral}55
+[TEXT] 0 8px 28px ${w.blue}44
+[TEXT] 0 8px 28px rgba(0,0,0,0.18)
+[TEXT] 0 8px 36px rgba(0,0,0,0.12)
+[TEXT] 0 auto 14px
+[TEXT] 0.8 km
+[TEXT] 1 hr
+[TEXT] 1.1 km
+[TEXT] 1.5 hrs
+[TEXT] 1.5px solid ${e.color}30
+[TEXT] 1.5px solid ${i===e.label?w.blue:
+[TEXT] 1.5px solid ${n.includes(e)?w.blue:
+[TEXT] 1.5px solid ${n===e?w.blue:
+[TEXT] 10+ places visited
+[TEXT] 10px 12px 12px
+[TEXT] 10px 20px
+[TEXT] 11 km
+[TEXT] 11px 14px
+[TEXT] 11px 16px
+[TEXT] 11px 4px
+[TEXT] 12 min
+[TEXT] 12px 14px 14px
+[TEXT] 12px 16px
+[TEXT] 12px 16px 28px
+[TEXT] 13px 6px
+[TEXT] 14 min
+[TEXT] 14px 16px
+[TEXT] 14px 18px
+[TEXT] 14px 6px 12px
+[TEXT] 15px 20px
+[TEXT] 16px 16px 12px
+[TEXT] 16px 18px
+[TEXT] 1d ago
+[TEXT] 1px solid #BBF7D0
+[TEXT] 1px solid #F3F4F6
+[TEXT] 1px solid ${w.blue}22
+[TEXT] 1px solid ${w.border}
+[TEXT] 2 hrs
+[TEXT] 2.1 km
+[TEXT] 20 min
+[TEXT] 20px 0 0
+[TEXT] 20px 16px 0
+[TEXT] 20px 18px
+[TEXT] 22px 0 0
+[TEXT] 22px 16px
+[TEXT] 22px 16px 0
+[TEXT] 2h ago
+[TEXT] 2px 16px
+[TEXT] 2px 8px
+[TEXT] 2px 9px
+[TEXT] 2px solid white
+[TEXT] 3 Hours
+[TEXT] 3.2 km
+[TEXT] 3px 9px
+[TEXT] 3px auto 0
+[TEXT] 3px solid white
+[TEXT] 4.2 km
+[TEXT] 4px 10px
+[TEXT] 4px 11px
+[TEXT] 4px 12px
+[TEXT] 4px 16px 0
+[TEXT] 4px 16px 4px
+[TEXT] 5 Places
+[TEXT] 5 accessibility reviews posted
+[TEXT] 5 min
+[TEXT] 5.8 km
+[TEXT] 52px 16px 16px
+[TEXT] 52px 20px 26px
+[TEXT] 52px 20px 28px
+[TEXT] 52px 20px 80px
+[TEXT] 54px 20px 14px
+[TEXT] 5h ago
+[TEXT] 5px 0
+[TEXT] 5px 11px
+[TEXT] 6.8 km
+[TEXT] 6px 16px
+[TEXT] 7.2 km total
+[TEXT] 7px 16px
+[TEXT] 8px 12px
+[TEXT] 8px 15px
+[TEXT] 8px 16px
+[TEXT] 8px 18px
+[TEXT] 8px 4px 24px
+[TEXT] 9px 20px
+[TEXT] <%s /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.
+[TEXT] <%s> cannot contain a nested %s.
+See this log for the ancestor stack trace.
+[TEXT] <Activity> doesn't accept a hidden prop. Use mode="hidden" instead.
+- <Activity %s>
++ <Activity %s>
+[TEXT] <SuspenseList tail="%s" /> is only valid if revealOrder is "forwards" or "backwards". Did you mean to specify revealOrder="forwards"?
+[TEXT] <textarea> can only have at most one child.
+[TEXT] > component.
+[TEXT] A button can only specify a formAction along with type="submit" or no type.
+[TEXT] A cache instance was released after it was already freed. This likely indicates a bug in React.
+[TEXT] A cache instance was retained after it was already freed. This likely indicates a bug in React.
+[TEXT] A component
+[TEXT] A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:\n\nawait act(() => ...)
+[TEXT] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+[TEXT] A dehydrated suspense component was completed without a hydrated node. This is probably a bug in React.
+[TEXT] A function wrapped in useEffectEvent can't be called during rendering.
+[TEXT] A lifecycle or effect errored
+[TEXT] A pure component
+[TEXT] A single row was passed to a <SuspenseList revealOrder="%s" />. This is not useful since it needs multiple rows. Did you mean to pass multiple children or an array?
+[TEXT] AI Insight
+[TEXT] AI Plan
+[TEXT] AI Planner
+[TEXT] AI-POWERED
+[TEXT] AI-POWERED PLANNING
+[TEXT] Accessibility Score
+[TEXT] Accessibility Tags
+[TEXT] Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.
+[TEXT] Achievements
+[TEXT] Action
+[TEXT] Activities
+[TEXT] Activity
+[TEXT] Add a <tbody>, <thead> or <tfoot> to your code to match the DOM tree generated by the browser.
+[TEXT] Add to Trip
+[TEXT] Adventurous
+[TEXT] All
+[TEXT] All Posts
+[TEXT] Although this works, it will not work as expected if you pass the string "false".
+[TEXT] An empty string ("") was passed to the %s attribute. To fix this, either do not render the element at all or pass null to %s instead of an empty string.
+[TEXT] An error occurred in one of your React components.
+[TEXT] An error occurred in the <
+[TEXT] An input can only specify a formAction along with type="submit" or type="image".
+[TEXT] An iterable object provided no iterator.
+[TEXT] An optimistic state update occurred outside a transition or action. To fix, move the update to an action, or wrap with startTransition.
+[TEXT] An unknown Component
+[TEXT] An unsupported type was passed to use():
+[TEXT] Animating
+[TEXT] Anonymous
+[TEXT] Any additional parameter will be undefined.
+[TEXT] Argument appears to not be a ReactComponent. Keys:
+[TEXT] Array
+[TEXT] Art & Culture
+[TEXT] Assignment to read-only property will result in a no-op: `%s`
+[TEXT] Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.
+[TEXT] Attractions
+[TEXT] Audio guides available
+[TEXT] Available to all levels, large cab with audio prompts
+[TEXT] BIFF Square
+[TEXT] BODY
+[TEXT] Based on 47 community verifications · Last checked July 2026
+[TEXT] Beach
+[TEXT] Beach Relax
+[TEXT] Beach WC
+[TEXT] Blocked
+[TEXT] Blocking
+[TEXT] Blocking Track
+[TEXT] Boardwalk
+[TEXT] Braille & large-print menu
+[TEXT] Braille Menu
+[TEXT] Busan Museum of Modern Art
+[TEXT] Busan Waterfront Walk
+[TEXT] Busan · Member since 2024
+[TEXT] Cache
+[TEXT] Cafe Hopping
+[TEXT] Café
+[TEXT] Café Momos
+[TEXT] Cafés
+[TEXT] Calling useContext(Context.Consumer) is not supported and will cause bugs. Did you mean to call useContext(Context) instead?
+[TEXT] Can only set one of `children` or `props.dangerouslySetInnerHTML`.
+[TEXT] Cannot call startTransition while rendering.
+[TEXT] Cannot flush passive effects while already rendering.
+[TEXT] Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>.
+[TEXT] Cannot specify a "name" prop for a button that specifies a function as a formAction. React needs it to encode which action should be invoked. It will get overridden.
+[TEXT] Cannot specify a encType or method for a form that specifies a function as the action. React provides those automatically. They will get overridden.
+[TEXT] Cannot specify a formEncType or formMethod for a button that specifies a function as a formAction. React provides those automatically. They will get overridden.
+[TEXT] Cannot swap the root fiber.
+[TEXT] Cannot update an unmounted root.
+[TEXT] Cannot update during an existing state transition (such as within `render`). Render methods should be a pure function of props and state.
+[TEXT] Cannot update form state while rendering.
+[TEXT] Cannot update optimistic state while rendering.
+[TEXT] Cannot update the "is" prop after it has been initialized.
+[TEXT] Capture
+[TEXT] Cascading Update
+[TEXT] Check the render method of \`
+[TEXT] Check the top-level render call using <
+[TEXT] Chrome
+[TEXT] Client rendering an Activity suspended it again. This is a bug in React.
+[TEXT] Coastal Chill
+[TEXT] Commit
+[TEXT] Commit Errored
+[TEXT] Commit Interrupted View Transition
+[TEXT] Community
+[TEXT] Component
+[TEXT] Component name
+[TEXT] Consecutive
+[TEXT] Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[TEXT] Context
+[TEXT] Cultural
+[TEXT] Culture
+[TEXT] DOMContentLoaded
+[TEXT] DehydratedFragment
+[TEXT] Detected a large number of updates inside startTransition. If this is due to a subscription please re-write it to use React provided hooks. Otherwise concurrent mode guarantees are off the table.
+[TEXT] Detected multiple renderers concurrently rendering the same context provider. This is currently unsupported.
+[TEXT] DetermineComponentFrameRoot
+[TEXT] Did you accidentally export a JSX literal instead of a component?
+[TEXT] Did you accidentally pass the Context.Consumer instead?
+[TEXT] Did you forget to use the ref parameter?
+[TEXT] Did you wrap a component in React.lazy() more than once?
+[TEXT] Directly setting property `innerHTML` is not permitted. For more information, lookup documentation on `dangerouslySetInnerHTML`.
+[TEXT] Disconnect
+[TEXT] Dongbaekseom Island
+[TEXT] Dongbaekseom Sunset Walk
+[TEXT] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information.
+[TEXT] Edge
+[TEXT] Edit
+[TEXT] Element type is invalid. Received a promise that resolves to:
+[TEXT] Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got:
+[TEXT] Elevator
+[TEXT] Elevator access to all floors
+[TEXT] Entrance
+[TEXT] Error
+[TEXT] Error boundary caught an error
+[TEXT] Error generating stack:
+[TEXT] Error: react-stack-top-frame
+[TEXT] Errored
+[TEXT] Event:
+[TEXT] EventRegistry: More than one plugin attempted to publish the same registration name, `%s`.
+[TEXT] Events
+[TEXT] Expected `
+[TEXT] Expected `%s` listener to be a function, instead got `false`.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead.
+[TEXT] Expected `%s` listener to be a function, instead got a value of `%s` type.
+[TEXT] Expected a constant size argument for each invocation of useMemoCache. The previous cache was allocated with size %s but size %s was requested.
+[TEXT] Expected finished root and lanes to be set. This is a bug in React.
+[TEXT] Expected parent to have a child.
+[TEXT] Expected ref to be a function, an object returned by React.createRef(), or undefined/null.
+[TEXT] Expected resolveFamily to be set during hot reload.
+[TEXT] Expected the form instance to be a HostComponent. This is a bug in React.
+[TEXT] Expected the last optional `callback` argument to be a function. Instead received: %s.
+[TEXT] Expected to find the previous sibling.
+[TEXT] Expected useImperativeHandle() first argument to either be a ref callback or React.createRef() object. Instead received: %s.
+[TEXT] Expected useImperativeHandle() second argument to be a function that creates a handle. Instead received: %s.
+[TEXT] Explore
+[TEXT] Explore Busan
+[TEXT] Explore Now
+[TEXT] Explorer
+[TEXT] Family Fun
+[TEXT] Favorite Places
+[TEXT] Favorites
+[TEXT] Featured
+[TEXT] Firefox
+[TEXT] Flat Path
+[TEXT] Flat circular coastal path
+[TEXT] Food
+[TEXT] Foodie
+[TEXT] Foodie Hunt
+[TEXT] Form field values (value, checked, defaultValue, or defaultChecked props) must be strings, not %s. This value must be coerced to a string before using it here.
+[TEXT] ForwardRef
+[TEXT] ForwardRef(
+[TEXT] Fragment
+[TEXT] Frequent rest areas, gentle slopes, handrails
+[TEXT] Full Day
+[TEXT] Functions are not valid as a React child. This may happen if you return %s instead of <%s /> from render. Or maybe you meant to call this function rather than return it.
+  <%s>{%s}</%s>
+[TEXT] Functions are not valid as a React child. This may happen if you return %s instead of <%s /> from render. Or maybe you meant to call this function rather than return it.
+  root.render(%s)
+[TEXT] Gamcheon
+[TEXT] Gamcheon Culture Village
+[TEXT] Gamcheon Village
+[TEXT] Gesture
+[TEXT] Good morning 👋
+[TEXT] HEAD
+[TEXT] HTML
+[TEXT] Haeundae Beach
+[TEXT] Haeundae Beach Boardwalk
+[TEXT] Haeundae Beach Festival
+[TEXT] Half Day
+[TEXT] Hearing Aid
+[TEXT] Height-adjustable seating
+[TEXT] Helper
+[TEXT] Home
+[TEXT] Hooks are not supported inside an async component. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.
+[TEXT] However, it is set to a
+[TEXT] However, it is set to an object with keys {
+[TEXT] Hydrated
+[TEXT] Hydration Failed
+[TEXT] Hydration failed
+[TEXT] Hydration failed because the server rendered
+[TEXT] INPUT
+[TEXT] Idle
+[TEXT] Idle Track
+[TEXT] If you supply `defaultValue` on a <textarea>, do not pass children.
+[TEXT] In HTML, %s cannot be a child of <%s>.%s
+This will cause a hydration error.%s
+[TEXT] In HTML, %s cannot be a descendant of <%s>.
+This will cause a hydration error.%s
+[TEXT] In HTML, text nodes cannot be a child of <%s>.
+This will cause a hydration error.%s
+[TEXT] In HTML, whitespace text nodes cannot be a child of <%s>. Make sure you don't have any extra whitespace between tags on each line of your source code.
+This will cause a hydration error.%s
+[TEXT] Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:
+  - react:
+[TEXT] Instead, make sure to clean up subscriptions and pending requests in componentWillUnmount to prevent memory leaks.
+[TEXT] Internal React error: Expected static flag was missing. Please notify the React team.
+[TEXT] Internal error: Expected work-in-progress queue to be a clone. This is a bug in React.
+[TEXT] Interrupted Hydration
+[TEXT] Interrupted Render
+[TEXT] Interrupted View Transition
+[TEXT] Invalid ARIA attribute `%s`. ARIA attributes follow the pattern aria-* and must be lowercase.
+[TEXT] Invalid ARIA attribute `%s`. Did you mean `%s`?
+[TEXT] Invalid DOM property `%s`. Did you mean `%s`?
+[TEXT] Invalid argument passed as callback. Expected a function. Instead received:
+[TEXT] Invalid aria prop %s on <%s> tag. For details, see https://react.dev/link/invalid-aria-props
+[TEXT] Invalid aria props %s on <%s> tag. For details, see https://react.dev/link/invalid-aria-props
+[TEXT] Invalid attribute name: `%s`
+[TEXT] Invalid event handler property `%s`. Did you mean `%s`?
+[TEXT] Invalid event handler property `%s`. React events use the camelCase naming convention, for example `onClick`.
+[TEXT] Invalid form element. requestFormReset must be passed a form that was rendered by React.
+[TEXT] Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.
+[TEXT] Invalid value for prop %s on <%s> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://react.dev/link/attribute-behavior
+[TEXT] Invalid values for props %s on <%s> tag. Either remove them from the element, or pass a string or number value to keep them in the DOM. For details, see https://react.dev/link/attribute-behavior
+[TEXT] It looks like %s is reassigning its own `this.props` while rendering. This is not supported and can lead to confusing bugs.
+[TEXT] It looks like you wrote
+[TEXT] It was passed a child from
+[TEXT] Jagalchi Market Tour
+[TEXT] Ji-Su Lee
+[TEXT] Ji-Yeon Park
+[TEXT] LINK
+[TEXT] Lazy
+[TEXT] Lift Access
+[TEXT] M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z
+[TEXT] M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z
+[TEXT] M13.73 21a2 2 0 0 1-3.46 0
+[TEXT] M16 3.13a4 4 0 0 1 0 7.75
+[TEXT] M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2
+[TEXT] M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9
+[TEXT] M19 10v2a7 7 0 0 1-14 0v-2
+[TEXT] M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2
+[TEXT] M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z
+[TEXT] M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z
+[TEXT] M23 21v-2a4 4 0 0 0-3-3.87
+[TEXT] Memo
+[TEXT] Method name
+[TEXT] Min-Soo Kim
+[TEXT] Missing getServerSnapshot, which is required for server-rendered content. Will revert to client rendering.
+[TEXT] Mode
+[TEXT] Mount
+[TEXT] Moz
+[TEXT] Multi-Day
+[TEXT] Museum
+[TEXT] Must provide initial children as second argument to hydrateRoot. Example usage: hydrateRoot(domContainer, <App />)
+[TEXT] My Reviews
+[TEXT] Nature
+[TEXT] Nature Escape
+[TEXT] Nearby
+[TEXT] No `render` method found on the %s instance: did you accidentally return an object from the constructor?
+[TEXT] No `render` method found on the %s instance: you may have forgotten to define `render`.
+[TEXT] Notifications
+[TEXT] Object
+[TEXT] Objects are not valid as a React child (found:
+[TEXT] Offscreen
+[TEXT] Other
+[TEXT] Panoramic bay viewpoints
+[TEXT] Panoramic views · Smooth paved paths
+[TEXT] Parking
+[TEXT] Pass a `value` prop if you set dangerouslyInnerHTML so React knows which value should be selected.
+[TEXT] Paved Paths
+[TEXT] Pinged unknown suspense boundary type. This is probably a bug in React.
+[TEXT] Pioneer
+[TEXT] Places
+[TEXT] Plan My Trip
+[TEXT] Plan Visit
+[TEXT] Plan Your Perfect
+[TEXT] Portal
+[TEXT] Prepared
+[TEXT] Prewarm
+[TEXT] Privacy & Settings
+[TEXT] Promise
+[TEXT] Promise Resolved
+[TEXT] Promise<
+[TEXT] Quick Actions
+[TEXT] Quiet Hours
+[TEXT] React Hook useEffect requires an effect callback. Did you forget to pass a callback to the hook?
+[TEXT] React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callback to the hook?
+[TEXT] React Hook useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?
+[TEXT] React instrumentation encountered an error: %o
+[TEXT] React instrumentation encountered an error: %o.
+[TEXT] React uses onFocus and onBlur instead of onFocusIn and onFocusOut. All React events are normalized to bubble, so onFocusIn and onFocusOut are not needed/supported by React.
+[TEXT] React will try to recreate this component tree from scratch using the error boundary you provided,
+[TEXT] React.Children.only expected to receive a single React element child.
+[TEXT] ReactClass
+[TEXT] ReactComponent
+[TEXT] ReactDOM.preconnect(): Expected the `crossOrigin` option (second argument) to be a string but encountered %s instead. Try removing this option or passing a string value instead.
+[TEXT] ReactDOM.preconnect(): Expected the `href` argument (first) to be a non-empty string but encountered %s instead.
+[TEXT] ReactDOM.preconnect(): Expected the `options` argument (second) to be an object but encountered %s instead. The only supported option at this time is `crossOrigin` which accepts a string.
+[TEXT] ReactDOM.prefetchDNS(): Expected the `href` argument (first) to be a non-empty string but encountered %s instead.
+[TEXT] ReactDOM.preinit(): Expected the `href` argument (first) to be a non-empty string but encountered %s instead.
+[TEXT] ReactDOM.preinit(): Expected the `options` argument (second) to be an object with an `as` property describing the type of resource to be preinitialized but encountered %s instead.
+[TEXT] ReactDOM.preinitModule(): Expected up to two arguments, a non-empty `href` string and, optionally, an `options` object with a valid `as` property.%s
+[TEXT] ReactDOM.preload(): Expected two arguments, a non-empty `href` string and an `options` object with an `as` property valid for a `<link rel="preload" as="..." />` tag.%s
+[TEXT] ReactDOM.preloadModule(): Expected two arguments, a non-empty `href` string and, optionally, an `options` object with an `as` property valid for a `<link rel="modulepreload" as="..." />` tag.%s
+[TEXT] ReactDOM.useFormState has been renamed to React.useActionState. Please update %s to use React.useActionState.
+[TEXT] ReactDOMInput: Mixing React and non-React radio inputs with the same `name` is not supported.
+[TEXT] Received NaN for the `%s` attribute. If this is expected, cast the value to a string.
+[TEXT] Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s="%s" or %s={value.toString()}.
+[TEXT] Received a `%s` for a string attribute `is`. If this is expected, cast the value to a string.
+[TEXT] Received the string `%s` for the boolean attribute `%s`. %s Did you mean %s={%s}?
+[TEXT] Reconnect
+[TEXT] Recoverable Error
+[TEXT] Recovered
+[TEXT] Recovered after Error
+[TEXT] Referentially unequal but deeply equal objects. Consider memoization.
+[TEXT] Referentially unequal function closure. Consider memoization.
+[TEXT] Rejected Promise<
+[TEXT] Relaxing
+[TEXT] Removing
+[TEXT] Render
+[TEXT] Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+[TEXT] Rendered more hooks than during the previous render.
+[TEXT] Rest Areas
+[TEXT] Restroom
+[TEXT] Resuming work not yet implemented.
+[TEXT] Reviewer
+[TEXT] Reviews
+[TEXT] Root
+[TEXT] Root did not complete. This is a bug in React.
+[TEXT] SCRIPT
+[TEXT] STYLE
+[TEXT] Sarah Chen
+[TEXT] Saved Trips
+[TEXT] Saw multiple hydration diff roots in a pass. This is a bug in React.
+[TEXT] Scenic
+[TEXT] Scenic Views
+[TEXT] Scope
+[TEXT] Search places, cafés, events…
+[TEXT] See all
+[TEXT] Setting defaultProps as an instance property on %s is not supported and will be ignored. Instead, define defaultProps as a static property on %s.
+[TEXT] Settings
+[TEXT] Shaded rest pavilions every 300m
+[TEXT] Share
+[TEXT] Share Trip
+[TEXT] Shopping
+[TEXT] Should have a current fiber. This is a bug in React.
+[TEXT] Should have a queue. You are likely calling Hooks conditionally, which is not allowed. (https://react.dev/link/invalid-hook-call)
+[TEXT] Should have found matching lanes. This is a bug in React.
+[TEXT] Should not already be working.
+[TEXT] Should not have matched a non HostText fiber to a Text node. This is a bug in React.
+[TEXT] Showing
+[TEXT] Shuttle Bus
+[TEXT] Simulated error coming from DevTools
+[TEXT] Sky Café Rooftop
+[TEXT] Social
+[TEXT] Starting Animation
+[TEXT] Step-Free
+[TEXT] Step-free automatic sliding doors, min 90cm width
+[TEXT] Step-free entrance & wide aisles
+[TEXT] StrictMode
+[TEXT] String refs are no longer supported.
+[TEXT] Style property values shouldn't contain a semicolon. Try "%s: %s" instead.
+[TEXT] Sunset Spots
+[TEXT] Suspended
+[TEXT] Suspended on CSS
+[TEXT] Suspended on CSS and Images
+[TEXT] Suspended on Images
+[TEXT] Suspended on an Image
+[TEXT] Suspense
+[TEXT] Suspense Fallback
+[TEXT] Suspense Track
+[TEXT] SuspenseList
+[TEXT] Symbols are not valid as a React child.
+  <%s>%s</%s>
+[TEXT] Symbols are not valid as a React child.
+  root.render(%s)
+[TEXT] Taejongdae Park
+[TEXT] Target container is not a DOM element.
+[TEXT] Teared Render
+[TEXT] Text
+[TEXT] The <%s /> component appears to have a render method, but doesn't extend React.Component. This is likely to cause errors. Change %s to extend React.Component instead.
+[TEXT] The `%s` prop supplied to <select> must be a scalar value if `multiple` is false.%s
+[TEXT] The `%s` prop supplied to <select> must be an array if `multiple` is true.%s
+[TEXT] The `aria` attribute is reserved for future use in React. Pass individual `aria-` attributes instead.
+[TEXT] The `as` option encountered was
+[TEXT] The `href` argument encountered was
+[TEXT] The `options` argument encountered was
+[TEXT] The `popoverTarget` prop expects the ID of an Element as a string. Received %s instead.
+[TEXT] The `value` prop is required for the `<Context.Provider>`. Did you misspell it or forget to pass it?
+[TEXT] The above error occurred in one of your React components.
+[TEXT] The above error occurred in the <
+[TEXT] The argument must be a React element, but you passed
+[TEXT] The browser will interpret it as a truthy value.
+[TEXT] The current testing environment is not configured to support act(...)
+[TEXT] The default for the <SuspenseList tail="..."> prop is changing. To be future compatible you must explictly specify either "visible" (the current default), "collapsed" or "hidden".
+[TEXT] The installed version of React DevTools is too old and will not work with the current version of React. Please update React DevTools. https://react.dev/link/react-devtools
+[TEXT] The provided HTML markup uses a value of unsupported type %s. This value must be coerced to a string before using it here.
+[TEXT] The provided `%s` CSS property is an unsupported type %s. This value must be coerced to a string before using it here.
+[TEXT] The provided `%s` attribute is an unsupported type %s. This value must be coerced to a string before using it here.
+[TEXT] The provided key is an unsupported type %s. This value must be coerced to a string before using it here.
+[TEXT] The rendering order of <SuspenseList revealOrder="backwards"> is changing. To be future compatible you must specify revealOrder="legacy_unstable-backwards" instead.
+[TEXT] The result of getServerSnapshot should be cached to avoid an infinite loop
+[TEXT] The result of getSnapshot should be cached to avoid an infinite loop
+[TEXT] The seed argument is not enabled outside experimental channels.
+[TEXT] The server could not finish this Suspense boundary, likely due to an error during server rendering. Switched to client rendering.
+[TEXT] The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.
+[TEXT] There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root.
+[TEXT] There was an error while hydrating but React was able to recover by instead client rendering from the nearest Suspense boundary.
+[TEXT] There was an error while hydrating but React was able to recover by instead client rendering the entire root.
+[TEXT] This root received an early update, before anything was able hydrate. Switched the entire root to client rendering.
+[TEXT] Throttled
+[TEXT] Tips
+[TEXT] Too many re-renders. React limits the number of renders to prevent an infinite loop.
+[TEXT] TracingMarker
+[TEXT] Transit
+[TEXT] Transition
+[TEXT] Transition Track
+[TEXT] Trip Duration
+[TEXT] Trips
+[TEXT] UN Memorial Park
+[TEXT] UNSAFE_componentWillMount
+[TEXT] UNSAFE_componentWillReceiveProps
+[TEXT] UNSAFE_componentWillUpdate
+[TEXT] Unable to find node on an unmounted component.
+[TEXT] Unexpected Fiber popped.
+[TEXT] Unexpected SuspendedReason. This is a bug in React.
+[TEXT] Unexpected Suspense handler tag (
+[TEXT] Unexpected host component type. Expected a form. This is a bug in React.
+[TEXT] Unexpected pop.
+[TEXT] Unexpected ref object provided for %s. Use either a ref-setter function or React.createRef().
+[TEXT] Unexpected type of fiber triggered a suspensey commit. This is a bug in React.
+[TEXT] Unknown
+[TEXT] Unknown ARIA attribute `%s`. Did you mean `%s`?
+[TEXT] Unknown event handler property `%s`. It will be ignored.
+[TEXT] Unknown root exit status.
+[TEXT] Unknown unit of work tag (
+[TEXT] Unmount
+[TEXT] Unsupported style property %s. Did you mean %s?
+[TEXT] Unsupported vendor-prefixed style property %s. Did you mean %s?
+[TEXT] Update
+[TEXT] Update Blocked
+[TEXT] Updating
+[TEXT] Use the `defaultValue` or `value` props instead of setting children on <textarea>.
+[TEXT] Use the `defaultValue` or `value` props on <select> instead of setting `selected` on <option>.
+[TEXT] Visual Aid
+[TEXT] Visual alerts, sign language, induction loops
+[TEXT] Waiting
+[TEXT] Waiting for Paint
+[TEXT] Waiting for the previous Animation
+[TEXT] Walking Aid
+[TEXT] We expected inner Transitions to have transferred the outer types set and that you cannot add to the outer Transition while inside the inner.This is a bug in React.
+[TEXT] We just came from a parent so we must have had a parent. This is a bug in React.
+[TEXT] We should not be hydrating here. This is a bug in React. Please file a bug.
+[TEXT] Webkit
+[TEXT] When calling super() in `%s`, make sure to pass up the same props that your component's constructor was passed.
+[TEXT] Where would you like to explore today?
+[TEXT] Wide Aisles
+[TEXT] You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it.
+[TEXT] You are calling ReactDOMClient.createRoot() on a container that was previously passed to ReactDOM.render(). This is not supported.
+[TEXT] You called act(async () => ...) without await. This could lead to unexpected testing behaviour, interleaving multiple act calls and mixing their scopes. You should - await act(async () => ...);
+[TEXT] You can only pass the action prop to <form>.
+[TEXT] You can only pass the action prop to <form>. Use the formAction prop on <input> or <button>.
+[TEXT] You can only pass the formAction prop to <input> or <button>.
+[TEXT] You can only pass the formAction prop to <input> or <button>. Use the action prop on <form>.
+[TEXT] You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+[TEXT] You might need to use a local HTTP server (instead of file://): https://react.dev/link/react-devtools-faq
+[TEXT] You passed a JSX element to createRoot. You probably meant to call root.render instead. Example usage:
+
+  let root = createRoot(domContainer);
+  root.render(<App />);
+[TEXT] You passed a container to the second argument of root.render(...). You don't need to pass it again since you already passed it to create the root.
+[TEXT] You passed a second argument to root.render(...) but it only accepts one argument.
+[TEXT] You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+[TEXT] You returned null. If your effect does not require clean up, return undefined (or nothing).
+[TEXT] You returned:
+[TEXT] You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one.
+[TEXT] Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform
+[TEXT] [object Array]
+[TEXT] [object AsyncFunction]
+[TEXT] [object AsyncGeneratorFunction]
+[TEXT] [object GeneratorFunction]
+[TEXT] [object Generator]
+[TEXT] [object HTMLUnknownElement]
+[TEXT] [object Object]
+[TEXT] \\]/g,fm=!1,pm=!1,mm=!1,hm=!1,gm=!1,_m=!1,vm=[`value`,`defaultValue`],ym=!1,bm=/[
+[TEXT] \xA0\xA0
+[TEXT] __reactContainer$
+[TEXT] __reactEvents$
+[TEXT] __reactFiber$
+[TEXT] __reactHandles$
+[TEXT] __reactListeners$
+[TEXT] __reactMarker$
+[TEXT] __reactProps$
+[TEXT] __reactResources$
+[TEXT] _debugInfo
+[TEXT] _debugStack
+[TEXT] _debugTask
+[TEXT] _reactListening
+[TEXT] ` listener to be a function, instead got a value of `
+[TEXT] ` type.
+[TEXT] `Infinity` is an invalid value for the `%s` css style property.
+[TEXT] `NaN` is an invalid value for the `%s` css style property.
+[TEXT] `dangerouslySetInnerHTML` does not make sense on <textarea>.
+[TEXT] `onError`
+[TEXT] `onLoad`
+[TEXT] `props.dangerouslySetInnerHTML` must be in the form `{__html: ...}`. Please visit https://react.dev/link/dangerously-set-inner-html for more information.
+[TEXT] `use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.
+[TEXT] `value` prop on `%s` should not be null. Consider using an empty array when `multiple` is set to `true` to clear the component or `undefined` for uncontrolled components.
+[TEXT] `value` prop on `%s` should not be null. Consider using an empty string to clear the component or `undefined` for uncontrolled components.
+[TEXT] a component
+[TEXT] acquireResource encountered a resource type it did not expect: "
+[TEXT] acquireSingletonInstance was called with an element type that is not supported. This is a bug in React.
+[TEXT] all 0.18s ease
+[TEXT] all 0.2s ease
+[TEXT] allowFullScreen
+[TEXT] an empty string
+[TEXT] an object with keys {
+[TEXT] at new
+[TEXT] autoFocus
+[TEXT] autoPlay
+[TEXT] autoReverse
+[TEXT] background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px
+[TEXT] beforetoggle cancel close invalid load scroll scrollend toggle
+[TEXT] change click focusin focusout input keydown keyup selectionchange
+[TEXT] charCode
+[TEXT] childContextTypes cannot be defined on a function component.
+  %s.childContextTypes = ...
+[TEXT] childList
+[TEXT] className
+[TEXT] componentWillMount
+[TEXT] componentWillReceiveProps
+[TEXT] componentWillUpdate
+[TEXT] compositionend focusout keydown keypress keyup mousedown
+[TEXT] compositionstart focusout keydown keypress keyup mousedown
+[TEXT] compositionupdate focusout keydown keypress keyup mousedown
+[TEXT] contentEditable
+[TEXT] contextType
+[TEXT] contextType was defined as an instance property on %s. Use a static property to define contextType instead.
+[TEXT] copyWithRename() expects paths of the same length
+[TEXT] copyWithRename() expects paths to be the same except for the deepest key
+[TEXT] createRoot()
+[TEXT] crossOrigin
+[TEXT] dangerouslySetInnerHTML
+[TEXT] defaultChecked
+[TEXT] defaultValue
+[TEXT] disablePictureInPicture
+[TEXT] disableRemotePlayback
+[TEXT] displayName
+[TEXT] does not support a callback argument. To execute a side effect after rendering, declare it in a component body with useEffect().
+[TEXT] does not support the second callback argument. To execute a side effect after rendering, declare it in a component body with useEffect().
+[TEXT] encType
+[TEXT] externalResourcesRequired
+[TEXT] fadeInUp 0.35s ease
+[TEXT] fadeInUp 0.4s ease
+[TEXT] finishedLanes should not be empty during a commit. This is a bug in React.
+[TEXT] flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+[TEXT] focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange
+[TEXT] forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported
+[TEXT] forceUpdate
+[TEXT] foreignObject
+[TEXT] formAction
+[TEXT] formEncType
+[TEXT] formMethod
+[TEXT] formNoValidate
+[TEXT] formTarget
+[TEXT] forwardRef render functions accept exactly two parameters: props and ref. %s
+[TEXT] forwardRef render functions do not support defaultProps. Did you accidentally pass a React component?
+[TEXT] forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).
+[TEXT] forwardRef requires a render function but was given %s.
+[TEXT] getDefaultProps was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Use a static property to define defaultProps instead.
+[TEXT] getDerivedStateFromProps()
+[TEXT] getInitialState was defined on %s, a plain JavaScript class. This is only supported for classes created using React.createClass. Did you mean to define a state property instead?
+[TEXT] getNodeFromInstance: Invalid argument.
+[TEXT] getNodesForType encountered a type it did not expect: "
+[TEXT] getResource encountered a type it did not expect: "
+[TEXT] getSnapshotBeforeUpdate()
+[TEXT] head > title
+[TEXT] htmlFor
+[TEXT] http://www.w3.org/XML/1998/namespace
+[TEXT] hydrate through createRoot is deprecated. Use ReactDOMClient.hydrateRoot(container, <App />) instead.
+[TEXT] hydrateRoot()
+[TEXT] in Busan…
+[TEXT] innerHTML
+[TEXT] innerText
+[TEXT] invalid type
+[TEXT] is a void element tag and must neither have `children` nor use `dangerouslySetInnerHTML`.
+[TEXT] isContentEditable
+[TEXT] isMounted
+[TEXT] itemScope
+[TEXT] javascript:throw new Error('React form unexpectedly submitted.')
+[TEXT] javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')
+[TEXT] lazy: Expected the result of a dynamic import() call. Instead received: %s
+
+Your code should look like: 
+  const MyComponent = lazy(() => import('./MyComponent'))
+[TEXT] linear-gradient(135deg, ${w.blue} 0%, ${w.teal} 100%)
+[TEXT] linear-gradient(135deg, ${w.blue}, ${w.teal})
+[TEXT] linear-gradient(135deg, ${w.blue}10 0%, ${w.teal}10 100%)
+[TEXT] linear-gradient(135deg, ${w.coral} 0%, #FF8C69 100%)
+[TEXT] linear-gradient(140deg, ${w.blue}, ${w.teal})
+[TEXT] linear-gradient(140deg, ${w.purple} 0%, ${w.blue} 100%)
+[TEXT] linear-gradient(145deg, ${w.blueLight}, #E0F2FE)
+[TEXT] linear-gradient(90deg, ${w.blue}, ${w.teal})
+[TEXT] linear-gradient(to top, rgba(0,0,0,0.68), transparent 50%)
+[TEXT] linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 55%, transparent 100%)
+[TEXT] m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z
+[TEXT] memo: The first argument must be a component. Instead received: %s
+[TEXT] noModule
+[TEXT] noValidate
+[TEXT] not all
+[TEXT] npx react-codemod rename-unsafe-lifecycles\` in your project source folder.
+
+Please update the following components: %s
+[TEXT] object with keys {
+[TEXT] offsetHeight
+[TEXT] offsetLeft
+[TEXT] offsetParent
+[TEXT] offsetTop
+[TEXT] offsetWidth
+[TEXT] onAnimationEnd
+[TEXT] onAnimationIteration
+[TEXT] onAnimationStart
+[TEXT] onBeforeInput
+[TEXT] onBlur
+[TEXT] onChange
+[TEXT] onClick
+[TEXT] onClickCapture
+[TEXT] onCompositionEnd
+[TEXT] onCompositionStart
+[TEXT] onCompositionUpdate
+[TEXT] onDoubleClick
+[TEXT] onDoubleClickCapture
+[TEXT] onFocus
+[TEXT] onMouseDown
+[TEXT] onMouseDownCapture
+[TEXT] onMouseEnter
+[TEXT] onMouseLeave
+[TEXT] onMouseMove
+[TEXT] onMouseMoveCapture
+[TEXT] onMouseUp
+[TEXT] onMouseUpCapture
+[TEXT] onPointerEnter
+[TEXT] onPointerLeave
+[TEXT] onScroll
+[TEXT] onScrollEnd
+[TEXT] onSelect
+[TEXT] onTransitionCancel
+[TEXT] onTransitionEnd
+[TEXT] onTransitionRun
+[TEXT] onTransitionStart
+[TEXT] opacity 0.7s ease
+[TEXT] outerHTML
+[TEXT] outerText
+[TEXT] playsInline
+[TEXT] popoverTarget
+[TEXT] preserveAlpha
+[TEXT] readOnly
+[TEXT] repeat(2, 1fr)
+[TEXT] repeat(4, 1fr)
+[TEXT] replaceState
+[TEXT] requestFormReset was called outside a transition or action. To fix, move to an action, or wrap with startTransition.
+[TEXT] resolveSingletonInstance was called with an element type that is not supported. This is a bug in React.
+[TEXT] rowSpan
+[TEXT] runWithFiberInDEV should never be called in production. This is a bug in React.
+[TEXT] selectionStart
+[TEXT] setOptimistic()
+[TEXT] setState
+[TEXT] setState()
+[TEXT] something with type "
+[TEXT] spellCheck
+[TEXT] spin 2.5s linear infinite
+[TEXT] srcSet
+[TEXT] suppressContentEditableWarning
+[TEXT] suppressHydrationWarning
+[TEXT] tabIndex
+[TEXT] takes an object of state variables to update or a function which returns an object of state variables.
+[TEXT] textContent
+[TEXT] textInput
+[TEXT] this.forceUpdate()
+[TEXT] this.replaceState()
+[TEXT] this.setState()
+[TEXT] transform 0.15s ease
+[TEXT] translateX(-50%)
+[TEXT] uncaughtException
+[TEXT] updateSyncExternalStore()
+[TEXT] useActionState
+[TEXT] useCacheRefresh
+[TEXT] useDebugValue
+[TEXT] useDeferredValue
+[TEXT] useEffectEvent
+[TEXT] useFormState
+[TEXT] useId
+[TEXT] useImperativeHandle
+[TEXT] useInsertionEffect
+[TEXT] useInsertionEffect must not schedule updates.
+[TEXT] useLayoutEffect
+[TEXT] useOptimistic
+[TEXT] useSyncExternalStore
+[TEXT] useTransition
+[TEXT] viewBox
+[TEXT] width 0.2s ease
+[TEXT] width 0.3s ease
+[TEXT] xHeight
+[TEXT] xlinkActuate
+[TEXT] xlinkArcrole
+[TEXT] xlinkHref
+[TEXT] xlinkRole
+[TEXT] xlinkShow
+[TEXT] xlinkTitle
+[TEXT] xlinkType
+[TEXT] xmlBase
+[TEXT] xmlLang
+[TEXT] xmlSpace
+[TEXT] {key: someKey,
+[TEXT] {key: someKey}
+[TEXT] — pick any
+[TEXT] ← Adjust Plan
+[TEXT] ⊞ Grid
+[TEXT] ♿ 95% Score
+[TEXT] ♿ Verified Accessibility
+[TEXT] ✨ AI GENERATED ·
+[TEXT] 🏆 Hidden Gem
+[TEXT] 💡 Local Tip
+[TEXT] 🗺️ Start Navigation
+[TEXT] 🚇 Metro Line 2 → Haeundae
+[TEXT] 🚌 Bus 1-1 from Seomyeon Stn.
+[TEXT] 🚕 10 min taxi from Beach
+[TEXT] 🚶 3 min walk
+[TEXT] 🚶 5 min walk from prev. stop
+[TEXT] 🦽 ${i}
