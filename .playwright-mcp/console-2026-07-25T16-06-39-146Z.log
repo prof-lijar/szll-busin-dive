@@ -1,0 +1,227 @@
+[      96ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[     108ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[     119ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0
+[  217691ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[  217703ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[  217714ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0
+[  813431ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[  813438ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[  813438ms] [ERROR] The above error occurred in the <GridLayer> component:
+
+    at GridLayer (http://localhost:4000/src/dashboard-v2/map/GridLayer.jsx:25:41)
+    at div
+    at MapContainerComponent (http://localhost:4000/node_modules/.vite/deps/react-leaflet.js?v=efd69ed5:545:34)
+    at div
+    at MapView (http://localhost:4000/src/dashboard-v2/map/MapView.jsx:29:49)
+    at main
+    at div
+    at div
+    at DashboardProvider (http://localhost:4000/src/dashboard-v2/state/DashboardContext.jsx:20:37)
+    at DashboardV2 (http://localhost:4000/src/dashboard-v2/index.jsx:27:36)
+    at Route (http://localhost:4000/src/components/router/Router.jsx:74:25)
+    at Routes (http://localhost:4000/src/App.jsx:44:20)
+    at Router (http://localhost:4000/src/components/router/Router.jsx:28:26)
+    at App
+    at LocaleProvider (http://localhost:4000/src/i18n/LocaleContext.jsx:663:34)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[  813439ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[  813442ms] [ERROR] The above error occurred in the <StrictMode> component:
+
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[  813442ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[  818122ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[  818158ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[  818181ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0
+[  818602ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[  818615ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[  818625ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0
+[  848504ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChild (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8456:26)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17510:21)
+    at commitDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17477:13)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17674:17)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17699:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+[  848508ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChild (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8456:26)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17510:21)
+    at commitDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17477:13)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17674:17)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17699:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+[  848518ms] [ERROR] The above error occurred in the <Text> component:
+
+    at div
+    at DongDetailPanel (http://localhost:4000/src/dashboard-v2/panel/DongDetailPanel.jsx:25:46)
+    at div
+    at aside
+    at RightRail (http://localhost:4000/src/dashboard-v2/panel/RightRail.jsx:31:27)
+    at div
+    at div
+    at DashboardProvider (http://localhost:4000/src/dashboard-v2/state/DashboardContext.jsx:20:37)
+    at DashboardV2 (http://localhost:4000/src/dashboard-v2/index.jsx:27:36)
+    at Route (http://localhost:4000/src/components/router/Router.jsx:74:25)
+    at Routes (http://localhost:4000/src/App.jsx:44:20)
+    at Router (http://localhost:4000/src/components/router/Router.jsx:28:26)
+    at App
+    at LocaleProvider (http://localhost:4000/src/i18n/LocaleContext.jsx:663:34)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[  848518ms] [ERROR] The above error occurred in the <Text> component:
+
+    at div
+    at DongDetailPanel (http://localhost:4000/src/dashboard-v2/panel/DongDetailPanel.jsx:25:46)
+    at div
+    at aside
+    at RightRail (http://localhost:4000/src/dashboard-v2/panel/RightRail.jsx:31:27)
+    at div
+    at div
+    at DashboardProvider (http://localhost:4000/src/dashboard-v2/state/DashboardContext.jsx:20:37)
+    at DashboardV2 (http://localhost:4000/src/dashboard-v2/index.jsx:27:36)
+    at Route (http://localhost:4000/src/components/router/Router.jsx:74:25)
+    at Routes (http://localhost:4000/src/App.jsx:44:20)
+    at Router (http://localhost:4000/src/components/router/Router.jsx:28:26)
+    at App
+    at LocaleProvider (http://localhost:4000/src/i18n/LocaleContext.jsx:663:34)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[  848519ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChild (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8456:26)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17510:21)
+    at commitDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17477:13)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17674:17)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17699:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+    at commitMutationEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17737:15)
+    at recursivelyTraverseMutationEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17685:15)
+[  852459ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[  852474ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[  852483ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0
+[ 1270468ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[ 1270478ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[ 1270478ms] [ERROR] The above error occurred in the <GridLayer> component:
+
+    at GridLayer (http://localhost:4000/src/dashboard-v2/map/GridLayer.jsx:25:41)
+    at div
+    at MapContainerComponent (http://localhost:4000/node_modules/.vite/deps/react-leaflet.js?v=efd69ed5:545:34)
+    at div
+    at MapView (http://localhost:4000/src/dashboard-v2/map/MapView.jsx:29:49)
+    at main
+    at div
+    at div
+    at DashboardProvider (http://localhost:4000/src/dashboard-v2/state/DashboardContext.jsx:20:37)
+    at DashboardV2 (http://localhost:4000/src/dashboard-v2/index.jsx:27:36)
+    at Route (http://localhost:4000/src/components/router/Router.jsx:74:25)
+    at Routes (http://localhost:4000/src/App.jsx:44:20)
+    at Router (http://localhost:4000/src/components/router/Router.jsx:28:26)
+    at App
+    at LocaleProvider (http://localhost:4000/src/i18n/LocaleContext.jsx:663:34)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[ 1270478ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[ 1270483ms] [ERROR] The above error occurred in the <StrictMode> component:
+
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:14031
+[ 1270483ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at removeChildFromContainer (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:8462:23)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17508:21)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17534:17)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17610:15)
+    at recursivelyTraverseDeletionEffects (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17486:13)
+    at commitDeletionEffectsOnFiber (http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:17577:15)
+[ 1272586ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:4000/node_modules/.vite/deps/chunk-NUMECXU6.js?v=9ea32c21:21550
+[ 1272607ms] [LOG] SW Registered: http://localhost:4000/ @ http://localhost:4000/dashboard-v2:36
+[ 1272616ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:4000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:4000/dashboard-v2:0

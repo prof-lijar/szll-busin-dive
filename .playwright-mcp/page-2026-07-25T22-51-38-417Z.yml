@@ -1,0 +1,121 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5] [cursor=pointer]: SZLL WayBusan Accessibility
+    - navigation [ref=f3e11]:
+      - button "Home" [ref=f3e12] [cursor=pointer]
+      - button "Explore" [ref=f3e17] [cursor=pointer]
+      - button "AI Planner" [ref=f3e22] [cursor=pointer]
+      - button "Community" [ref=f3e26] [cursor=pointer]
+    - generic [ref=f3e33]:
+      - button "Saved Travel Plans" [ref=f3e34] [cursor=pointer]
+      - button "3" [ref=f3e37] [cursor=pointer]
+      - generic [ref=f3e42] [cursor=pointer]: JS
+  - main [ref=f3e43]:
+    - generic [ref=f3e45]:
+      - generic [ref=f3e47]:
+        - generic [ref=f3e48]:
+          - generic [ref=f3e49]: Barrier-Free Community Intelligence
+          - heading "Review Attractions & Update Map Data" [level=1] [ref=f3e52]
+          - paragraph [ref=f3e53]: Search any Busan destination, submit accessibility checklists, and attach completed trip plans. Your review feedback updates our map database in real time!
+          - generic [ref=f3e54]:
+            - generic [ref=f3e55]: 145 Community Audits Verified
+            - generic [ref=f3e60]: 38 Map Destinations Updated
+        - button "Review Attraction & Experience" [ref=f3e65] [cursor=pointer]
+      - generic [ref=f3e68]:
+        - generic [ref=f3e69]:
+          - button "All Posts 3" [ref=f3e70] [cursor=pointer]:
+            - generic [ref=f3e71]: All Posts
+            - generic [ref=f3e72]: "3"
+          - button "Place Reviews 1" [ref=f3e73] [cursor=pointer]:
+            - generic [ref=f3e77]: Place Reviews
+            - generic [ref=f3e78]: "1"
+          - button "Routes 1" [ref=f3e79] [cursor=pointer]:
+            - generic [ref=f3e84]: Routes
+            - generic [ref=f3e85]: "1"
+          - button "Local Tips 1" [ref=f3e86] [cursor=pointer]:
+            - generic [ref=f3e89]: Local Tips
+            - generic [ref=f3e90]: "1"
+        - textbox "Search attractions, reviews, or tips…" [ref=f3e95]
+      - generic [ref=f3e96]:
+        - generic [ref=f3e97]:
+          - generic [ref=f3e98]:
+            - generic [ref=f3e99]:
+              - generic [ref=f3e100]:
+                - generic [ref=f3e101]: MP
+                - generic [ref=f3e102]:
+                  - generic [ref=f3e103]:
+                    - generic [ref=f3e104]: Min-Jun Park
+                    - img "Verified Accessibility Audit" [ref=f3e105]
+                  - generic [ref=f3e108]: 2 hours ago · Power Traveler
+              - generic [ref=f3e109]: Route Experience
+            - generic [ref=f3e110]:
+              - generic [ref=f3e111]:
+                - generic [ref=f3e112]: 2.8 km · 45 min
+                - heading "Haeundae Beach & Marine City Coastal Boardwalk Loop" [level=4] [ref=f3e117]
+              - generic [ref=f3e118]: 100% Step-Free
+            - generic [ref=f3e119]:
+              - paragraph [ref=f3e120]: Just completed this 2.8 km coastal route with my electric wheelchair! Zero curb steps, smooth paved concrete all the way to Dongbaekseom, and accessible restrooms every 500 meters.
+              - generic [ref=f3e121]:
+                - generic [ref=f3e122]: 100% Step-Free Entry
+                - generic [ref=f3e125]: Accessible Restroom
+                - generic [ref=f3e128]: Wheelchair Loan
+          - generic [ref=f3e132]:
+            - generic [ref=f3e133]:
+              - button "42" [ref=f3e134] [cursor=pointer]
+              - generic [ref=f3e138]: "12"
+            - generic [ref=f3e142]:
+              - button "Bookmark post" [ref=f3e143] [cursor=pointer]
+              - button "Share review" [ref=f3e146] [cursor=pointer]
+        - generic [ref=f3e153]:
+          - generic [ref=f3e154]:
+            - generic [ref=f3e155]:
+              - generic [ref=f3e156]:
+                - generic [ref=f3e157]: SK
+                - generic [ref=f3e158]:
+                  - generic [ref=f3e159]:
+                    - generic [ref=f3e160]: Seo-Yeon Kim
+                    - img "Verified Accessibility Audit" [ref=f3e161]
+                  - generic [ref=f3e164]: 5 hours ago · Accessibility Inspector
+              - generic [ref=f3e165]: Place Review
+            - generic [ref=f3e167]:
+              - generic [ref=f3e168]: Culture · Saha-gu
+              - heading "Gamcheon Culture Village Elevator & Art Center" [level=4] [ref=f3e169]
+              - generic [ref=f3e170]:
+                - text: "4.8"
+                - generic [ref=f3e173]: · Verified Map Attraction
+            - generic [ref=f3e174]:
+              - paragraph [ref=f3e175]: I was worried Gamcheon would be impossible for a manual wheelchair due to steep hills, but the main art gallery now features a high-capacity glass elevator and flat viewing decks!
+              - generic [ref=f3e176]:
+                - generic [ref=f3e177]: Accessible Elevator
+                - generic [ref=f3e180]: Tactile Guidance / Braille
+                - generic [ref=f3e183]: Accessible Parking
+          - generic [ref=f3e186]:
+            - generic [ref=f3e187]:
+              - button "58" [ref=f3e188] [cursor=pointer]
+              - generic [ref=f3e192]: "19"
+            - generic [ref=f3e196]:
+              - button "Bookmark post" [ref=f3e197] [cursor=pointer]
+              - button "Share review" [ref=f3e200] [cursor=pointer]
+        - generic [ref=f3e207]:
+          - generic [ref=f3e208]:
+            - generic [ref=f3e209]:
+              - generic [ref=f3e210]:
+                - generic [ref=f3e211]: JC
+                - generic [ref=f3e212]:
+                  - generic [ref=f3e213]:
+                    - generic [ref=f3e214]: Ji-Hoon Choi
+                    - img "Verified Accessibility Audit" [ref=f3e215]
+                  - generic [ref=f3e218]: Yesterday · Local Guide
+              - generic [ref=f3e219]: Local Insider Tip
+            - generic [ref=f3e220]:
+              - paragraph [ref=f3e221]: "💡 Pro Tip for Jagalchi Seafood Market: Head directly to Gate 4! It has an automated wide ramp and an elevator taking you straight to the 2nd floor accessible dining hall without dealing with wet market floors."
+              - generic [ref=f3e222]:
+                - generic [ref=f3e223]: 100% Step-Free Entry
+                - generic [ref=f3e226]: Accessible Elevator
+          - generic [ref=f3e230]:
+            - generic [ref=f3e231]:
+              - button "89" [ref=f3e232] [cursor=pointer]
+              - generic [ref=f3e236]: "24"
+            - generic [ref=f3e240]:
+              - button "Bookmark post" [ref=f3e241] [cursor=pointer]
+              - button "Share review" [ref=f3e244] [cursor=pointer]

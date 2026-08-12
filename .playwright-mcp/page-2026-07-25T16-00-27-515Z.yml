@@ -1,0 +1,140 @@
+- generic [ref=f1e12]:
+  - generic [ref=f1e14]:
+    - banner [ref=f1e1]:
+      - generic [ref=f1e2]:
+        - heading "외출완성지수 · 해운대구" [level=1] [ref=f1e3]
+        - paragraph [ref=f1e4]: 교통약자 이동수요 × 무장애 인프라 — 접근성 사각지대 대시보드
+      - generic [ref=f1e5]:
+        - button "행정동" [active] [ref=f1e6] [cursor=pointer]
+        - button "격자" [ref=f1e7] [cursor=pointer]
+      - generic [ref=f1e8]:
+        - button "갭 지수" [ref=f1e9] [cursor=pointer]
+        - button "취소율" [ref=f1e10] [cursor=pointer]
+      - button "⚡ 충전 사각지대" [ref=f1e11] [cursor=pointer]
+    - generic [ref=f1e15]:
+      - main [ref=f1e16]:
+        - generic [ref=f1e17]:
+          - generic [ref=f1e18]:
+            - generic:
+              - generic [ref=f1e20]:
+                - button "Zoom in" [ref=f1e21] [cursor=pointer]: +
+                - button "Zoom out" [ref=f1e22] [cursor=pointer]: −
+              - generic [ref=f1e23]:
+                - link "Leaflet" [ref=f1e24] [cursor=pointer]:
+                  - /url: https://leafletjs.com
+                - text: "| ©"
+                - link "OpenStreetMap" [ref=f1e29] [cursor=pointer]:
+                  - /url: https://www.openstreetmap.org/copyright
+          - generic [ref=f1e30]:
+            - button "장애인 화장실 310" [ref=f1e31] [cursor=pointer]:
+              - text: 장애인 화장실
+              - generic [ref=f1e33]: "310"
+            - button "장애인 주차장 348" [ref=f1e34] [cursor=pointer]:
+              - text: 장애인 주차장
+              - generic [ref=f1e36]: "348"
+            - button "휠체어 충전소 16" [ref=f1e37] [cursor=pointer]:
+              - text: 휠체어 충전소
+              - generic [ref=f1e39]: "16"
+            - button "장애인용 승강기 584" [ref=f1e40] [cursor=pointer]:
+              - text: 장애인용 승강기
+              - generic [ref=f1e42]: "584"
+            - button "무장애가게 321" [ref=f1e43] [cursor=pointer]:
+              - text: 무장애가게
+              - generic [ref=f1e45]: "321"
+          - generic [ref=f1e46]:
+            - generic [ref=f1e47]: 취소율(미충족 수요)
+            - generic [ref=f1e54]:
+              - generic [ref=f1e55]: 낮음
+              - generic [ref=f1e56]: 높음(사각지대)
+      - complementary [ref=f1e57]:
+        - navigation [ref=f1e58]:
+          - button "상세" [ref=f1e59] [cursor=pointer]
+          - button "랭킹" [ref=f1e60] [cursor=pointer]
+          - button "조사 우선순위" [ref=f1e61] [cursor=pointer]
+          - button "매트릭스" [ref=f1e62] [cursor=pointer]
+        - generic [ref=f1e64]:
+          - generic [ref=f1e65]:
+            - heading "우1동" [level=2] [ref=f1e66]
+            - generic [ref=f1e67]: 고수요 고공급
+          - generic [ref=f1e68]:
+            - generic [ref=f1e69]: 편의시설 1개당 이동수요
+            - generic [ref=f1e70]: 31건
+          - paragraph [ref=f1e71]: "우1동은(는) 수요 4위(4,094건, 휠체어 68%)이나 편의시설 132개 — 시설 1개당 31.0건. 우선 부족: 휠체어 충전소·장애인 화장실."
+          - generic [ref=f1e72]:
+            - generic [ref=f1e73]:
+              - generic [ref=f1e74]: 이동수요
+              - generic [ref=f1e75]: 4,094건
+              - generic [ref=f1e76]: 수요 4위
+            - generic [ref=f1e77]:
+              - generic [ref=f1e78]: 휠체어
+              - generic [ref=f1e79]: 68%
+              - generic [ref=f1e80]: 2,770건
+            - generic [ref=f1e81]:
+              - generic [ref=f1e82]: 취소율
+              - generic [ref=f1e83]: 11.2%
+              - generic [ref=f1e84]: 459건
+            - generic [ref=f1e85]:
+              - generic [ref=f1e86]: 편의시설
+              - generic [ref=f1e87]: 132개
+              - generic [ref=f1e88]: 갭 11위
+            - generic [ref=f1e89]:
+              - generic [ref=f1e90]: 음식점
+              - generic [ref=f1e91]: 622곳
+              - generic [ref=f1e92]: 상권 기준
+            - generic [ref=f1e93]:
+              - generic [ref=f1e94]: 무장애 정보
+              - generic [ref=f1e95]: 6.1%
+              - generic [ref=f1e96]: 38곳 확인
+          - generic [ref=f1e97]:
+            - heading "시설 유형별 보유 현황" [level=3] [ref=f1e98]
+            - generic [ref=f1e99]:
+              - generic [ref=f1e100]:
+                - generic [ref=f1e101]: 장애인 화장실
+                - generic [ref=f1e104]: "31"
+                - generic [ref=f1e105]: 부족
+              - generic [ref=f1e106]:
+                - generic [ref=f1e107]: 장애인 주차장
+                - generic [ref=f1e110]: "37"
+              - generic [ref=f1e111]:
+                - generic [ref=f1e112]: 휠체어 충전소
+                - generic [ref=f1e115]: "1"
+                - generic [ref=f1e116]: 부족
+              - generic [ref=f1e117]:
+                - generic [ref=f1e118]: 장애인용 승강기
+                - generic [ref=f1e121]: "63"
+              - generic [ref=f1e122]:
+                - generic [ref=f1e123]: 무장애가게
+                - generic [ref=f1e126]: "38"
+          - generic [ref=f1e127]:
+            - heading "시간대별 수요" [level=3] [ref=f1e128]
+            - application [ref=f1e131]:
+              - generic [ref=f1e199]:
+                - generic [ref=f1e200]:
+                  - generic [ref=f1e201]: 0시
+                  - generic [ref=f1e203]: 6시
+                  - generic [ref=f1e205]: 12시
+                  - generic [ref=f1e207]: 18시
+                - generic [ref=f1e209]:
+                  - generic [ref=f1e210]: "0"
+                  - generic [ref=f1e212]: "150"
+                  - generic [ref=f1e214]: "300"
+                  - generic [ref=f1e216]: "450"
+                  - generic [ref=f1e218]: "600"
+    - generic [ref=f1e220]:
+      - generic [ref=f1e221]:
+        - generic [ref=f1e222]: 두리발 이동수요 (13개월)
+        - generic [ref=f1e223]: 43,891건
+        - generic [ref=f1e224]: 취소 포함 — 취소도 수요다
+      - generic [ref=f1e225]:
+        - generic [ref=f1e226]: 휠체어 이용 비율
+        - generic [ref=f1e227]: 66%
+        - generic [ref=f1e228]: 수동+전동 휠체어 탑승
+      - generic [ref=f1e229]:
+        - generic [ref=f1e230]: 무장애가게 정보 커버리지
+        - generic [ref=f1e231]: 6.2%
+        - generic [ref=f1e232]: 음식점 정보 공백 93.8%
+      - generic [ref=f1e233]:
+        - generic [ref=f1e234]: 휠체어 충전소
+        - generic [ref=f1e235]: 16곳
+        - generic [ref=f1e236]: 해운대구 전체 — 8개 동은 0곳
+  - generic [ref=f1e237]: "200"

@@ -1,0 +1,1939 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5] [cursor=pointer]: SZLL WayBusan Accessibility
+    - navigation [ref=f1e11]:
+      - button "Home" [ref=f1e12] [cursor=pointer]
+      - button "Explore" [ref=f1e17] [cursor=pointer]
+      - button "AI Planner" [ref=f1e22] [cursor=pointer]
+      - button "Community" [ref=f1e26] [cursor=pointer]
+    - generic [ref=f1e33]:
+      - button "Saved Travel Plans" [ref=f1e34] [cursor=pointer]
+      - button "3" [ref=f1e37] [cursor=pointer]
+      - generic [ref=f1e42] [cursor=pointer]: JS
+  - main [ref=f1e43]:
+    - generic [ref=f1e45]:
+      - generic [ref=f1e46]:
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]: 부산 무장애 관광 & 편의시설 데이터
+          - heading "Explore Busan Accessibility" [level=1] [ref=f1e52]
+        - generic [ref=f1e53]:
+          - button "Grid View" [ref=f1e54] [cursor=pointer]
+          - button "Full Map Mode" [ref=f1e60] [cursor=pointer]
+      - generic [ref=f1e63]:
+        - generic [ref=f1e64]:
+          - generic [ref=f1e65]: "레이어 표시 / 숨기기 (Filter Layers Toggle):"
+          - generic [ref=f1e68]:
+            - button "관광지 213" [ref=f1e189] [cursor=pointer]:
+              - generic [ref=f1e71]: 관광지
+              - generic [ref=f1e74]: "213"
+            - button "장애인 화장실 310" [ref=f1e190] [cursor=pointer]:
+              - generic [ref=f1e77]: 장애인 화장실
+              - generic [ref=f1e84]: "310"
+            - button "장애인 주차장 348" [ref=f1e191] [cursor=pointer]:
+              - generic [ref=f1e87]: 장애인 주차장
+              - generic [ref=f1e92]: "348"
+            - button "휠체어 충전소 16" [ref=f1e192] [cursor=pointer]:
+              - generic [ref=f1e95]: 휠체어 충전소
+              - generic [ref=f1e98]: "16"
+            - button "장애인용 승강기 584" [ref=f1e193] [cursor=pointer]:
+              - generic [ref=f1e101]: 장애인용 승강기
+              - generic [ref=f1e105]: "584"
+            - button "무장애가게 321" [ref=f1e194] [cursor=pointer]:
+              - generic [ref=f1e108]: 무장애가게
+              - generic [ref=f1e112]: "321"
+        - generic [ref=f1e113]:
+          - textbox "장소명, 관광지, 구/동, 주소 검색..." [ref=f1e118]
+          - combobox [ref=f1e123] [cursor=pointer]:
+            - 'option "Sort: Recommended" [selected]'
+            - 'option "Sort: Accessibility Score"'
+            - 'option "Sort: Top Rated"'
+            - 'option "Sort: Nearest"'
+      - generic [ref=f1e195]:
+        - generic [ref=f1e197]:
+          - text: 총
+          - strong [ref=f1e198]: 1792개
+          - text: 의 장소가 표시되고 있습니다.
+        - generic [ref=f1e199]:
+          - generic [ref=f1e200] [cursor=pointer]:
+            - generic [ref=f1e201]:
+              - img "흰여울문화마을" [ref=f1e202]
+              - button [ref=f1e203]
+              - generic [ref=f1e207]: 관광지
+            - generic [ref=f1e211]:
+              - generic [ref=f1e212]:
+                - heading "흰여울문화마을" [level=3] [ref=f1e213]
+                - paragraph [ref=f1e214]: 부산광역시 영도구 흰여울길
+                - generic [ref=f1e215]:
+                  - generic [ref=f1e216]: 장애인 주차장(절영해안산책로 공영주차장
+                  - generic [ref=f1e224]: 유료)
+              - generic [ref=f1e232]:
+                - generic [ref=f1e233]: 영도구
+                - button "Details" [ref=f1e237]
+          - generic [ref=f1e241] [cursor=pointer]:
+            - generic [ref=f1e242]:
+              - img "깡깡이 예술마을" [ref=f1e243]
+              - button [ref=f1e244]
+              - generic [ref=f1e248]: 관광지
+            - generic [ref=f1e252]:
+              - generic [ref=f1e253]:
+                - heading "깡깡이 예술마을" [level=3] [ref=f1e254]
+                - paragraph [ref=f1e255]: 부산광역시 영도구 대평북로 36 깡깡이 안내센터
+                - generic [ref=f1e256]: 휠체어 접근 가능
+              - generic [ref=f1e265]:
+                - generic [ref=f1e266]: 영도구
+                - button "Details" [ref=f1e270]
+          - generic [ref=f1e274] [cursor=pointer]:
+            - generic [ref=f1e275]:
+              - img "국립해양박물관" [ref=f1e276]
+              - button [ref=f1e277]
+              - generic [ref=f1e281]: 관광지
+            - generic [ref=f1e285]:
+              - generic [ref=f1e286]:
+                - heading "국립해양박물관" [level=3] [ref=f1e287]
+                - paragraph [ref=f1e288]: 부산광역시 영도구 해양로301번길 45
+                - generic [ref=f1e289]:
+                  - generic [ref=f1e290]: 물품보관소(1
+                  - generic [ref=f1e298]: 2층)
+                  - generic [ref=f1e306]: 휠체어 무료대여
+                  - generic [ref=f1e314]: 점자 블록
+                  - generic [ref=f1e322]: 점자안내판
+                  - generic [ref=f1e330]: 안내견 동반출입
+                  - generic [ref=f1e338]: 엘리베이터
+                  - generic [ref=f1e346]: 장애인 주차장
+                  - generic [ref=f1e354]: 장애인 화장실
+                  - generic [ref=f1e362]: 4D영상관 내 휠체어석
+              - generic [ref=f1e370]:
+                - generic [ref=f1e371]: 영도구
+                - button "Details" [ref=f1e375]
+          - generic [ref=f1e379] [cursor=pointer]:
+            - generic [ref=f1e380]:
+              - img "태종대" [ref=f1e381]
+              - button [ref=f1e382]
+              - generic [ref=f1e386]: 관광지
+            - generic [ref=f1e390]:
+              - generic [ref=f1e391]:
+                - heading "태종대" [level=3] [ref=f1e392]
+                - paragraph [ref=f1e393]: 부산광역시 영도구 전망로 24
+                - generic [ref=f1e394]:
+                  - generic [ref=f1e395]: 장애인 주차장
+                  - generic [ref=f1e403]: 장애인 화장실
+                  - generic [ref=f1e411]: 안내견 동반 가능
+                  - generic [ref=f1e419]: 다누비열차 휠체어리프트 장착 차량 운행
+                  - generic [ref=f1e427]: 휠체어 무료대여(정문 관광안내센터)
+              - generic [ref=f1e435]:
+                - generic [ref=f1e436]: 영도구
+                - button "Details" [ref=f1e440]
+          - generic [ref=f1e444] [cursor=pointer]:
+            - generic [ref=f1e445]:
+              - img "죽성성당" [ref=f1e446]
+              - button [ref=f1e447]
+              - generic [ref=f1e451]: 관광지
+            - generic [ref=f1e455]:
+              - generic [ref=f1e456]:
+                - heading "죽성성당" [level=3] [ref=f1e457]
+                - paragraph [ref=f1e458]: 부산광역시 기장군 기장읍 죽성리 134-7
+                - generic [ref=f1e459]: 휠체어 접근 가능
+              - generic [ref=f1e468]:
+                - generic [ref=f1e469]: 기장군
+                - button "Details" [ref=f1e473]
+          - generic [ref=f1e477] [cursor=pointer]:
+            - generic [ref=f1e478]:
+              - img "아홉산 숲" [ref=f1e479]
+              - button [ref=f1e480]
+              - generic [ref=f1e484]: 관광지
+            - generic [ref=f1e488]:
+              - generic [ref=f1e489]:
+                - heading "아홉산 숲" [level=3] [ref=f1e490]
+                - paragraph [ref=f1e491]: 부산광역시 기장군 철마면 웅천리 520-10
+                - generic [ref=f1e492]: Not Available
+              - generic [ref=f1e498]:
+                - generic [ref=f1e499]: 기장군
+                - button "Details" [ref=f1e503]
+          - generic [ref=f1e507] [cursor=pointer]:
+            - generic [ref=f1e508]:
+              - img "해동용궁사" [ref=f1e509]
+              - button [ref=f1e510]
+              - generic [ref=f1e514]: 관광지
+            - generic [ref=f1e518]:
+              - generic [ref=f1e519]:
+                - heading "해동용궁사" [level=3] [ref=f1e520]
+                - paragraph [ref=f1e521]: 부산광역시 기장군 기장읍 용궁길 86
+                - generic [ref=f1e522]: 장애인 화장실
+              - generic [ref=f1e531]:
+                - generic [ref=f1e532]: 기장군
+                - button "Details" [ref=f1e536]
+          - generic [ref=f1e540] [cursor=pointer]:
+            - generic [ref=f1e541]:
+              - img "임랑해수욕장" [ref=f1e542]
+              - button [ref=f1e543]
+              - generic [ref=f1e547]: 관광지
+            - generic [ref=f1e551]:
+              - generic [ref=f1e552]:
+                - heading "임랑해수욕장" [level=3] [ref=f1e553]
+                - paragraph [ref=f1e554]: 부산광역시 기장군 장안읍 임랑리
+                - generic [ref=f1e555]:
+                  - generic [ref=f1e556]: 휠체어 진입 가능
+                  - generic [ref=f1e564]: 장애인 주차장
+                  - generic [ref=f1e572]: 장애인 화장실
+              - generic [ref=f1e580]:
+                - generic [ref=f1e581]: 기장군
+                - button "Details" [ref=f1e585]
+          - generic [ref=f1e589] [cursor=pointer]:
+            - generic [ref=f1e590]:
+              - img "문화공감 수정, 초량1941" [ref=f1e591]
+              - button [ref=f1e592]
+              - generic [ref=f1e596]: 관광지
+            - generic [ref=f1e600]:
+              - generic [ref=f1e601]:
+                - heading "문화공감 수정, 초량1941" [level=3] [ref=f1e602]
+                - paragraph [ref=f1e603]: "문화공감 수정 : 부산광역시 동구 홍곡로 75 초량1941 : 부산광역시 동구 망양로 533-5"
+                - generic [ref=f1e604]: Not Available
+              - generic [ref=f1e610]:
+                - generic [ref=f1e611]: 동구
+                - button "Details" [ref=f1e615]
+          - generic [ref=f1e619] [cursor=pointer]:
+            - generic [ref=f1e620]:
+              - img "부산바다의 과거와 현재, 일광해수욕장" [ref=f1e621]
+              - button [ref=f1e622]
+              - generic [ref=f1e626]: 관광지
+            - generic [ref=f1e630]:
+              - generic [ref=f1e631]:
+                - heading "부산바다의 과거와 현재, 일광해수욕장" [level=3] [ref=f1e632]
+                - paragraph [ref=f1e633]: 부산광역시 기장군 일광읍 삼성리 143-10
+                - generic [ref=f1e634]:
+                  - generic [ref=f1e635]: 점자블록
+                  - generic [ref=f1e643]: 장애인 주차장
+                  - generic [ref=f1e651]: 장애인 화장실
+              - generic [ref=f1e659]:
+                - generic [ref=f1e660]: 기장군
+                - button "Details" [ref=f1e664]
+          - generic [ref=f1e668] [cursor=pointer]:
+            - generic [ref=f1e669]:
+              - img "구 백제병원" [ref=f1e670]
+              - button [ref=f1e671]
+              - generic [ref=f1e675]: 관광지
+            - generic [ref=f1e679]:
+              - generic [ref=f1e680]:
+                - heading "구 백제병원" [level=3] [ref=f1e681]
+                - paragraph [ref=f1e682]: 부산광역시 동구 중앙대로209번길 16
+                - generic [ref=f1e683]: Not Available
+              - generic [ref=f1e689]:
+                - generic [ref=f1e690]: 동구
+                - button "Details" [ref=f1e694]
+          - generic [ref=f1e698] [cursor=pointer]:
+            - generic [ref=f1e699]:
+              - img "백산기념관" [ref=f1e700]
+              - button [ref=f1e701]
+              - generic [ref=f1e705]: 관광지
+            - generic [ref=f1e709]:
+              - generic [ref=f1e710]:
+                - heading "백산기념관" [level=3] [ref=f1e711]
+                - paragraph [ref=f1e712]: 부산광역시 중구 백산길 11
+                - generic [ref=f1e713]: Not Available
+              - generic [ref=f1e719]:
+                - generic [ref=f1e720]: 중구
+                - button "Details" [ref=f1e724]
+          - generic [ref=f1e728] [cursor=pointer]:
+            - generic [ref=f1e729]:
+              - img "한성1918 부산생활문화센터" [ref=f1e730]
+              - button [ref=f1e731]
+              - generic [ref=f1e735]: 관광지
+            - generic [ref=f1e739]:
+              - generic [ref=f1e740]:
+                - heading "한성1918 부산생활문화센터" [level=3] [ref=f1e741]
+                - paragraph [ref=f1e742]: 부산광역시 중구 백산길 13
+                - generic [ref=f1e743]: Not Available
+              - generic [ref=f1e749]:
+                - generic [ref=f1e750]: 중구
+                - button "Details" [ref=f1e754]
+          - generic [ref=f1e758] [cursor=pointer]:
+            - generic [ref=f1e759]:
+              - img "조선통신사역사관" [ref=f1e760]
+              - button [ref=f1e761]
+              - generic [ref=f1e765]: 관광지
+            - generic [ref=f1e769]:
+              - generic [ref=f1e770]:
+                - heading "조선통신사역사관" [level=3] [ref=f1e771]
+                - paragraph [ref=f1e772]: 부산광역시 동구 자성로99
+                - generic [ref=f1e773]:
+                  - generic [ref=f1e774]: 점자블록(출입구)
+                  - generic [ref=f1e782]: 휠체어 출입가능
+                  - generic [ref=f1e790]: 엘리베이터
+                  - generic [ref=f1e798]: 장애인전용화장실
+              - generic [ref=f1e806]:
+                - generic [ref=f1e807]: 동구
+                - button "Details" [ref=f1e811]
+          - generic [ref=f1e815] [cursor=pointer]:
+            - generic [ref=f1e816]:
+              - img "부산해양자연사박물관" [ref=f1e817]
+              - button [ref=f1e818]
+              - generic [ref=f1e822]: 관광지
+            - generic [ref=f1e826]:
+              - generic [ref=f1e827]:
+                - heading "부산해양자연사박물관" [level=3] [ref=f1e828]
+                - paragraph [ref=f1e829]: 부산광역시 동래구 우장춘로 175
+                - generic [ref=f1e830]:
+                  - generic [ref=f1e831]: 시각장애인관
+                  - generic [ref=f1e839]: 점자블록
+                  - generic [ref=f1e847]: 휠체어 대여가능
+                  - generic [ref=f1e855]: 장애인 엘리베이터
+                  - generic [ref=f1e863]: 장애인 화장실
+                  - generic [ref=f1e871]: 장애인 주차장(금강공원 공영주차장
+                  - generic [ref=f1e879]: 유료)
+              - generic [ref=f1e887]:
+                - generic [ref=f1e888]: 동래구
+                - button "Details" [ref=f1e892]
+          - generic [ref=f1e896] [cursor=pointer]:
+            - generic [ref=f1e897]:
+              - img "보수동책방골목" [ref=f1e898]
+              - button [ref=f1e899]
+              - generic [ref=f1e903]: 관광지
+            - generic [ref=f1e907]:
+              - generic [ref=f1e908]:
+                - heading "보수동책방골목" [level=3] [ref=f1e909]
+                - paragraph [ref=f1e910]: 부산광역시 중구 보수동1가 151-1
+                - generic [ref=f1e911]: 휠체어 접근 가능(골목이 좁아 불편할 수 있음)
+              - generic [ref=f1e920]:
+                - generic [ref=f1e921]: 중구
+                - button "Details" [ref=f1e925]
+          - generic [ref=f1e929] [cursor=pointer]:
+            - generic [ref=f1e930]:
+              - img "임시수도기념관" [ref=f1e931]
+              - button [ref=f1e932]
+              - generic [ref=f1e936]: 관광지
+            - generic [ref=f1e940]:
+              - generic [ref=f1e941]:
+                - heading "임시수도기념관" [level=3] [ref=f1e942]
+                - paragraph [ref=f1e943]: 부산광역시 서구 임시수도기념로 45
+                - generic [ref=f1e944]:
+                  - generic [ref=f1e945]: 장애인 주차장
+                  - generic [ref=f1e953]: 장애인 화장실
+                  - generic [ref=f1e961]: 휠체어 무료 대여
+                  - generic [ref=f1e969]: 안내견 동반 가능
+                  - generic [ref=f1e977]: 휠체어 출입 가능(전시관)
+              - generic [ref=f1e985]:
+                - generic [ref=f1e986]: 서구
+                - button "Details" [ref=f1e990]
+          - generic [ref=f1e994] [cursor=pointer]:
+            - generic [ref=f1e995]:
+              - img "동아대석당박물관" [ref=f1e996]
+              - button [ref=f1e997]
+              - generic [ref=f1e1001]: 관광지
+            - generic [ref=f1e1005]:
+              - generic [ref=f1e1006]:
+                - heading "동아대석당박물관" [level=3] [ref=f1e1007]
+                - paragraph [ref=f1e1008]: 부산광역시 서구 구덕로 225
+                - generic [ref=f1e1009]:
+                  - generic [ref=f1e1010]: 장애인 주차장
+                  - generic [ref=f1e1018]: 장애인 화장실
+                  - generic [ref=f1e1026]: 장애인전용 엘리베이터
+                  - generic [ref=f1e1034]: 점자블록
+                  - generic [ref=f1e1042]: 음성안내기
+                  - generic [ref=f1e1050]: 휠체어 무료대여
+                  - generic [ref=f1e1058]: 점자안내판(큰 활자 홍보물)
+              - generic [ref=f1e1066]:
+                - generic [ref=f1e1067]: 서구
+                - button "Details" [ref=f1e1071]
+          - generic [ref=f1e1075] [cursor=pointer]:
+            - generic [ref=f1e1076]:
+              - img "국립일제강제동원역사관" [ref=f1e1077]
+              - button [ref=f1e1078]
+              - generic [ref=f1e1082]: 관광지
+            - generic [ref=f1e1086]:
+              - generic [ref=f1e1087]:
+                - heading "국립일제강제동원역사관" [level=3] [ref=f1e1088]
+                - paragraph [ref=f1e1089]: 부산광역시 남구 홍곡로320번길 100
+                - generic [ref=f1e1090]:
+                  - generic [ref=f1e1091]: 장애인용 화장실
+                  - generic [ref=f1e1099]: 장애인 주차장
+                  - generic [ref=f1e1107]: 장애인전용 엘리베이터
+                  - generic [ref=f1e1115]: 휠체어 리프트
+                  - generic [ref=f1e1123]: 휠체어통행 가능
+                  - generic [ref=f1e1131]: 휠체어 무료대여
+                  - generic [ref=f1e1139]: 점자블록
+                  - generic [ref=f1e1147]: 전시음성안내
+                  - generic [ref=f1e1155]: 안내견 동반 가능
+              - generic [ref=f1e1163]:
+                - generic [ref=f1e1164]: 남구
+                - button "Details" [ref=f1e1168]
+          - generic [ref=f1e1172] [cursor=pointer]:
+            - generic [ref=f1e1173]:
+              - img "부산박물관" [ref=f1e1174]
+              - button [ref=f1e1175]
+              - generic [ref=f1e1179]: 관광지
+            - generic [ref=f1e1183]:
+              - generic [ref=f1e1184]:
+                - heading "부산박물관" [level=3] [ref=f1e1185]
+                - paragraph [ref=f1e1186]: 부산광역시 남구 유엔평화로 63
+                - generic [ref=f1e1187]:
+                  - generic [ref=f1e1188]: 장애인 주차장
+                  - generic [ref=f1e1196]: 장애인 화장실
+                  - generic [ref=f1e1204]: 장애인전용 엘리베이터
+                  - generic [ref=f1e1212]: 자동안내 모바일앱(수화영상안내)
+                  - generic [ref=f1e1220]: 한국어 음성가이드기
+                  - generic [ref=f1e1228]: 휠체어 무료 대여
+                  - generic [ref=f1e1236]: 휠체어 접근 가능
+                  - generic [ref=f1e1244]: 안내견 동반 가능
+              - generic [ref=f1e1252]:
+                - generic [ref=f1e1253]: 남구
+                - button "Details" [ref=f1e1257]
+          - generic [ref=f1e1261] [cursor=pointer]:
+            - generic [ref=f1e1262]:
+              - img "유엔기념공원, 유엔평화기념관" [ref=f1e1263]
+              - button [ref=f1e1264]
+              - generic [ref=f1e1268]: 관광지
+            - generic [ref=f1e1272]:
+              - generic [ref=f1e1273]:
+                - heading "유엔기념공원, 유엔평화기념관" [level=3] [ref=f1e1274]
+                - paragraph [ref=f1e1275]: "유엔기념공원 : 부산광역시 남구 유엔평화로 93 유엔평화기념관 : 부산광역시 남구 홍곡로320번길 106"
+                - generic [ref=f1e1276]:
+                  - generic [ref=f1e1277]: "유엔기념공원 : 장애인 주차장"
+                  - generic [ref=f1e1285]: 장애인 화장실
+                  - generic [ref=f1e1293]: 휠체어 대여
+                  - generic [ref=f1e1301]: "휠체어 접근 가능 유엔평화기념관 : 점자블록"
+                  - generic [ref=f1e1309]: 장애인전용 엘리베이터
+                  - generic [ref=f1e1317]: 장애인 주차장
+                  - generic [ref=f1e1325]: 장애인 화장실
+                  - generic [ref=f1e1333]: 휠체어 무료 대여
+                  - generic [ref=f1e1341]: 휠체어 접근 가능
+              - generic [ref=f1e1349]:
+                - generic [ref=f1e1350]: 남구
+                - button "Details" [ref=f1e1354]
+          - generic [ref=f1e1358] [cursor=pointer]:
+            - generic [ref=f1e1359]:
+              - img "오륙도" [ref=f1e1360]
+              - button [ref=f1e1361]
+              - generic [ref=f1e1365]: 관광지
+            - generic [ref=f1e1369]:
+              - generic [ref=f1e1370]:
+                - heading "오륙도" [level=3] [ref=f1e1371]
+                - paragraph [ref=f1e1372]: 부산광역시 남구 오륙도로 137
+                - generic [ref=f1e1373]:
+                  - generic [ref=f1e1374]: 장애인 주차장
+                  - generic [ref=f1e1382]: 장애인 화장실
+                  - generic [ref=f1e1390]: 휠체어 접근 가능
+              - generic [ref=f1e1398]:
+                - generic [ref=f1e1399]: 남구
+                - button "Details" [ref=f1e1403]
+          - generic [ref=f1e1407] [cursor=pointer]:
+            - generic [ref=f1e1408]:
+              - img "신선대" [ref=f1e1409]
+              - button [ref=f1e1410]
+              - generic [ref=f1e1414]: 관광지
+            - generic [ref=f1e1418]:
+              - generic [ref=f1e1419]:
+                - heading "신선대" [level=3] [ref=f1e1420]
+                - paragraph [ref=f1e1421]: 부산광역시 남구 신선대산복로 174번길 78
+                - generic [ref=f1e1422]: 장애인주차장
+              - generic [ref=f1e1431]:
+                - generic [ref=f1e1432]: 남구
+                - button "Details" [ref=f1e1436]
+          - generic [ref=f1e1440] [cursor=pointer]:
+            - generic [ref=f1e1441]:
+              - img "송정해수욕장, 죽도공원" [ref=f1e1442]
+              - button [ref=f1e1443]
+              - generic [ref=f1e1447]: 관광지
+            - generic [ref=f1e1451]:
+              - generic [ref=f1e1452]:
+                - heading "송정해수욕장, 죽도공원" [level=3] [ref=f1e1453]
+                - paragraph [ref=f1e1454]: 부산광역시 해운대구 송정해변로 62
+                - generic [ref=f1e1455]:
+                  - generic [ref=f1e1456]: 장애인 화장실
+                  - generic [ref=f1e1464]: 장애인 주차구역
+                  - generic [ref=f1e1472]: 휠체어접근 가능
+                  - generic [ref=f1e1480]: 점자블록(화장실 입구 앞)
+              - generic [ref=f1e1488]:
+                - generic [ref=f1e1489]: 해운대구
+                - button "Details" [ref=f1e1493]
+          - generic [ref=f1e1497] [cursor=pointer]:
+            - generic [ref=f1e1498]:
+              - img "아난티 코브 이터널저니" [ref=f1e1499]
+              - button [ref=f1e1500]
+              - generic [ref=f1e1504]: 관광지
+            - generic [ref=f1e1508]:
+              - generic [ref=f1e1509]:
+                - heading "아난티 코브 이터널저니" [level=3] [ref=f1e1510]
+                - paragraph [ref=f1e1511]: 부산광역시 기장군 기장읍 기장해안로 268-32
+                - generic [ref=f1e1512]:
+                  - generic [ref=f1e1513]: 장애인 화장실
+                  - generic [ref=f1e1521]: 장애인 주차
+                  - generic [ref=f1e1529]: 장애인전용엘리베이터
+                  - generic [ref=f1e1537]: 점자블록
+                  - generic [ref=f1e1545]: 휠체어접근가능
+              - generic [ref=f1e1553]:
+                - generic [ref=f1e1554]: 기장군
+                - button "Details" [ref=f1e1558]
+          - generic [ref=f1e1562] [cursor=pointer]:
+            - generic [ref=f1e1563]:
+              - img "민락수변공원" [ref=f1e1564]
+              - button [ref=f1e1565]
+              - generic [ref=f1e1569]: 관광지
+            - generic [ref=f1e1573]:
+              - generic [ref=f1e1574]:
+                - heading "민락수변공원" [level=3] [ref=f1e1575]
+                - paragraph [ref=f1e1576]: 부산광역시 수영구 민락동 110-19
+                - generic [ref=f1e1577]:
+                  - generic [ref=f1e1578]: 장애인 주차구역
+                  - generic [ref=f1e1586]: 장애인 화장실
+                  - generic [ref=f1e1594]: 점자블록
+                  - generic [ref=f1e1602]: 산책로 휠체어 접근 가능
+              - generic [ref=f1e1610]:
+                - generic [ref=f1e1611]: 수영구
+                - button "Details" [ref=f1e1615]
+          - generic [ref=f1e1619] [cursor=pointer]:
+            - generic [ref=f1e1620]:
+              - img "송도해수욕장" [ref=f1e1621]
+              - button [ref=f1e1622]
+              - generic [ref=f1e1626]: 관광지
+            - generic [ref=f1e1630]:
+              - generic [ref=f1e1631]:
+                - heading "송도해수욕장" [level=3] [ref=f1e1632]
+                - paragraph [ref=f1e1633]: 부산광역시 서구 송도해변로 100
+                - generic [ref=f1e1634]:
+                  - generic [ref=f1e1635]: 장애인 화장실
+                  - generic [ref=f1e1643]: 장애인 주차구역
+                  - generic [ref=f1e1651]: 점자블록
+                  - generic [ref=f1e1659]: 휠체어 접근 가능
+                  - generic [ref=f1e1667]: 송도해상케이블카 휠체어탑승 가능
+                  - generic [ref=f1e1675]: 점자안내판
+              - generic [ref=f1e1683]:
+                - generic [ref=f1e1684]: 서구
+                - button "Details" [ref=f1e1688]
+          - generic [ref=f1e1692] [cursor=pointer]:
+            - generic [ref=f1e1693]:
+              - img "아미산전망대" [ref=f1e1694]
+              - button [ref=f1e1695]
+              - generic [ref=f1e1699]: 관광지
+            - generic [ref=f1e1703]:
+              - generic [ref=f1e1704]:
+                - heading "아미산전망대" [level=3] [ref=f1e1705]
+                - paragraph [ref=f1e1706]: 부산광역시 사하구 다대낙조2길 77
+                - generic [ref=f1e1707]:
+                  - generic [ref=f1e1708]: 장애인 주차구역
+                  - generic [ref=f1e1716]: 엘리베이터
+                  - generic [ref=f1e1724]: 휠체어접근 가능
+              - generic [ref=f1e1732]:
+                - generic [ref=f1e1733]: 사하구
+                - button "Details" [ref=f1e1737]
+          - generic [ref=f1e1741] [cursor=pointer]:
+            - generic [ref=f1e1742]:
+              - img "아미동 비석마을" [ref=f1e1743]
+              - button [ref=f1e1744]
+              - generic [ref=f1e1748]: 관광지
+            - generic [ref=f1e1752]:
+              - generic [ref=f1e1753]:
+                - heading "아미동 비석마을" [level=3] [ref=f1e1754]
+                - paragraph [ref=f1e1755]: 부산광역시 서구 아미로49
+                - generic [ref=f1e1756]: Not Available
+              - generic [ref=f1e1762]:
+                - generic [ref=f1e1763]: 서구
+                - button "Details" [ref=f1e1767]
+          - generic [ref=f1e1771] [cursor=pointer]:
+            - generic [ref=f1e1772]:
+              - img "부산시립미술관" [ref=f1e1773]
+              - button [ref=f1e1774]
+              - generic [ref=f1e1778]: 관광지
+            - generic [ref=f1e1782]:
+              - generic [ref=f1e1783]:
+                - heading "부산시립미술관" [level=3] [ref=f1e1784]
+                - paragraph [ref=f1e1785]: 부산광역시 해운대구 APEC로 58
+                - generic [ref=f1e1786]:
+                  - generic [ref=f1e1787]: 점자블록
+                  - generic [ref=f1e1795]: 장애인전용 엘리베이터
+                  - generic [ref=f1e1803]: 장애인 주차장
+                  - generic [ref=f1e1811]: 장애인 화장실
+                  - generic [ref=f1e1819]: 휠체어 대여
+              - generic [ref=f1e1827]:
+                - generic [ref=f1e1828]: 해운대구
+                - button "Details" [ref=f1e1832]
+          - generic [ref=f1e1836] [cursor=pointer]:
+            - generic [ref=f1e1837]:
+              - img "오랑대공원" [ref=f1e1838]
+              - button [ref=f1e1839]
+              - generic [ref=f1e1843]: 관광지
+            - generic [ref=f1e1847]:
+              - generic [ref=f1e1848]:
+                - heading "오랑대공원" [level=3] [ref=f1e1849]
+                - paragraph [ref=f1e1850]: 부산 기장군 기장읍 시랑리 산1-18
+                - generic [ref=f1e1851]: 휠체어 접근 가능
+              - generic [ref=f1e1860]:
+                - generic [ref=f1e1861]: 기장군
+                - button "Details" [ref=f1e1865]
+          - generic [ref=f1e1869] [cursor=pointer]:
+            - generic [ref=f1e1870]:
+              - img "국립수산과학관" [ref=f1e1871]
+              - button [ref=f1e1872]
+              - generic [ref=f1e1876]: 관광지
+            - generic [ref=f1e1880]:
+              - generic [ref=f1e1881]:
+                - heading "국립수산과학관" [level=3] [ref=f1e1882]
+                - paragraph [ref=f1e1883]: 부산광역시 기장군 기장읍 기장해안로 216
+                - generic [ref=f1e1884]:
+                  - generic [ref=f1e1885]: 장애인 주차장
+                  - generic [ref=f1e1893]: 장애인 화장실
+                  - generic [ref=f1e1901]: 휠체어 무료대여
+                  - generic [ref=f1e1909]: 경사로 설치
+              - generic [ref=f1e1917]:
+                - generic [ref=f1e1918]: 기장군
+                - button "Details" [ref=f1e1922]
+          - generic [ref=f1e1926] [cursor=pointer]:
+            - generic [ref=f1e1927]:
+              - img "요산문학관" [ref=f1e1928]
+              - button [ref=f1e1929]
+              - generic [ref=f1e1933]: 관광지
+            - generic [ref=f1e1937]:
+              - generic [ref=f1e1938]:
+                - heading "요산문학관" [level=3] [ref=f1e1939]
+                - paragraph [ref=f1e1940]: 부산광역시 금정구 팔송로 60-6
+                - generic [ref=f1e1941]:
+                  - generic [ref=f1e1942]: 점자블록
+                  - generic [ref=f1e1950]: 휠체어 접근 가능
+              - generic [ref=f1e1958]:
+                - generic [ref=f1e1959]: 금정구
+                - button "Details" [ref=f1e1963]
+          - generic [ref=f1e1967] [cursor=pointer]:
+            - generic [ref=f1e1968]:
+              - img "박차정의사 생가" [ref=f1e1969]
+              - button [ref=f1e1970]
+              - generic [ref=f1e1974]: 관광지
+            - generic [ref=f1e1978]:
+              - generic [ref=f1e1979]:
+                - heading "박차정의사 생가" [level=3] [ref=f1e1980]
+                - paragraph [ref=f1e1981]: 부산광역시 동래구 명륜로98번길 129-10
+                - generic [ref=f1e1982]: Not Available
+              - generic [ref=f1e1988]:
+                - generic [ref=f1e1989]: 동래구
+                - button "Details" [ref=f1e1993]
+          - generic [ref=f1e1997] [cursor=pointer]:
+            - generic [ref=f1e1998]:
+              - img "우장춘 기념관" [ref=f1e1999]
+              - button [ref=f1e2000]
+              - generic [ref=f1e2004]: 관광지
+            - generic [ref=f1e2008]:
+              - generic [ref=f1e2009]:
+                - heading "우장춘 기념관" [level=3] [ref=f1e2010]
+                - paragraph [ref=f1e2011]: 부산광역시 동래구 우장춘로62번길 7
+                - generic [ref=f1e2012]:
+                  - generic [ref=f1e2013]: 장애인 주차장
+                  - generic [ref=f1e2021]: 경사로 출입구 있음
+              - generic [ref=f1e2029]:
+                - generic [ref=f1e2030]: 동래구
+                - button "Details" [ref=f1e2034]
+          - generic [ref=f1e2038] [cursor=pointer]:
+            - generic [ref=f1e2039]:
+              - img "누리바라기전망대" [ref=f1e2040]
+              - button [ref=f1e2041]
+              - generic [ref=f1e2045]: 관광지
+            - generic [ref=f1e2049]:
+              - generic [ref=f1e2050]:
+                - heading "누리바라기전망대" [level=3] [ref=f1e2051]
+                - paragraph [ref=f1e2052]: 부산광역시 서구 남부민동 50-40
+                - generic [ref=f1e2053]: 휠체어접근 가능
+              - generic [ref=f1e2062]:
+                - generic [ref=f1e2063]: 서구
+                - button "Details" [ref=f1e2067]
+          - generic [ref=f1e2071] [cursor=pointer]:
+            - generic [ref=f1e2072]:
+              - img "최민식갤러리" [ref=f1e2073]
+              - button [ref=f1e2074]
+              - generic [ref=f1e2078]: 관광지
+            - generic [ref=f1e2082]:
+              - generic [ref=f1e2083]:
+                - heading "최민식갤러리" [level=3] [ref=f1e2084]
+                - paragraph [ref=f1e2085]: 부산광역시 서구 천마산로410
+                - generic [ref=f1e2086]: Not Available
+              - generic [ref=f1e2092]:
+                - generic [ref=f1e2093]: 서구
+                - button "Details" [ref=f1e2097]
+          - generic [ref=f1e2101] [cursor=pointer]:
+            - generic [ref=f1e2102]:
+              - img "수영사적공원" [ref=f1e2103]
+              - button [ref=f1e2104]
+              - generic [ref=f1e2108]: 관광지
+            - generic [ref=f1e2112]:
+              - generic [ref=f1e2113]:
+                - heading "수영사적공원" [level=3] [ref=f1e2114]
+                - paragraph [ref=f1e2115]: 부산광역시 수영구 수영성로 43
+                - generic [ref=f1e2116]:
+                  - generic [ref=f1e2117]: 장애인 주차구역
+                  - generic [ref=f1e2125]: 장애인 화장실
+                  - generic [ref=f1e2133]: 휠체어 접근 가능
+              - generic [ref=f1e2141]:
+                - generic [ref=f1e2142]: 수영구
+                - button "Details" [ref=f1e2146]
+          - generic [ref=f1e2150] [cursor=pointer]:
+            - generic [ref=f1e2151]:
+              - img "부산기상관측소" [ref=f1e2152]
+              - button [ref=f1e2153]
+              - generic [ref=f1e2157]: 관광지
+            - generic [ref=f1e2161]:
+              - generic [ref=f1e2162]:
+                - heading "부산기상관측소" [level=3] [ref=f1e2163]
+                - paragraph [ref=f1e2164]: 부산광역시 중구 복병산길32번길 5-11
+                - generic [ref=f1e2165]: Not Available
+              - generic [ref=f1e2171]:
+                - generic [ref=f1e2172]: 중구
+                - button "Details" [ref=f1e2176]
+          - generic [ref=f1e2180] [cursor=pointer]:
+            - generic [ref=f1e2181]:
+              - img "철새와 함께하는 아름다운 문화의 향연, 을숙도" [ref=f1e2182]
+              - button [ref=f1e2183]
+              - generic [ref=f1e2187]: 관광지
+            - generic [ref=f1e2191]:
+              - generic [ref=f1e2192]:
+                - heading "철새와 함께하는 아름다운 문화의 향연, 을숙도" [level=3] [ref=f1e2193]
+                - paragraph [ref=f1e2194]: 부산광역시 사하구 낙동남로 1240
+                - generic [ref=f1e2195]:
+                  - generic [ref=f1e2196]: "공통 : 장애인 화장실"
+                  - generic [ref=f1e2204]: 장애인 주차구역
+                  - generic [ref=f1e2212]: 휠체어접근 가능 을숙도문화회관
+                  - generic [ref=f1e2220]: 현대미술관
+                  - generic [ref=f1e2228]: "낙동강하구에코센터 : 점자블록"
+                  - generic [ref=f1e2236]: 엘리베이터
+                  - generic [ref=f1e2244]: 휠체어대여 가능
+              - generic [ref=f1e2252]:
+                - generic [ref=f1e2253]: 사하구
+                - button "Details" [ref=f1e2257]
+          - generic [ref=f1e2261] [cursor=pointer]:
+            - generic [ref=f1e2262]:
+              - img "부산시청자미디어센터" [ref=f1e2263]
+              - button [ref=f1e2264]
+              - generic [ref=f1e2268]: 관광지
+            - generic [ref=f1e2272]:
+              - generic [ref=f1e2273]:
+                - heading "부산시청자미디어센터" [level=3] [ref=f1e2274]
+                - paragraph [ref=f1e2275]: 부산광역시 해운대구 센텀중앙로 42
+                - generic [ref=f1e2276]:
+                  - generic [ref=f1e2277]: 장애인 주차구역
+                  - generic [ref=f1e2285]: 엘리베이터
+                  - generic [ref=f1e2293]: 휠체어접근 가능
+                  - generic [ref=f1e2301]: 장애인방송제작실
+                  - generic [ref=f1e2309]: 휠체어 무료대여
+                  - generic [ref=f1e2317]: 화면해설 제공
+                  - generic [ref=f1e2325]: 배리어프리영상제작실
+              - generic [ref=f1e2333]:
+                - generic [ref=f1e2334]: 해운대구
+                - button "Details" [ref=f1e2338]
+          - generic [ref=f1e2342] [cursor=pointer]:
+            - generic [ref=f1e2343]:
+              - img "구포어린이교통공원" [ref=f1e2344]
+              - button [ref=f1e2345]
+              - generic [ref=f1e2349]: 관광지
+            - generic [ref=f1e2353]:
+              - generic [ref=f1e2354]:
+                - heading "구포어린이교통공원" [level=3] [ref=f1e2355]
+                - paragraph [ref=f1e2356]: 부산광역시 북구 낙동북로 687
+                - generic [ref=f1e2357]:
+                  - generic [ref=f1e2358]: 엘리베이터
+                  - generic [ref=f1e2366]: 휠체어접근 가능
+              - generic [ref=f1e2374]:
+                - generic [ref=f1e2375]: 북구
+                - button "Details" [ref=f1e2379]
+          - generic [ref=f1e2383] [cursor=pointer]:
+            - generic [ref=f1e2384]:
+              - img "부산솔로몬로파크" [ref=f1e2385]
+              - button [ref=f1e2386]
+              - generic [ref=f1e2390]: 관광지
+            - generic [ref=f1e2394]:
+              - generic [ref=f1e2395]:
+                - heading "부산솔로몬로파크" [level=3] [ref=f1e2396]
+                - paragraph [ref=f1e2397]: 부산광역시 북구 낙동북로 755
+                - generic [ref=f1e2398]:
+                  - generic [ref=f1e2399]: 장애인 주차구역
+                  - generic [ref=f1e2407]: 장애인 화장실
+                  - generic [ref=f1e2415]: 점자블록
+                  - generic [ref=f1e2423]: 엘리베이터
+                  - generic [ref=f1e2431]: 휠체어접근 가능
+              - generic [ref=f1e2439]:
+                - generic [ref=f1e2440]: 북구
+                - button "Details" [ref=f1e2444]
+          - generic [ref=f1e2448] [cursor=pointer]:
+            - generic [ref=f1e2449]:
+              - img "부산어촌민속관" [ref=f1e2450]
+              - button [ref=f1e2451]
+              - generic [ref=f1e2455]: 관광지
+            - generic [ref=f1e2459]:
+              - generic [ref=f1e2460]:
+                - heading "부산어촌민속관" [level=3] [ref=f1e2461]
+                - paragraph [ref=f1e2462]: 부산광역시 북구 학사로 128
+                - generic [ref=f1e2463]:
+                  - generic [ref=f1e2464]: 장애인 주차구역
+                  - generic [ref=f1e2472]: 장애인전용 화장실
+                  - generic [ref=f1e2480]: 엘리베이터
+                  - generic [ref=f1e2488]: 휠체어접근 가능
+                  - generic [ref=f1e2496]: 휠체어 무료대여
+                  - generic [ref=f1e2504]: 안내견 동반 가능
+              - generic [ref=f1e2512]:
+                - generic [ref=f1e2513]: 북구
+                - button "Details" [ref=f1e2517]
+          - generic [ref=f1e2521] [cursor=pointer]:
+            - generic [ref=f1e2522]:
+              - img "삼락생태공원" [ref=f1e2523]
+              - button [ref=f1e2524]
+              - generic [ref=f1e2528]: 관광지
+            - generic [ref=f1e2532]:
+              - generic [ref=f1e2533]:
+                - heading "삼락생태공원" [level=3] [ref=f1e2534]
+                - paragraph [ref=f1e2535]: 부산광역시 사상구 삼락동 29-46
+                - generic [ref=f1e2536]:
+                  - generic [ref=f1e2537]: 장애인 주차장
+                  - generic [ref=f1e2545]: 장애인 화장실
+                  - generic [ref=f1e2553]: 휠체어접근 가능
+              - generic [ref=f1e2561]:
+                - generic [ref=f1e2562]: 사상구
+                - button "Details" [ref=f1e2566]
+          - generic [ref=f1e2570] [cursor=pointer]:
+            - generic [ref=f1e2571]:
+              - img "암남공원, 송도해안볼레길" [ref=f1e2572]
+              - button [ref=f1e2573]
+              - generic [ref=f1e2577]: 관광지
+            - generic [ref=f1e2581]:
+              - generic [ref=f1e2582]:
+                - heading "암남공원, 송도해안볼레길" [level=3] [ref=f1e2583]
+                - paragraph [ref=f1e2584]: 부산광역시 서구 암남동 산193
+                - generic [ref=f1e2585]:
+                  - generic [ref=f1e2586]: 장애인 주차구역
+                  - generic [ref=f1e2594]: 장애인 화장실
+                  - generic [ref=f1e2602]: 휠체어접근 가능구간 있음
+              - generic [ref=f1e2610]:
+                - generic [ref=f1e2611]: 서구
+                - button "Details" [ref=f1e2615]
+          - generic [ref=f1e2619] [cursor=pointer]:
+            - generic [ref=f1e2620]:
+              - img "장림포구 (부네치아)" [ref=f1e2621]
+              - button [ref=f1e2622]
+              - generic [ref=f1e2626]: 관광지
+            - generic [ref=f1e2630]:
+              - generic [ref=f1e2631]:
+                - heading "장림포구 (부네치아)" [level=3] [ref=f1e2632]
+                - paragraph [ref=f1e2633]: 부산광역시 사하구 장림로93번길 72
+                - generic [ref=f1e2634]: 휠체어접근 가능
+              - generic [ref=f1e2643]:
+                - generic [ref=f1e2644]: 사하구
+                - button "Details" [ref=f1e2648]
+          - generic [ref=f1e2652] [cursor=pointer]:
+            - generic [ref=f1e2653]:
+              - img "가덕도" [ref=f1e2654]
+              - button [ref=f1e2655]
+              - generic [ref=f1e2659]: 관광지
+            - generic [ref=f1e2663]:
+              - generic [ref=f1e2664]:
+                - heading "가덕도" [level=3] [ref=f1e2665]
+                - paragraph [ref=f1e2666]: 부산광역시 강서구 가덕해안로 21
+                - generic [ref=f1e2667]: 일부 구간 휠체어접근 가능
+              - generic [ref=f1e2676]:
+                - generic [ref=f1e2677]: 강서구
+                - button "Details" [ref=f1e2681]
+          - generic [ref=f1e2685] [cursor=pointer]:
+            - generic [ref=f1e2686]:
+              - img "렛츠런파크 부산경남" [ref=f1e2687]
+              - button [ref=f1e2688]
+              - generic [ref=f1e2692]: 관광지
+            - generic [ref=f1e2696]:
+              - generic [ref=f1e2697]:
+                - heading "렛츠런파크 부산경남" [level=3] [ref=f1e2698]
+                - paragraph [ref=f1e2699]: 부산광역시 강서구 가락대로 929
+                - generic [ref=f1e2700]:
+                  - generic [ref=f1e2701]: 엘리베이터
+                  - generic [ref=f1e2709]: 장애인 화장실
+              - generic [ref=f1e2717]:
+                - generic [ref=f1e2718]: 강서구
+                - button "Details" [ref=f1e2722]
+          - generic [ref=f1e2726] [cursor=pointer]:
+            - generic [ref=f1e2727]:
+              - img "국립부산과학관" [ref=f1e2728]
+              - button [ref=f1e2729]
+              - generic [ref=f1e2733]: 관광지
+            - generic [ref=f1e2737]:
+              - generic [ref=f1e2738]:
+                - heading "국립부산과학관" [level=3] [ref=f1e2739]
+                - paragraph [ref=f1e2740]: 부산광역시 기장군 기장읍 동부산관광6로 59
+                - generic [ref=f1e2741]:
+                  - generic [ref=f1e2742]: 장애인 화장실
+                  - generic [ref=f1e2750]: 엘리베이터
+                  - generic [ref=f1e2758]: 장애인 주차구역
+                  - generic [ref=f1e2766]: 경사로
+                  - generic [ref=f1e2774]: 휠체어접근 가능
+              - generic [ref=f1e2782]:
+                - generic [ref=f1e2783]: 기장군
+                - button "Details" [ref=f1e2787]
+          - generic [ref=f1e2791] [cursor=pointer]:
+            - generic [ref=f1e2792]:
+              - img "송상현광장" [ref=f1e2793]
+              - button [ref=f1e2794]
+              - generic [ref=f1e2798]: 관광지
+            - generic [ref=f1e2802]:
+              - generic [ref=f1e2803]:
+                - heading "송상현광장" [level=3] [ref=f1e2804]
+                - paragraph [ref=f1e2805]: 부산광역시 부산진구 중앙대로 지하 818(전포동)
+                - generic [ref=f1e2806]:
+                  - generic [ref=f1e2807]: 장애인 주차구역
+                  - generic [ref=f1e2815]: 장애인 화장실
+                  - generic [ref=f1e2823]: 점자블록(화장실입구)
+                  - generic [ref=f1e2831]: 휠체어 접근 가능
+                  - generic [ref=f1e2839]: 엘리베이터
+              - generic [ref=f1e2847]:
+                - generic [ref=f1e2848]: 부산진구
+                - button "Details" [ref=f1e2852]
+          - generic [ref=f1e2856] [cursor=pointer]:
+            - generic [ref=f1e2857]:
+              - img "어린이대공원" [ref=f1e2858]
+              - button [ref=f1e2859]
+              - generic [ref=f1e2863]: 관광지
+            - generic [ref=f1e2867]:
+              - generic [ref=f1e2868]:
+                - heading "어린이대공원" [level=3] [ref=f1e2869]
+                - paragraph [ref=f1e2870]: 부산광역시 부산진구 새싹로 295
+                - generic [ref=f1e2871]:
+                  - generic [ref=f1e2872]: 장애인 주차구역
+                  - generic [ref=f1e2880]: 장애인 화장실
+                  - generic [ref=f1e2888]: 휠체어접근 가능
+                  - generic [ref=f1e2896]: 휠체어 무료대여
+                  - generic [ref=f1e2904]: 엘리베이터
+                  - generic [ref=f1e2912]: 안내견 동반 가능
+              - generic [ref=f1e2920]:
+                - generic [ref=f1e2921]: 부산진구
+                - button "Details" [ref=f1e2925]
+          - generic [ref=f1e2929] [cursor=pointer]:
+            - generic [ref=f1e2930]:
+              - img "국립부산국악원" [ref=f1e2931]
+              - button [ref=f1e2932]
+              - generic [ref=f1e2936]: 관광지
+            - generic [ref=f1e2940]:
+              - generic [ref=f1e2941]:
+                - heading "국립부산국악원" [level=3] [ref=f1e2942]
+                - paragraph [ref=f1e2943]: 부산광역시 부산진구 국악로2
+                - generic [ref=f1e2944]:
+                  - generic [ref=f1e2945]: 장애인 주차구역
+                  - generic [ref=f1e2953]: 장애인 화장실
+                  - generic [ref=f1e2961]: 점자손잡이
+                  - generic [ref=f1e2969]: 점자블록
+                  - generic [ref=f1e2977]: 엘리베이터
+                  - generic [ref=f1e2985]: 휠체어 접근 가능. 휠체어 무료대여
+                  - generic [ref=f1e2993]: 오디오가이드
+                  - generic [ref=f1e3001]: 장애인 전용 관람석
+              - generic [ref=f1e3009]:
+                - generic [ref=f1e3010]: 부산진구
+                - button "Details" [ref=f1e3014]
+          - generic [ref=f1e3018] [cursor=pointer]:
+            - generic [ref=f1e3019]:
+              - img "삼광사" [ref=f1e3020]
+              - button [ref=f1e3021]
+              - generic [ref=f1e3025]: 관광지
+            - generic [ref=f1e3029]:
+              - generic [ref=f1e3030]:
+                - heading "삼광사" [level=3] [ref=f1e3031]
+                - paragraph [ref=f1e3032]: 부산광역시 부산진구 초읍천로43번길 77
+                - generic [ref=f1e3033]: 휠체어 접근 가능
+              - generic [ref=f1e3042]:
+                - generic [ref=f1e3043]: 부산진구
+                - button "Details" [ref=f1e3047]
+          - generic [ref=f1e3051] [cursor=pointer]:
+            - generic [ref=f1e3052]:
+              - img "청사포와 미포" [ref=f1e3053]
+              - button [ref=f1e3054]
+              - generic [ref=f1e3058]: 관광지
+            - generic [ref=f1e3062]:
+              - generic [ref=f1e3063]:
+                - heading "청사포와 미포" [level=3] [ref=f1e3064]
+                - paragraph [ref=f1e3065]: 청사포 부산광역시 해운대구 청사포로128번길 25 미포 부산광역시 해운대구 달맞이길62번길
+                - generic [ref=f1e3066]:
+                  - generic [ref=f1e3067]: 장애인 주차구역
+                  - generic [ref=f1e3075]: 휠체어 접근 가능
+              - generic [ref=f1e3083]:
+                - generic [ref=f1e3084]: 해운대구
+                - button "Details" [ref=f1e3088]
+          - generic [ref=f1e3092] [cursor=pointer]:
+            - generic [ref=f1e3093]:
+              - img "부산시민공원" [ref=f1e3094]
+              - button [ref=f1e3095]
+              - generic [ref=f1e3099]: 관광지
+            - generic [ref=f1e3103]:
+              - generic [ref=f1e3104]:
+                - heading "부산시민공원" [level=3] [ref=f1e3105]
+                - paragraph [ref=f1e3106]: 부산광역시 부산진구 시민공원로 73
+                - generic [ref=f1e3107]:
+                  - generic [ref=f1e3108]: 휠체어접근 가능
+                  - generic [ref=f1e3116]: 휠체어 대여
+                  - generic [ref=f1e3124]: 장애인 화장실
+                  - generic [ref=f1e3132]: 전동보장구 급속충전기
+                  - generic [ref=f1e3140]: 엘리베이터
+              - generic [ref=f1e3148]:
+                - generic [ref=f1e3149]: 부산진구
+                - button "Details" [ref=f1e3153]
+          - generic [ref=f1e3157] [cursor=pointer]:
+            - generic [ref=f1e3158]:
+              - img "호천마을" [ref=f1e3159]
+              - button [ref=f1e3160]
+              - generic [ref=f1e3164]: 관광지
+            - generic [ref=f1e3168]:
+              - generic [ref=f1e3169]:
+                - heading "호천마을" [level=3] [ref=f1e3170]
+                - paragraph [ref=f1e3171]: 부산광역시 부산진구 엄광로 491
+                - generic [ref=f1e3172]: Not Available
+              - generic [ref=f1e3178]:
+                - generic [ref=f1e3179]: 부산진구
+                - button "Details" [ref=f1e3183]
+          - generic [ref=f1e3187] [cursor=pointer]:
+            - generic [ref=f1e3188]:
+              - img "봉래산" [ref=f1e3189]
+              - button [ref=f1e3190]
+              - generic [ref=f1e3194]: 관광지
+            - generic [ref=f1e3198]:
+              - generic [ref=f1e3199]:
+                - heading "봉래산" [level=3] [ref=f1e3200]
+                - paragraph [ref=f1e3201]: 부산광역시 영도구 신선동3가 산3
+                - generic [ref=f1e3202]: Not Available
+              - generic [ref=f1e3208]:
+                - generic [ref=f1e3209]: 영도구
+                - button "Details" [ref=f1e3213]
+          - generic [ref=f1e3217] [cursor=pointer]:
+            - generic [ref=f1e3218]:
+              - img "영화의 거리" [ref=f1e3219]
+              - button [ref=f1e3220]
+              - generic [ref=f1e3224]: 관광지
+            - generic [ref=f1e3228]:
+              - generic [ref=f1e3229]:
+                - heading "영화의 거리" [level=3] [ref=f1e3230]
+                - paragraph [ref=f1e3231]: 부산광역시 해운대구 마린시티1로 91
+                - generic [ref=f1e3232]:
+                  - generic [ref=f1e3233]: 인근 무장애가게 (47m)
+                  - generic [ref=f1e3238]: 인근 장애인 주차장 (71m)
+                  - generic [ref=f1e3244]: 인근 장애인용 승강기 (71m)
+              - generic [ref=f1e3249]:
+                - generic [ref=f1e3250]: 해운대구
+                - button "Details" [ref=f1e3254]
+          - generic [ref=f1e3258] [cursor=pointer]:
+            - generic [ref=f1e3259]:
+              - img "APEC나루공원" [ref=f1e3260]
+              - button [ref=f1e3261]
+              - generic [ref=f1e3265]: 관광지
+            - generic [ref=f1e3269]:
+              - generic [ref=f1e3270]:
+                - heading "APEC나루공원" [level=3] [ref=f1e3271]
+                - paragraph [ref=f1e3272]: 부산광역시 해운대구 수영강변대로 85
+                - generic [ref=f1e3273]:
+                  - generic [ref=f1e3274]: 장애인 주차구역
+                  - generic [ref=f1e3282]: 장애인 화장실
+                  - generic [ref=f1e3290]: 휠체어접근 가능
+              - generic [ref=f1e3298]:
+                - generic [ref=f1e3299]: 해운대구
+                - button "Details" [ref=f1e3303]
+          - generic [ref=f1e3307] [cursor=pointer]:
+            - generic [ref=f1e3308]:
+              - img "40계단, 문화관" [ref=f1e3309]
+              - button [ref=f1e3310]
+              - generic [ref=f1e3314]: 관광지
+            - generic [ref=f1e3318]:
+              - generic [ref=f1e3319]:
+                - heading "40계단, 문화관" [level=3] [ref=f1e3320]
+                - paragraph [ref=f1e3321]: 부산광역시 중구 동광길49
+                - generic [ref=f1e3322]:
+                  - generic [ref=f1e3323]: "40계단 문화관 : 점자블록"
+                  - generic [ref=f1e3331]: 엘리베이터
+                  - generic [ref=f1e3339]: 장애인용 화장실
+                  - generic [ref=f1e3347]: 휠체어접근 가능
+              - generic [ref=f1e3355]:
+                - generic [ref=f1e3356]: 중구
+                - button "Details" [ref=f1e3360]
+          - generic [ref=f1e3364] [cursor=pointer]:
+            - generic [ref=f1e3365]:
+              - img "감천문화마을" [ref=f1e3366]
+              - button [ref=f1e3367]
+              - generic [ref=f1e3371]: 관광지
+            - generic [ref=f1e3375]:
+              - generic [ref=f1e3376]:
+                - heading "감천문화마을" [level=3] [ref=f1e3377]
+                - paragraph [ref=f1e3378]: 부산광역시 사하구 감내2로 203
+                - generic [ref=f1e3379]:
+                  - generic [ref=f1e3380]: 장애인화장실
+                  - generic [ref=f1e3388]: 장애인주차장
+              - generic [ref=f1e3396]:
+                - generic [ref=f1e3397]: 사하구
+                - button "Details" [ref=f1e3401]
+          - generic [ref=f1e3405] [cursor=pointer]:
+            - generic [ref=f1e3406]:
+              - img "다대포 해수욕장" [ref=f1e3407]
+              - button [ref=f1e3408]
+              - generic [ref=f1e3412]: 관광지
+            - generic [ref=f1e3416]:
+              - generic [ref=f1e3417]:
+                - heading "다대포 해수욕장" [level=3] [ref=f1e3418]
+                - paragraph [ref=f1e3419]: 부산광역시 사하구 몰운대1길 14
+                - generic [ref=f1e3420]:
+                  - generic [ref=f1e3421]: 장애인 화장실
+                  - generic [ref=f1e3429]: 장애인 주차구역
+                  - generic [ref=f1e3437]: 휠체어접근 가능
+                  - generic [ref=f1e3445]: 저상버스접근 가능(11번)
+              - generic [ref=f1e3453]:
+                - generic [ref=f1e3454]: 사하구
+                - button "Details" [ref=f1e3458]
+          - generic [ref=f1e3462] [cursor=pointer]:
+            - generic [ref=f1e3463]:
+              - img "부산영화체험박물관/씨네뮤지엄" [ref=f1e3464]
+              - button [ref=f1e3465]
+              - generic [ref=f1e3469]: 관광지
+            - generic [ref=f1e3473]:
+              - generic [ref=f1e3474]:
+                - heading "부산영화체험박물관/씨네뮤지엄" [level=3] [ref=f1e3475]
+                - paragraph [ref=f1e3476]: 부산광역시 중구 대청로126번길 12
+                - generic [ref=f1e3477]:
+                  - generic [ref=f1e3478]: 장애인 화장실
+                  - generic [ref=f1e3486]: 장애인 주차구역
+                  - generic [ref=f1e3494]: 엘리베이터
+                  - generic [ref=f1e3502]: 점자블록
+                  - generic [ref=f1e3510]: 음성안내기
+                  - generic [ref=f1e3518]: 휠체어접근 가능
+                  - generic [ref=f1e3526]: 안내견동반 가능
+              - generic [ref=f1e3534]:
+                - generic [ref=f1e3535]: 중구
+                - button "Details" [ref=f1e3539]
+          - generic [ref=f1e3543] [cursor=pointer]:
+            - generic [ref=f1e3544]:
+              - img "용두산공원" [ref=f1e3545]
+              - button [ref=f1e3546]
+              - generic [ref=f1e3550]: 관광지
+            - generic [ref=f1e3554]:
+              - generic [ref=f1e3555]:
+                - heading "용두산공원" [level=3] [ref=f1e3556]
+                - paragraph [ref=f1e3557]: 부산광역시 중구 용두산길 37-55
+                - generic [ref=f1e3558]:
+                  - generic [ref=f1e3559]: 점자블록
+                  - generic [ref=f1e3567]: 엘리베이터
+                  - generic [ref=f1e3575]: 안내견동반 가능
+                  - generic [ref=f1e3583]: 장애인 주차구역
+                  - generic [ref=f1e3591]: 장애인 화장실
+                  - generic [ref=f1e3599]: 휠체어접근 가능
+                  - generic [ref=f1e3607]: 휠체어 대여
+                  - generic [ref=f1e3615]: 음성안내 가이드
+              - generic [ref=f1e3623]:
+                - generic [ref=f1e3624]: 중구
+                - button "Details" [ref=f1e3628]
+          - generic [ref=f1e3632] [cursor=pointer]:
+            - generic [ref=f1e3633]:
+              - img "영도다리" [ref=f1e3634]
+              - button [ref=f1e3635]
+              - generic [ref=f1e3639]: 관광지
+            - generic [ref=f1e3643]:
+              - generic [ref=f1e3644]:
+                - heading "영도다리" [level=3] [ref=f1e3645]
+                - paragraph [ref=f1e3646]: 부산광역시 영도구 태종로 46
+                - generic [ref=f1e3647]: 휠체어접근 가능
+              - generic [ref=f1e3656]:
+                - generic [ref=f1e3657]: 영도구
+                - button "Details" [ref=f1e3661]
+          - generic [ref=f1e3665] [cursor=pointer]:
+            - generic [ref=f1e3666]:
+              - img "중앙공원, 민주공원" [ref=f1e3667]
+              - button [ref=f1e3668]
+              - generic [ref=f1e3672]: 관광지
+            - generic [ref=f1e3676]:
+              - generic [ref=f1e3677]:
+                - heading "중앙공원, 민주공원" [level=3] [ref=f1e3678]
+                - paragraph [ref=f1e3679]: 중앙공원 부산광역시 서구 망양로 193번길 187 민주공원 부산광역시 중구 민주공원길 19
+                - generic [ref=f1e3680]:
+                  - generic [ref=f1e3681]: 장애인 주차구역
+                  - generic [ref=f1e3689]: 장애인전용 엘리베이터
+                  - generic [ref=f1e3697]: 휠체어접근 가능
+              - generic [ref=f1e3705]:
+                - generic [ref=f1e3706]: 중구
+                - button "Details" [ref=f1e3710]
+          - generic [ref=f1e3714] [cursor=pointer]:
+            - generic [ref=f1e3715]:
+              - img "황령산 전망쉼터" [ref=f1e3716]
+              - button [ref=f1e3717]
+              - generic [ref=f1e3721]: 관광지
+            - generic [ref=f1e3725]:
+              - generic [ref=f1e3726]:
+                - heading "황령산 전망쉼터" [level=3] [ref=f1e3727]
+                - paragraph [ref=f1e3728]: 부산광역시 남구 황령산로 391-39
+                - generic [ref=f1e3729]:
+                  - generic [ref=f1e3730]: 장애인 주차구역
+                  - generic [ref=f1e3738]: 장애인 화장실
+              - generic [ref=f1e3746]:
+                - generic [ref=f1e3747]: 남구
+                - button "Details" [ref=f1e3751]
+          - generic [ref=f1e3755] [cursor=pointer]:
+            - generic [ref=f1e3756]:
+              - img "F1963" [ref=f1e3757]
+              - button [ref=f1e3758]
+              - generic [ref=f1e3762]: 관광지
+            - generic [ref=f1e3766]:
+              - generic [ref=f1e3767]:
+                - heading "F1963" [level=3] [ref=f1e3768]
+                - paragraph [ref=f1e3769]: 부산광역시 수영구 구락로123번길 20
+                - generic [ref=f1e3770]:
+                  - generic [ref=f1e3771]: 장애인 주차구역
+                  - generic [ref=f1e3779]: 휠체어접근 가능
+              - generic [ref=f1e3787]:
+                - generic [ref=f1e3788]: 수영구
+                - button "Details" [ref=f1e3792]
+          - generic [ref=f1e3796] [cursor=pointer]:
+            - generic [ref=f1e3797]:
+              - img "해운대" [ref=f1e3798]
+              - button [ref=f1e3799]
+              - generic [ref=f1e3803]: 관광지
+            - generic [ref=f1e3807]:
+              - generic [ref=f1e3808]:
+                - heading "해운대" [level=3] [ref=f1e3809]
+                - paragraph [ref=f1e3810]: 부산광역시 해운대구 해운대해변로 264
+                - generic [ref=f1e3811]:
+                  - generic [ref=f1e3812]: 휠체어 접근 가능
+                  - generic [ref=f1e3820]: 안내견 동반 가능
+                  - generic [ref=f1e3828]: 장애인 주차구역
+                  - generic [ref=f1e3836]: 장애인 화장실
+                  - generic [ref=f1e3844]: 휠체어 무료 대여
+              - generic [ref=f1e3852]:
+                - generic [ref=f1e3853]: 해운대구
+                - button "Details" [ref=f1e3857]
+          - generic [ref=f1e3861] [cursor=pointer]:
+            - generic [ref=f1e3862]:
+              - img "광안리해수욕장" [ref=f1e3863]
+              - button [ref=f1e3864]
+              - generic [ref=f1e3868]: 관광지
+            - generic [ref=f1e3872]:
+              - generic [ref=f1e3873]:
+                - heading "광안리해수욕장" [level=3] [ref=f1e3874]
+                - paragraph [ref=f1e3875]: 부산광역시 수영구 광안해변로 219
+                - generic [ref=f1e3876]:
+                  - generic [ref=f1e3877]: 장애인 화장실
+                  - generic [ref=f1e3885]: 휠체어 접근 가능
+                  - generic [ref=f1e3893]: 도시철도 접근 가능
+                  - generic [ref=f1e3901]: 저상버스 접근 가능
+              - generic [ref=f1e3909]:
+                - generic [ref=f1e3910]: 수영구
+                - button "Details" [ref=f1e3914]
+          - generic [ref=f1e3918] [cursor=pointer]:
+            - generic [ref=f1e3919]:
+              - img "금정산" [ref=f1e3920]
+              - button [ref=f1e3921]
+              - generic [ref=f1e3925]: 관광지
+            - generic [ref=f1e3929]:
+              - generic [ref=f1e3930]:
+                - heading "금정산" [level=3] [ref=f1e3931]
+                - paragraph [ref=f1e3932]: 부산광역시 금정구 금성동
+                - generic [ref=f1e3933]: Not Available
+              - generic [ref=f1e3939]:
+                - generic [ref=f1e3940]: 금정구
+                - button "Details" [ref=f1e3944]
+          - generic [ref=f1e3948] [cursor=pointer]:
+            - generic [ref=f1e3949]:
+              - img "금강공원&식물원" [ref=f1e3950]
+              - button [ref=f1e3951]
+              - generic [ref=f1e3955]: 관광지
+            - generic [ref=f1e3959]:
+              - generic [ref=f1e3960]:
+                - heading "금강공원&식물원" [level=3] [ref=f1e3961]
+                - paragraph [ref=f1e3962]: 부산 동래구 우장춘로 175-146 칠성암
+                - generic [ref=f1e3963]:
+                  - generic [ref=f1e3964]: 장애인 화장실
+                  - generic [ref=f1e3972]: 장애인 주차구역
+                  - generic [ref=f1e3980]: 휠체어접근 가능
+              - generic [ref=f1e3988]:
+                - generic [ref=f1e3989]: 동래구
+                - button "Details" [ref=f1e3993]
+          - generic [ref=f1e3997] [cursor=pointer]:
+            - generic [ref=f1e3998]:
+              - img "범어사" [ref=f1e3999]
+              - button [ref=f1e4000]
+              - generic [ref=f1e4004]: 관광지
+            - generic [ref=f1e4008]:
+              - generic [ref=f1e4009]:
+                - heading "범어사" [level=3] [ref=f1e4010]
+                - paragraph [ref=f1e4011]: 부산광역시 금정구 범어사로 250
+                - generic [ref=f1e4012]:
+                  - generic [ref=f1e4013]: 장애인 주차구역
+                  - generic [ref=f1e4021]: 장애인 화장실
+              - generic [ref=f1e4029]:
+                - generic [ref=f1e4030]: 금정구
+                - button "Details" [ref=f1e4034]
+          - generic [ref=f1e4038] [cursor=pointer]:
+            - generic [ref=f1e4039]:
+              - img "동래읍성" [ref=f1e4040]
+              - button [ref=f1e4041]
+              - generic [ref=f1e4045]: 관광지
+            - generic [ref=f1e4049]:
+              - generic [ref=f1e4050]:
+                - heading "동래읍성" [level=3] [ref=f1e4051]
+                - paragraph [ref=f1e4052]: 부산 동래구 명륜동 산48-2
+                - generic [ref=f1e4053]: Not Available
+              - generic [ref=f1e4059]:
+                - generic [ref=f1e4060]: 동래구
+                - button "Details" [ref=f1e4064]
+          - generic [ref=f1e4068] [cursor=pointer]:
+            - generic [ref=f1e4069]:
+              - img "상해거리" [ref=f1e4070]
+              - button [ref=f1e4071]
+              - generic [ref=f1e4075]: 관광지
+            - generic [ref=f1e4079]:
+              - generic [ref=f1e4080]:
+                - heading "상해거리" [level=3] [ref=f1e4081]
+                - paragraph [ref=f1e4082]: 부산광역시 동구 중앙대로179번길 1
+                - generic [ref=f1e4083]:
+                  - generic [ref=f1e4084]: 장애인 주차구역
+                  - generic [ref=f1e4092]: 휠체어접근 가능
+              - generic [ref=f1e4100]:
+                - generic [ref=f1e4101]: 동구
+                - button "Details" [ref=f1e4105]
+          - generic [ref=f1e4109] [cursor=pointer]:
+            - generic [ref=f1e4110]:
+              - img "이중섭문화거리" [ref=f1e4111]
+              - button [ref=f1e4112]
+              - generic [ref=f1e4116]: 관광지
+            - generic [ref=f1e4120]:
+              - generic [ref=f1e4121]:
+                - heading "이중섭문화거리" [level=3] [ref=f1e4122]
+                - paragraph [ref=f1e4123]: 부산광역시 동구 증산로 168
+                - generic [ref=f1e4124]: Not Available
+              - generic [ref=f1e4130]:
+                - generic [ref=f1e4131]: 동구
+                - button "Details" [ref=f1e4135]
+          - generic [ref=f1e4139] [cursor=pointer]:
+            - generic [ref=f1e4140]:
+              - img "복천박물관, 복천동고분군" [ref=f1e4141]
+              - button [ref=f1e4142]
+              - generic [ref=f1e4146]: 관광지
+            - generic [ref=f1e4150]:
+              - generic [ref=f1e4151]:
+                - heading "복천박물관, 복천동고분군" [level=3] [ref=f1e4152]
+                - paragraph [ref=f1e4153]: 부산광역시 동래구 복천로 63
+                - generic [ref=f1e4154]:
+                  - generic [ref=f1e4155]: 점자블록
+                  - generic [ref=f1e4163]: 장애인용 엘리베이터
+                  - generic [ref=f1e4171]: 경사로
+                  - generic [ref=f1e4179]: 장애인 주차구역
+                  - generic [ref=f1e4187]: 장애인 화장실
+                  - generic [ref=f1e4195]: 휠체어접근 가능
+                  - generic [ref=f1e4203]: 휠체어 대여
+              - generic [ref=f1e4211]:
+                - generic [ref=f1e4212]: 동래구
+                - button "Details" [ref=f1e4216]
+          - generic [ref=f1e4220] [cursor=pointer]:
+            - generic [ref=f1e4221]:
+              - img "벡스코" [ref=f1e4222]
+              - button [ref=f1e4223]
+              - generic [ref=f1e4227]: 관광지
+            - generic [ref=f1e4231]:
+              - generic [ref=f1e4232]:
+                - heading "벡스코" [level=3] [ref=f1e4233]
+                - paragraph [ref=f1e4234]: 부산광역시 해운대구 APEC로 55
+                - generic [ref=f1e4235]:
+                  - generic [ref=f1e4236]: 장애인 전용 관람석
+                  - generic [ref=f1e4244]: 점자블록
+                  - generic [ref=f1e4252]: 엘리베이터
+                  - generic [ref=f1e4260]: 장애인 주차구역
+                  - generic [ref=f1e4268]: 휠체어접근 가능
+                  - generic [ref=f1e4276]: 장애인 화장실
+              - generic [ref=f1e4284]:
+                - generic [ref=f1e4285]: 해운대구
+                - button "Details" [ref=f1e4289]
+          - generic [ref=f1e4293] [cursor=pointer]:
+            - generic [ref=f1e4294]:
+              - img "영화의 전당" [ref=f1e4295]
+              - button [ref=f1e4296]
+              - generic [ref=f1e4300]: 관광지
+            - generic [ref=f1e4304]:
+              - generic [ref=f1e4305]:
+                - heading "영화의 전당" [level=3] [ref=f1e4306]
+                - paragraph [ref=f1e4307]: 부산광역시 해운대구 수영강변대로 120
+                - generic [ref=f1e4308]:
+                  - generic [ref=f1e4309]: 장애인 전용 관람석
+                  - generic [ref=f1e4317]: 점자블록
+                  - generic [ref=f1e4325]: 엘리베이터
+                  - generic [ref=f1e4333]: 장애인 주차구역
+                  - generic [ref=f1e4341]: 휠체어접근 가능
+                  - generic [ref=f1e4349]: 장애인 화장실
+              - generic [ref=f1e4357]:
+                - generic [ref=f1e4358]: 해운대구
+                - button "Details" [ref=f1e4362]
+          - generic [ref=f1e4366] [cursor=pointer]:
+            - generic [ref=f1e4367]:
+              - img "장안사" [ref=f1e4368]
+              - button [ref=f1e4369]
+              - generic [ref=f1e4373]: 관광지
+            - generic [ref=f1e4377]:
+              - generic [ref=f1e4378]:
+                - heading "장안사" [level=3] [ref=f1e4379]
+                - paragraph [ref=f1e4380]: 부산광역시 기장군 장안읍 장안로 482
+                - generic [ref=f1e4381]:
+                  - generic [ref=f1e4382]: 장애인 화장실
+                  - generic [ref=f1e4390]: 장애인 주차구역
+                  - generic [ref=f1e4398]: 휠체어접근 가능
+                  - generic [ref=f1e4406]: 점자블록(화장실 입구)
+              - generic [ref=f1e4414]:
+                - generic [ref=f1e4415]: 기장군
+                - button "Details" [ref=f1e4419]
+          - generic [ref=f1e4423] [cursor=pointer]:
+            - generic [ref=f1e4424]:
+              - img "백양산" [ref=f1e4425]
+              - button [ref=f1e4426]
+              - generic [ref=f1e4430]: 관광지
+            - generic [ref=f1e4434]:
+              - generic [ref=f1e4435]:
+                - heading "백양산" [level=3] [ref=f1e4436]
+                - paragraph [ref=f1e4437]: 부산광역시 부산진구 당감동
+                - generic [ref=f1e4438]: Not Available
+              - generic [ref=f1e4444]:
+                - generic [ref=f1e4445]: 부산진구
+                - button "Details" [ref=f1e4449]
+          - generic [ref=f1e4453] [cursor=pointer]:
+            - generic [ref=f1e4454]:
+              - img "성지곡수원지" [ref=f1e4455]
+              - button [ref=f1e4456]
+              - generic [ref=f1e4460]: 관광지
+            - generic [ref=f1e4464]:
+              - generic [ref=f1e4465]:
+                - heading "성지곡수원지" [level=3] [ref=f1e4466]
+                - paragraph [ref=f1e4467]: 부산광역시 부산진구 새싹로 295
+                - generic [ref=f1e4468]:
+                  - generic [ref=f1e4469]: 장애인 주차구역
+                  - generic [ref=f1e4477]: 장애인 화장실
+                  - generic [ref=f1e4485]: 휠체어접근 가능
+                  - generic [ref=f1e4493]: 휠체어 무료대여
+                  - generic [ref=f1e4501]: 엘리베이터
+                  - generic [ref=f1e4509]: 안내견 동반 가능
+              - generic [ref=f1e4517]:
+                - generic [ref=f1e4518]: 부산진구
+                - button "Details" [ref=f1e4522]
+          - generic [ref=f1e4526] [cursor=pointer]:
+            - generic [ref=f1e4527]:
+              - img "장산" [ref=f1e4528]
+              - button [ref=f1e4529]
+              - generic [ref=f1e4533]: 관광지
+            - generic [ref=f1e4537]:
+              - generic [ref=f1e4538]:
+                - heading "장산" [level=3] [ref=f1e4539]
+                - paragraph [ref=f1e4540]: 부산광역시 해운대구 좌동 1390(대천공원)
+                - generic [ref=f1e4541]:
+                  - generic [ref=f1e4542]: 인근 장애인 화장실 (997m)
+                  - generic [ref=f1e4550]: 인근 장애인용 승강기 (1010m)
+                  - generic [ref=f1e4555]: 인근 장애인 주차장 (1101m)
+              - generic [ref=f1e4561]:
+                - generic [ref=f1e4562]: 해운대구
+                - button "Details" [ref=f1e4566]
+          - generic [ref=f1e4570] [cursor=pointer]:
+            - generic [ref=f1e4571]:
+              - img "석불사" [ref=f1e4572]
+              - button [ref=f1e4573]
+              - generic [ref=f1e4577]: 관광지
+            - generic [ref=f1e4581]:
+              - generic [ref=f1e4582]:
+                - heading "석불사" [level=3] [ref=f1e4583]
+                - paragraph [ref=f1e4584]: 부산광역시 북구 만덕고개길 143-79
+                - generic [ref=f1e4585]: Not Available
+              - generic [ref=f1e4591]:
+                - generic [ref=f1e4592]: 북구
+                - button "Details" [ref=f1e4596]
+          - generic [ref=f1e4600] [cursor=pointer]:
+            - generic [ref=f1e4601]:
+              - img "동래향교, 기장향교" [ref=f1e4602]
+              - button [ref=f1e4603]
+              - generic [ref=f1e4607]: 관광지
+            - generic [ref=f1e4611]:
+              - generic [ref=f1e4612]:
+                - heading "동래향교, 기장향교" [level=3] [ref=f1e4613]
+                - paragraph [ref=f1e4614]: 부산광역시 동래구 동래로 103(동래향교) 부산광역시 기장군 기장읍 차성로417번길 35(기장향교)
+                - generic [ref=f1e4615]: Not Available
+              - generic [ref=f1e4621]:
+                - generic [ref=f1e4622]: 동래구
+                - button "Details" [ref=f1e4626]
+          - generic [ref=f1e4630] [cursor=pointer]:
+            - generic [ref=f1e4631]:
+              - img "가덕도 연대봉" [ref=f1e4632]
+              - button [ref=f1e4633]
+              - generic [ref=f1e4637]: 관광지
+            - generic [ref=f1e4641]:
+              - generic [ref=f1e4642]:
+                - heading "가덕도 연대봉" [level=3] [ref=f1e4643]
+                - paragraph [ref=f1e4644]: 부산광역시 강서구 천성동
+                - generic [ref=f1e4645]: Not Available
+              - generic [ref=f1e4651]:
+                - generic [ref=f1e4652]: 강서구
+                - button "Details" [ref=f1e4656]
+          - generic [ref=f1e4660] [cursor=pointer]:
+            - generic [ref=f1e4661]:
+              - img "승학산 억새평원" [ref=f1e4662]
+              - button [ref=f1e4663]
+              - generic [ref=f1e4667]: 관광지
+            - generic [ref=f1e4671]:
+              - generic [ref=f1e4672]:
+                - heading "승학산 억새평원" [level=3] [ref=f1e4673]
+                - paragraph [ref=f1e4674]: 부산광역시 사하구 당리동 산 45-1
+                - generic [ref=f1e4675]: Not Available
+              - generic [ref=f1e4681]:
+                - generic [ref=f1e4682]: 사하구
+                - button "Details" [ref=f1e4686]
+          - generic [ref=f1e4690] [cursor=pointer]:
+            - generic [ref=f1e4691]:
+              - img "대룡마을" [ref=f1e4692]
+              - button [ref=f1e4693]
+              - generic [ref=f1e4697]: 관광지
+            - generic [ref=f1e4701]:
+              - generic [ref=f1e4702]:
+                - heading "대룡마을" [level=3] [ref=f1e4703]
+                - paragraph [ref=f1e4704]: 부산광역시 기장군 장안읍 대룡1길 17
+                - generic [ref=f1e4705]: 휠체어접근 가능
+              - generic [ref=f1e4714]:
+                - generic [ref=f1e4715]: 기장군
+                - button "Details" [ref=f1e4719]
+          - generic [ref=f1e4723] [cursor=pointer]:
+            - generic [ref=f1e4724]:
+              - img "대신공원" [ref=f1e4725]
+              - button [ref=f1e4726]
+              - generic [ref=f1e4730]: 관광지
+            - generic [ref=f1e4734]:
+              - generic [ref=f1e4735]:
+                - heading "대신공원" [level=3] [ref=f1e4736]
+                - paragraph [ref=f1e4737]: 부산광역시 서구 대신공원로 37-18
+                - generic [ref=f1e4738]: 휠체어접근 가능
+              - generic [ref=f1e4747]:
+                - generic [ref=f1e4748]: 서구
+                - button "Details" [ref=f1e4752]
+          - generic [ref=f1e4756] [cursor=pointer]:
+            - generic [ref=f1e4757]:
+              - img "화명수목원" [ref=f1e4758]
+              - button [ref=f1e4759]
+              - generic [ref=f1e4763]: 관광지
+            - generic [ref=f1e4767]:
+              - generic [ref=f1e4768]:
+                - heading "화명수목원" [level=3] [ref=f1e4769]
+                - paragraph [ref=f1e4770]: 부산광역시 북구 산성로 299
+                - generic [ref=f1e4771]:
+                  - generic [ref=f1e4772]: 휠체어접근 가능
+                  - generic [ref=f1e4780]: 장애인 주차구역
+                  - generic [ref=f1e4788]: 장애인 화장실
+                  - generic [ref=f1e4796]: 휠체어대여 가능
+              - generic [ref=f1e4804]:
+                - generic [ref=f1e4805]: 북구
+                - button "Details" [ref=f1e4809]
+          - generic [ref=f1e4813] [cursor=pointer]:
+            - generic [ref=f1e4814]:
+              - img "선암사" [ref=f1e4815]
+              - button [ref=f1e4816]
+              - generic [ref=f1e4820]: 관광지
+            - generic [ref=f1e4824]:
+              - generic [ref=f1e4825]:
+                - heading "선암사" [level=3] [ref=f1e4826]
+                - paragraph [ref=f1e4827]: 부산광역시 부산진구 백양산로 138
+                - generic [ref=f1e4828]: Not Available
+              - generic [ref=f1e4834]:
+                - generic [ref=f1e4835]: 부산진구
+                - button "Details" [ref=f1e4839]
+          - generic [ref=f1e4843] [cursor=pointer]:
+            - generic [ref=f1e4844]:
+              - img "운수사" [ref=f1e4845]
+              - button [ref=f1e4846]
+              - generic [ref=f1e4850]: 관광지
+            - generic [ref=f1e4854]:
+              - generic [ref=f1e4855]:
+                - heading "운수사" [level=3] [ref=f1e4856]
+                - paragraph [ref=f1e4857]: 부산광역시 사상구 모라로219번길 173
+                - generic [ref=f1e4858]: 장애인 화장실
+              - generic [ref=f1e4867]:
+                - generic [ref=f1e4868]: 사상구
+                - button "Details" [ref=f1e4872]
+          - generic [ref=f1e4876] [cursor=pointer]:
+            - generic [ref=f1e4877]:
+              - img "스포원파크" [ref=f1e4878]
+              - button [ref=f1e4879]
+              - generic [ref=f1e4883]: 관광지
+            - generic [ref=f1e4887]:
+              - generic [ref=f1e4888]:
+                - heading "스포원파크" [level=3] [ref=f1e4889]
+                - paragraph [ref=f1e4890]: 부산광역시 금정구 체육공원로399번길 324
+                - generic [ref=f1e4891]:
+                  - generic [ref=f1e4892]: 엘리베이터
+                  - generic [ref=f1e4900]: 장애인 주차구역
+                  - generic [ref=f1e4908]: 휠체어접근 가능
+                  - generic [ref=f1e4916]: 휠체어대여 가능
+              - generic [ref=f1e4924]:
+                - generic [ref=f1e4925]: 금정구
+                - button "Details" [ref=f1e4929]
+          - generic [ref=f1e4933] [cursor=pointer]:
+            - generic [ref=f1e4934]:
+              - img "우암동 소막마을" [ref=f1e4935]
+              - button [ref=f1e4936]
+              - generic [ref=f1e4940]: 관광지
+            - generic [ref=f1e4944]:
+              - generic [ref=f1e4945]:
+                - heading "우암동 소막마을" [level=3] [ref=f1e4946]
+                - paragraph [ref=f1e4947]: 부산광역시 남구 우암번영로 19
+                - generic [ref=f1e4948]: 일부구간 휠체어접근 가능
+              - generic [ref=f1e4957]:
+                - generic [ref=f1e4958]: 남구
+                - button "Details" [ref=f1e4962]
+          - generic [ref=f1e4966] [cursor=pointer]:
+            - generic [ref=f1e4967]:
+              - img "충렬사" [ref=f1e4968]
+              - button [ref=f1e4969]
+              - generic [ref=f1e4973]: 관광지
+            - generic [ref=f1e4977]:
+              - generic [ref=f1e4978]:
+                - heading "충렬사" [level=3] [ref=f1e4979]
+                - paragraph [ref=f1e4980]: 부산광역시 동래구 충렬대로 347
+                - generic [ref=f1e4981]:
+                  - generic [ref=f1e4982]: 장애인 주차구역
+                  - generic [ref=f1e4990]: 장애인 화장실
+                  - generic [ref=f1e4998]: 휠체어접근 가능
+              - generic [ref=f1e5006]:
+                - generic [ref=f1e5007]: 동래구
+                - button "Details" [ref=f1e5011]
+          - generic [ref=f1e5015] [cursor=pointer]:
+            - generic [ref=f1e5016]:
+              - img "부산커피박물관" [ref=f1e5017]
+              - button [ref=f1e5018]
+              - generic [ref=f1e5022]: 관광지
+            - generic [ref=f1e5026]:
+              - generic [ref=f1e5027]:
+                - heading "부산커피박물관" [level=3] [ref=f1e5028]
+                - paragraph [ref=f1e5029]: 부산광역시 부산진구 동천로 70 2층 207호
+                - generic [ref=f1e5030]: Not Available
+              - generic [ref=f1e5036]:
+                - generic [ref=f1e5037]: 부산진구
+                - button "Details" [ref=f1e5041]
+          - generic [ref=f1e5045] [cursor=pointer]:
+            - generic [ref=f1e5046]:
+              - img "사상생활사박물관" [ref=f1e5047]
+              - button [ref=f1e5048]
+              - generic [ref=f1e5052]: 관광지
+            - generic [ref=f1e5056]:
+              - generic [ref=f1e5057]:
+                - heading "사상생활사박물관" [level=3] [ref=f1e5058]
+                - paragraph [ref=f1e5059]: 부산광역시 사상구 낙동대로1258번길 36
+                - generic [ref=f1e5060]:
+                  - generic [ref=f1e5061]: 점자안내판(입구)
+                  - generic [ref=f1e5069]: 엘리베이터
+              - generic [ref=f1e5077]:
+                - generic [ref=f1e5078]: 사상구
+                - button "Details" [ref=f1e5082]
+          - generic [ref=f1e5086] [cursor=pointer]:
+            - generic [ref=f1e5087]:
+              - img "사직야구장" [ref=f1e5088]
+              - button [ref=f1e5089]
+              - generic [ref=f1e5093]: 관광지
+            - generic [ref=f1e5097]:
+              - generic [ref=f1e5098]:
+                - heading "사직야구장" [level=3] [ref=f1e5099]
+                - paragraph [ref=f1e5100]: 부산광역시 동래구 사직로 45
+                - generic [ref=f1e5101]:
+                  - generic [ref=f1e5102]: 장애인 좌석
+                  - generic [ref=f1e5110]: 장애인 화장실
+              - generic [ref=f1e5118]:
+                - generic [ref=f1e5119]: 동래구
+                - button "Details" [ref=f1e5123]
+          - generic [ref=f1e5127] [cursor=pointer]:
+            - generic [ref=f1e5128]:
+              - img "부산타워" [ref=f1e5129]
+              - button [ref=f1e5130]
+              - generic [ref=f1e5134]: 관광지
+            - generic [ref=f1e5138]:
+              - generic [ref=f1e5139]:
+                - heading "부산타워" [level=3] [ref=f1e5140]
+                - paragraph [ref=f1e5141]: 부산광역시 중구 용두산길 37-30
+                - generic [ref=f1e5142]: Not Available
+              - generic [ref=f1e5148]:
+                - generic [ref=f1e5149]: 중구
+                - button "Details" [ref=f1e5153]
+          - generic [ref=f1e5157] [cursor=pointer]:
+            - generic [ref=f1e5158]:
+              - img "신평소공원" [ref=f1e5159]
+              - button [ref=f1e5160]
+              - generic [ref=f1e5164]: 관광지
+            - generic [ref=f1e5168]:
+              - generic [ref=f1e5169]:
+                - heading "신평소공원" [level=3] [ref=f1e5170]
+                - paragraph [ref=f1e5171]: 부산광역시 기장군 일광면 신평리 11-1
+                - generic [ref=f1e5172]:
+                  - generic [ref=f1e5173]: 휠체어 접근 가능
+                  - generic [ref=f1e5181]: 장애인 화장실
+                  - generic [ref=f1e5189]: 점자블록(화장실 입구)
+              - generic [ref=f1e5197]:
+                - generic [ref=f1e5198]: 기장군
+                - button "Details" [ref=f1e5202]
+          - generic [ref=f1e5206] [cursor=pointer]:
+            - generic [ref=f1e5207]:
+              - img "기장 도예 관광 힐링촌 테마숲" [ref=f1e5208]
+              - button [ref=f1e5209]
+              - generic [ref=f1e5213]: 관광지
+            - generic [ref=f1e5217]:
+              - generic [ref=f1e5218]:
+                - heading "기장 도예 관광 힐링촌 테마숲" [level=3] [ref=f1e5219]
+                - paragraph [ref=f1e5220]: 부산광역시 기장군 장안읍 기룡리 산126
+                - generic [ref=f1e5221]: Not Available
+              - generic [ref=f1e5227]:
+                - generic [ref=f1e5228]: 기장군
+                - button "Details" [ref=f1e5232]
+          - generic [ref=f1e5236] [cursor=pointer]:
+            - generic [ref=f1e5237]:
+              - img "부산신발이야기" [ref=f1e5238]
+              - button [ref=f1e5239]
+              - generic [ref=f1e5243]: 관광지
+            - generic [ref=f1e5247]:
+              - generic [ref=f1e5248]:
+                - heading "부산신발이야기" [level=3] [ref=f1e5249]
+                - paragraph [ref=f1e5250]: 부산광역시 부산진구 백양대로 227(한국신발관) 부산광역시 동구 범곡북로 22-12(누나의길)
+                - generic [ref=f1e5251]: Not Available
+              - generic [ref=f1e5257]:
+                - generic [ref=f1e5258]: 동구
+                - button "Details" [ref=f1e5262]
+          - generic [ref=f1e5266] [cursor=pointer]:
+            - generic [ref=f1e5267]:
+              - img "오션블루 가덕휴게소" [ref=f1e5268]
+              - button [ref=f1e5269]
+              - generic [ref=f1e5273]: 관광지
+            - generic [ref=f1e5277]:
+              - generic [ref=f1e5278]:
+                - heading "오션블루 가덕휴게소" [level=3] [ref=f1e5279]
+                - paragraph [ref=f1e5280]: 부산광역시 강서구 거가대로 2571
+                - generic [ref=f1e5281]:
+                  - generic [ref=f1e5282]: 장애인전용주차장
+                  - generic [ref=f1e5290]: 장애인화장실
+                  - generic [ref=f1e5298]: 장애인물품보관소
+                  - generic [ref=f1e5306]: 경사로 미끄럼방지시설
+                  - generic [ref=f1e5314]: 점자블록
+              - generic [ref=f1e5322]:
+                - generic [ref=f1e5323]: 강서구
+                - button "Details" [ref=f1e5327]
+          - generic [ref=f1e5331] [cursor=pointer]:
+            - generic [ref=f1e5332]:
+              - img "송도용궁구름다리" [ref=f1e5333]
+              - button [ref=f1e5334]
+              - generic [ref=f1e5338]: 관광지
+            - generic [ref=f1e5342]:
+              - generic [ref=f1e5343]:
+                - heading "송도용궁구름다리" [level=3] [ref=f1e5344]
+                - paragraph [ref=f1e5345]: 부산광역시 서구 암남동 620-53
+                - generic [ref=f1e5346]: Not Available
+              - generic [ref=f1e5352]:
+                - generic [ref=f1e5353]: 서구
+                - button "Details" [ref=f1e5357]
+          - generic [ref=f1e5361] [cursor=pointer]:
+            - generic [ref=f1e5362]:
+              - img "정승빈작가-우암동 소막마을" [ref=f1e5363]
+              - button [ref=f1e5364]
+              - generic [ref=f1e5368]: 관광지
+            - generic [ref=f1e5372]:
+              - generic [ref=f1e5373]:
+                - heading "정승빈작가-우암동 소막마을" [level=3] [ref=f1e5374]
+                - paragraph [ref=f1e5375]: 부산광역시 남구 우암번영로 40-1
+                - generic [ref=f1e5376]: Not Available
+              - generic [ref=f1e5382]:
+                - generic [ref=f1e5383]: 남구
+                - button "Details" [ref=f1e5387]
+          - generic [ref=f1e5391] [cursor=pointer]:
+            - generic [ref=f1e5392]:
+              - img "부산치유의 숲" [ref=f1e5393]
+              - button [ref=f1e5394]
+              - generic [ref=f1e5398]: 관광지
+            - generic [ref=f1e5402]:
+              - generic [ref=f1e5403]:
+                - heading "부산치유의 숲" [level=3] [ref=f1e5404]
+                - paragraph [ref=f1e5405]: 부산광역시 기장군 철마면 철마천로 101
+                - generic [ref=f1e5406]: Not Available
+              - generic [ref=f1e5412]:
+                - generic [ref=f1e5413]: 기장군
+                - button "Details" [ref=f1e5417]
+          - generic [ref=f1e5421] [cursor=pointer]:
+            - generic [ref=f1e5422]:
+              - img "구덕문화공원" [ref=f1e5423]
+              - button [ref=f1e5424]
+              - generic [ref=f1e5428]: 관광지
+            - generic [ref=f1e5432]:
+              - generic [ref=f1e5433]:
+                - heading "구덕문화공원" [level=3] [ref=f1e5434]
+                - paragraph [ref=f1e5435]: 부산광역시 서구 꽃마을로163번길 73
+                - generic [ref=f1e5436]: Not Available
+              - generic [ref=f1e5442]:
+                - generic [ref=f1e5443]: 서구
+                - button "Details" [ref=f1e5447]
+          - generic [ref=f1e5451] [cursor=pointer]:
+            - generic [ref=f1e5452]:
+              - img "정승빈작가-아미동비석마을" [ref=f1e5453]
+              - button [ref=f1e5454]
+              - generic [ref=f1e5458]: 관광지
+            - generic [ref=f1e5462]:
+              - generic [ref=f1e5463]:
+                - heading "정승빈작가-아미동비석마을" [level=3] [ref=f1e5464]
+                - paragraph [ref=f1e5465]: 부산광역시 서구 아미로49
+                - generic [ref=f1e5466]: Not Available
+              - generic [ref=f1e5472]:
+                - generic [ref=f1e5473]: 서구
+                - button "Details" [ref=f1e5477]
+          - generic [ref=f1e5481] [cursor=pointer]:
+            - generic [ref=f1e5482]:
+              - img "힐링하기 좋은 부산 어촌마을" [ref=f1e5483]
+              - button [ref=f1e5484]
+              - generic [ref=f1e5488]: 관광지
+            - generic [ref=f1e5492]:
+              - generic [ref=f1e5493]:
+                - heading "힐링하기 좋은 부산 어촌마을" [level=3] [ref=f1e5494]
+                - paragraph [ref=f1e5495]: 대항어촌마을 부산광역시 강서구 가덕해안로1207번길 9-2 정거마을 부산광역시 강서구 눌차동
+                - generic [ref=f1e5496]: Not Available
+              - generic [ref=f1e5502]:
+                - generic [ref=f1e5503]: 강서구
+                - button "Details" [ref=f1e5507]
+          - generic [ref=f1e5511] [cursor=pointer]:
+            - generic [ref=f1e5512]:
+              - img "턴투워드부산" [ref=f1e5513]
+              - button [ref=f1e5514]
+              - generic [ref=f1e5518]: 관광지
+            - generic [ref=f1e5522]:
+              - generic [ref=f1e5523]:
+                - heading "턴투워드부산" [level=3] [ref=f1e5524]
+                - paragraph [ref=f1e5525]: 유엔기념공원 부산광역시 남구 유엔평화로 93 유엔평화기념관 부산광역시 남구 홍곡로320번길 106
+                - generic [ref=f1e5526]:
+                  - generic [ref=f1e5527]: 유엔기념공원 장애인 주차장
+                  - generic [ref=f1e5535]: 장애인 화장실
+                  - generic [ref=f1e5543]: 휠체어 대여
+                  - generic [ref=f1e5551]: 휠체어 접근 가능 유엔평화기념관 점자블록
+                  - generic [ref=f1e5559]: 장애인전용 엘리베이터
+                  - generic [ref=f1e5567]: 장애인 주차장
+                  - generic [ref=f1e5575]: 장애인 화장실
+                  - generic [ref=f1e5583]: 휠체어 무료 대여
+                  - generic [ref=f1e5591]: 휠체어 접근 가능
+              - generic [ref=f1e5599]:
+                - generic [ref=f1e5600]: 남구
+                - button "Details" [ref=f1e5604]
+          - generic [ref=f1e5608] [cursor=pointer]:
+            - generic [ref=f1e5609]:
+              - img "기장 달음산 자연휴양림" [ref=f1e5610]
+              - button [ref=f1e5611]
+              - generic [ref=f1e5615]: 관광지
+            - generic [ref=f1e5619]:
+              - generic [ref=f1e5620]:
+                - heading "기장 달음산 자연휴양림" [level=3] [ref=f1e5621]
+                - paragraph [ref=f1e5622]: 부산광역시 기장군 일광면 화용길 299-106
+                - generic [ref=f1e5623]: Not Available
+              - generic [ref=f1e5629]:
+                - generic [ref=f1e5630]: 기장군
+                - button "Details" [ref=f1e5634]
+          - generic [ref=f1e5638] [cursor=pointer]:
+            - generic [ref=f1e5639]:
+              - img "부산도서관" [ref=f1e5640]
+              - button [ref=f1e5641]
+              - generic [ref=f1e5645]: 관광지
+            - generic [ref=f1e5649]:
+              - generic [ref=f1e5650]:
+                - heading "부산도서관" [level=3] [ref=f1e5651]
+                - paragraph [ref=f1e5652]: 부산광역시 사상구 사상로310번길 33
+                - generic [ref=f1e5653]:
+                  - generic [ref=f1e5654]: 장애인 화장실
+                  - generic [ref=f1e5662]: 엘리베이터
+                  - generic [ref=f1e5670]: 장애인 주차구역
+                  - generic [ref=f1e5678]: 점자블록
+                  - generic [ref=f1e5686]: 경사로
+                  - generic [ref=f1e5694]: 휠체어접근 가능
+                  - generic [ref=f1e5702]: 장애인 대상 도서 비치
+                  - generic [ref=f1e5710]: 독서보조기기 대여 가능
+              - generic [ref=f1e5718]:
+                - generic [ref=f1e5719]: 사상구
+                - button "Details" [ref=f1e5723]
+          - generic [ref=f1e5727] [cursor=pointer]:
+            - generic [ref=f1e5728]:
+              - img "해운대수목원" [ref=f1e5729]
+              - button [ref=f1e5730]
+              - generic [ref=f1e5734]: 관광지
+            - generic [ref=f1e5738]:
+              - generic [ref=f1e5739]:
+                - heading "해운대수목원" [level=3] [ref=f1e5740]
+                - paragraph [ref=f1e5741]: 부산광역시 해운대구 석대동 77
+                - generic [ref=f1e5742]:
+                  - generic [ref=f1e5743]: 안내센터
+                  - generic [ref=f1e5751]: 장애인주차장
+                  - generic [ref=f1e5759]: 장애인화장실
+                  - generic [ref=f1e5767]: 휠체어접근가능
+                  - generic [ref=f1e5775]: 점자블록
+                  - generic [ref=f1e5783]: 보조견동반가능
+              - generic [ref=f1e5791]:
+                - generic [ref=f1e5792]: 해운대구
+                - button "Details" [ref=f1e5796]
+          - generic [ref=f1e5800] [cursor=pointer]:
+            - generic [ref=f1e5801]:
+              - img "영도 봉산마을" [ref=f1e5802]
+              - button [ref=f1e5803]
+              - generic [ref=f1e5807]: 관광지
+            - generic [ref=f1e5811]:
+              - generic [ref=f1e5812]:
+                - heading "영도 봉산마을" [level=3] [ref=f1e5813]
+                - paragraph [ref=f1e5814]: 영도구 오동꽃길 32 베리베리굿봉산센터
+                - generic [ref=f1e5815]: Not Available
+              - generic [ref=f1e5821]:
+                - generic [ref=f1e5822]: 영도구
+                - button "Details" [ref=f1e5826]
+          - generic [ref=f1e5830] [cursor=pointer]:
+            - generic [ref=f1e5831]:
+              - img "KT&G상상마당 부산" [ref=f1e5832]
+              - button [ref=f1e5833]
+              - generic [ref=f1e5837]: 관광지
+            - generic [ref=f1e5841]:
+              - generic [ref=f1e5842]:
+                - heading "KT&G상상마당 부산" [level=3] [ref=f1e5843]
+                - paragraph [ref=f1e5844]: 부산광역시 부산진구 서면로 39
+                - generic [ref=f1e5845]: Not Available
+              - generic [ref=f1e5851]:
+                - generic [ref=f1e5852]: 부산진구
+                - button "Details" [ref=f1e5856]
+          - generic [ref=f1e5860] [cursor=pointer]:
+            - generic [ref=f1e5861]:
+              - img "광안종합시장" [ref=f1e5862]
+              - button [ref=f1e5863]
+              - generic [ref=f1e5867]: 관광지
+            - generic [ref=f1e5871]:
+              - generic [ref=f1e5872]:
+                - heading "광안종합시장" [level=3] [ref=f1e5873]
+                - paragraph [ref=f1e5874]: 부산광역시 수영구 무학로49번길 71
+                - generic [ref=f1e5875]:
+                  - generic [ref=f1e5876]: 인근 장애인 화장실 (974m)
+                  - generic [ref=f1e5884]: 인근 장애인용 승강기 (1105m)
+                  - generic [ref=f1e5889]: 인근 휠체어 충전소 (1111m)
+              - generic [ref=f1e5893]:
+                - generic [ref=f1e5894]: 수영구
+                - button "Details" [ref=f1e5898]
+          - generic [ref=f1e5902] [cursor=pointer]:
+            - generic [ref=f1e5903]:
+              - img "롯데월드 어드벤처 부산" [ref=f1e5904]
+              - button [ref=f1e5905]
+              - generic [ref=f1e5909]: 관광지
+            - generic [ref=f1e5913]:
+              - generic [ref=f1e5914]:
+                - heading "롯데월드 어드벤처 부산" [level=3] [ref=f1e5915]
+                - paragraph [ref=f1e5916]: 부산광역시 기장군 기장읍 동부산관광로 42
+                - generic [ref=f1e5917]:
+                  - generic [ref=f1e5918]: 휠체어접근 가능
+                  - generic [ref=f1e5926]: 휠체어 대여
+                  - generic [ref=f1e5934]: 장애인화장실
+                  - generic [ref=f1e5942]: 유모차 대여 가능
+                  - generic [ref=f1e5950]: 수유실
+                  - generic [ref=f1e5958]: 물품보관함
+              - generic [ref=f1e5966]:
+                - generic [ref=f1e5967]: 기장군
+                - button "Details" [ref=f1e5971]
+          - generic [ref=f1e5975] [cursor=pointer]:
+            - generic [ref=f1e5976]:
+              - img "현대 모터스튜디오 부산" [ref=f1e5977]
+              - button [ref=f1e5978]
+              - generic [ref=f1e5982]: 관광지
+            - generic [ref=f1e5986]:
+              - generic [ref=f1e5987]:
+                - heading "현대 모터스튜디오 부산" [level=3] [ref=f1e5988]
+                - paragraph [ref=f1e5989]: 부산광역시 수영구 구락로123번길 20
+                - generic [ref=f1e5990]:
+                  - generic [ref=f1e5991]: 장애인 주차구역
+                  - generic [ref=f1e5999]: 휠체어 접근 가능
+                  - generic [ref=f1e6007]: 엘리베이터
+              - generic [ref=f1e6015]:
+                - generic [ref=f1e6016]: 수영구
+                - button "Details" [ref=f1e6020]
+          - generic [ref=f1e6024] [cursor=pointer]:
+            - generic [ref=f1e6025]:
+              - img "힙함 가득한 전포공구길" [ref=f1e6026]
+              - button [ref=f1e6027]
+              - generic [ref=f1e6031]: 관광지
+            - generic [ref=f1e6035]:
+              - generic [ref=f1e6036]:
+                - heading "힙함 가득한 전포공구길" [level=3] [ref=f1e6037]
+                - paragraph [ref=f1e6038]: 부산광역시 부산진구 서전로37번길 20
+                - generic [ref=f1e6039]: Not Available
+              - generic [ref=f1e6045]:
+                - generic [ref=f1e6046]: 부산진구
+                - button "Details" [ref=f1e6050]

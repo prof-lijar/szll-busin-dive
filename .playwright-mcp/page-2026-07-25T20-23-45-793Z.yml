@@ -1,0 +1,219 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - heading "외출완성지수 · 해운대구" [level=1] [ref=f3e6]
+      - paragraph [ref=f3e7]: 교통약자 이동수요 × 무장애 인프라 — 접근성 사각지대 대시보드
+    - generic [ref=f3e8]:
+      - button "행정동" [ref=f3e9] [cursor=pointer]
+      - button "격자" [ref=f3e10] [cursor=pointer]
+    - generic [ref=f3e11]:
+      - generic [ref=f3e12] [cursor=pointer]:
+        - checkbox "갭 지수" [checked] [ref=f3e13]
+        - text: 갭 지수
+      - generic [ref=f3e14]: "|"
+      - generic [ref=f3e15] [cursor=pointer]:
+        - checkbox "취소율" [ref=f3e16]
+        - text: 취소율
+    - button "충전 사각지대" [ref=f3e17] [cursor=pointer]
+  - generic [ref=f3e20]:
+    - navigation [ref=f3e21]:
+      - button [ref=f3e22] [cursor=pointer]:
+        - generic [ref=f3e26]: 사각지대지도
+      - button [ref=f3e28] [cursor=pointer]:
+        - generic [ref=f3e35]: 숨은수요
+    - main [ref=f3e37]:
+      - generic [ref=f3e38]:
+        - generic [ref=f3e39]:
+          - generic:
+            - generic [ref=f3e41]:
+              - button "Zoom in" [ref=f3e42] [cursor=pointer]: +
+              - button "Zoom out" [ref=f3e43] [cursor=pointer]: −
+            - generic [ref=f3e44]:
+              - link "Leaflet" [ref=f3e45] [cursor=pointer]:
+                - /url: https://leafletjs.com
+              - text: "| ©"
+              - link "OpenStreetMap" [ref=f3e50] [cursor=pointer]:
+                - /url: https://www.openstreetmap.org/copyright
+        - generic [ref=f3e51]:
+          - button "관광지 213" [ref=f3e52] [cursor=pointer]:
+            - text: 관광지
+            - generic [ref=f3e54]: "213"
+          - button "장애인 화장실 310" [ref=f3e55] [cursor=pointer]:
+            - text: 장애인 화장실
+            - generic [ref=f3e57]: "310"
+          - button "장애인 주차장 348" [ref=f3e58] [cursor=pointer]:
+            - text: 장애인 주차장
+            - generic [ref=f3e60]: "348"
+          - button "휠체어 충전소 16" [ref=f3e61] [cursor=pointer]:
+            - text: 휠체어 충전소
+            - generic [ref=f3e63]: "16"
+          - button "장애인용 승강기 584" [ref=f3e64] [cursor=pointer]:
+            - text: 장애인용 승강기
+            - generic [ref=f3e66]: "584"
+          - button "무장애가게 321" [ref=f3e67] [cursor=pointer]:
+            - text: 무장애가게
+            - generic [ref=f3e69]: "321"
+        - generic [ref=f3e70]:
+          - generic [ref=f3e71]: 외출완성지수(갭)
+          - generic [ref=f3e78]:
+            - generic [ref=f3e79]: 낮음
+            - generic [ref=f3e80]: 높음(사각지대)
+    - complementary [ref=f3e81]:
+      - navigation [ref=f3e82]:
+        - button "상세" [ref=f3e83] [cursor=pointer]
+        - button "랭킹" [ref=f3e84] [cursor=pointer]
+        - button "조사 우선순위" [ref=f3e85] [cursor=pointer]
+        - button "매트릭스" [ref=f3e86] [cursor=pointer]
+      - table [ref=f3e89]:
+        - rowgroup [ref=f3e90]:
+          - row [ref=f3e91]:
+            - columnheader "순위" [ref=f3e92]
+            - columnheader "행정동" [ref=f3e93]
+            - columnheader "수요" [ref=f3e94]
+            - columnheader "시설" [ref=f3e95]
+            - columnheader "수요/시설" [ref=f3e96]
+            - columnheader "우선 부족" [ref=f3e97]
+        - rowgroup [ref=f3e98]:
+          - row [ref=f3e99] [cursor=pointer]:
+            - cell "1" [ref=f3e100]
+            - cell "좌4동" [ref=f3e102]
+            - cell "7,358" [ref=f3e103]
+            - cell "26" [ref=f3e104]
+            - cell "283" [ref=f3e105]
+            - cell "장애인 주차장 · 장애인용 승강기" [ref=f3e106]
+          - row [ref=f3e107] [cursor=pointer]:
+            - cell "2" [ref=f3e108]
+            - cell "반송2동" [ref=f3e110]
+            - cell "3,103" [ref=f3e111]
+            - cell "38" [ref=f3e112]
+            - cell "81.7" [ref=f3e113]
+            - cell "무장애가게 · 장애인 주차장" [ref=f3e114]
+          - row [ref=f3e115] [cursor=pointer]:
+            - cell "3" [ref=f3e116]
+            - cell "반여4동" [ref=f3e118]
+            - cell "1,119" [ref=f3e119]
+            - cell "27" [ref=f3e120]
+            - cell "41.4" [ref=f3e121]
+            - cell "무장애가게 · 장애인용 승강기" [ref=f3e122]
+          - row [ref=f3e123] [cursor=pointer]:
+            - cell "4" [ref=f3e124]
+            - cell "반여3동" [ref=f3e126]
+            - cell "210" [ref=f3e127]
+            - cell "13" [ref=f3e128]
+            - cell "16.2" [ref=f3e129]
+            - cell "장애인용 승강기 · 무장애가게" [ref=f3e130]
+          - row [ref=f3e131] [cursor=pointer]:
+            - cell "5" [ref=f3e132]
+            - cell "반여2동" [ref=f3e134]
+            - cell "561" [ref=f3e135]
+            - cell "16" [ref=f3e136]
+            - cell "35.1" [ref=f3e137]
+            - cell "장애인 화장실 · 장애인용 승강기" [ref=f3e138]
+          - row [ref=f3e139] [cursor=pointer]:
+            - cell "6" [ref=f3e140]
+            - cell "좌1동" [ref=f3e142]
+            - cell "1,564" [ref=f3e143]
+            - cell "52" [ref=f3e144]
+            - cell "30.1" [ref=f3e145]
+            - cell "장애인 화장실 · 장애인 주차장" [ref=f3e146]
+          - row [ref=f3e147] [cursor=pointer]:
+            - cell "7" [ref=f3e148]
+            - cell "재송2동" [ref=f3e150]
+            - cell "1,461" [ref=f3e151]
+            - cell "45" [ref=f3e152]
+            - cell "32.5" [ref=f3e153]
+            - cell "장애인 화장실 · 무장애가게" [ref=f3e154]
+          - row [ref=f3e155] [cursor=pointer]:
+            - cell "8" [ref=f3e156]
+            - cell "좌3동" [ref=f3e158]
+            - cell "1,340" [ref=f3e159]
+            - cell "28" [ref=f3e160]
+            - cell "47.9" [ref=f3e161]
+            - cell "장애인용 승강기 · 무장애가게" [ref=f3e162]
+          - row [ref=f3e163] [cursor=pointer]:
+            - cell "9" [ref=f3e164]
+            - cell "우3동" [ref=f3e166]
+            - cell "1,713" [ref=f3e167]
+            - cell "44" [ref=f3e168]
+            - cell "38.9" [ref=f3e169]
+            - cell "장애인 주차장 · 장애인 화장실" [ref=f3e170]
+          - row [ref=f3e171] [cursor=pointer]:
+            - cell "10" [ref=f3e172]
+            - cell "좌2동" [ref=f3e174]
+            - cell "1,388" [ref=f3e175]
+            - cell "56" [ref=f3e176]
+            - cell "24.8" [ref=f3e177]
+            - cell "휠체어 충전소 · 장애인 화장실" [ref=f3e178]
+          - row [ref=f3e179] [cursor=pointer]:
+            - cell "11" [ref=f3e180]
+            - cell "우1동" [ref=f3e182]
+            - cell "4,094" [ref=f3e183]
+            - cell "132" [ref=f3e184]
+            - cell "31" [ref=f3e185]
+            - cell "휠체어 충전소 · 장애인 화장실" [ref=f3e186]
+          - row [ref=f3e187] [cursor=pointer]:
+            - cell "12" [ref=f3e188]
+            - cell "반송1동" [ref=f3e190]
+            - cell "1,368" [ref=f3e191]
+            - cell "59" [ref=f3e192]
+            - cell "23.2" [ref=f3e193]
+            - cell "무장애가게 · 장애인용 승강기" [ref=f3e194]
+          - row [ref=f3e195] [cursor=pointer]:
+            - cell "13" [ref=f3e196]
+            - cell "반여1동" [ref=f3e198]
+            - cell "2,824" [ref=f3e199]
+            - cell "94" [ref=f3e200]
+            - cell "30" [ref=f3e201]
+            - cell "무장애가게 · 휠체어 충전소" [ref=f3e202]
+          - row [ref=f3e203] [cursor=pointer]:
+            - cell "14" [ref=f3e204]
+            - cell "중1동" [ref=f3e206]
+            - cell "5,482" [ref=f3e207]
+            - cell "166" [ref=f3e208]
+            - cell "33" [ref=f3e209]
+            - cell "휠체어 충전소 · 장애인 화장실" [ref=f3e210]
+          - row [ref=f3e211] [cursor=pointer]:
+            - cell "15" [ref=f3e212]
+            - cell "송정동" [ref=f3e214]
+            - cell "1,264" [ref=f3e215]
+            - cell "83" [ref=f3e216]
+            - cell "15.2" [ref=f3e217]
+            - cell "휠체어 충전소 · 장애인 화장실" [ref=f3e218]
+          - row [ref=f3e219] [cursor=pointer]:
+            - cell "16" [ref=f3e220]
+            - cell "중2동" [ref=f3e222]
+            - cell "918" [ref=f3e223]
+            - cell "55" [ref=f3e224]
+            - cell "16.7" [ref=f3e225]
+            - cell "휠체어 충전소 · 장애인 주차장" [ref=f3e226]
+          - row [ref=f3e227] [cursor=pointer]:
+            - cell "17" [ref=f3e228]
+            - cell "재송1동" [ref=f3e230]
+            - cell "3,086" [ref=f3e231]
+            - cell "131" [ref=f3e232]
+            - cell "23.6" [ref=f3e233]
+            - cell "휠체어 충전소 · 장애인 화장실" [ref=f3e234]
+          - row [ref=f3e235] [cursor=pointer]:
+            - cell "18" [ref=f3e236]
+            - cell "우2동" [ref=f3e238]
+            - cell "5,038" [ref=f3e239]
+            - cell "193" [ref=f3e240]
+            - cell "26.1" [ref=f3e241]
+            - cell "장애인 주차장 · 무장애가게" [ref=f3e242]
+  - generic [ref=f3e243]:
+    - generic [ref=f3e244]:
+      - generic [ref=f3e245]: 두리발 이동수요 (13개월)
+      - generic [ref=f3e246]: 43,891건
+      - generic [ref=f3e247]: 취소 포함 — 취소도 수요다
+    - generic [ref=f3e248]:
+      - generic [ref=f3e249]: 휠체어 이용 비율
+      - generic [ref=f3e250]: 66%
+      - generic [ref=f3e251]: 수동+전동 휠체어 탑승
+    - generic [ref=f3e252]:
+      - generic [ref=f3e253]: 무장애가게 정보 커버리지
+      - generic [ref=f3e254]: 6.2%
+      - generic [ref=f3e255]: 음식점 정보 공백 93.8%
+    - generic [ref=f3e256]:
+      - generic [ref=f3e257]: 휠체어 충전소
+      - generic [ref=f3e258]: 16곳
+      - generic [ref=f3e259]: 해운대구 전체 — 8개 동은 0곳

@@ -1,0 +1,152 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - banner [ref=f2e4]:
+      - generic [ref=f2e5]:
+        - heading "외출완성지수 · 해운대구" [level=1] [ref=f2e6]
+        - paragraph [ref=f2e7]: 등록장애인·고령인구 × 이동수요 — 발현되지 못한 숨은 수요
+    - generic [ref=f2e20]:
+      - navigation [ref=f2e21]:
+        - button [ref=f2e22] [cursor=pointer]:
+          - generic [ref=f2e26]: 사각지대지도
+        - button [ref=f2e28] [cursor=pointer]:
+          - generic [ref=f2e35]: 숨은수요
+      - main [ref=f2e351]:
+        - generic [ref=f2e352]:
+          - generic [ref=f2e353]:
+            - generic:
+              - generic [ref=f2e355]:
+                - button "Zoom in" [ref=f2e356] [cursor=pointer]: +
+                - button "Zoom out" [ref=f2e357] [cursor=pointer]: −
+              - generic [ref=f2e358]:
+                - link "Leaflet" [ref=f2e359] [cursor=pointer]:
+                  - /url: https://leafletjs.com
+                - text: "| ©"
+                - link "OpenStreetMap" [ref=f2e364] [cursor=pointer]:
+                  - /url: https://www.openstreetmap.org/copyright
+          - generic [ref=f2e365]:
+            - generic [ref=f2e366]: 숨은수요지수 (장애·고령 인구 대비 미발현 수요)
+            - generic [ref=f2e373]:
+              - generic [ref=f2e374]: 발현됨
+              - generic [ref=f2e375]: 숨어 있음
+          - generic [ref=f2e376]: ⓘ 이동수요는 목적지 기준 — 1인당 발현율은 근사치입니다
+      - complementary [ref=f2e377]:
+        - generic [ref=f2e378]:
+          - generic [ref=f2e379]:
+            - heading "데이터에 없는 사람들을 찾습니다" [level=2] [ref=f2e380]
+            - paragraph [ref=f2e381]: 두리발 데이터는 이미 이동하는 사람만 보여줍니다. 장애인 66.8%는 외출 자체를 포기합니다 — 등록장애인·고령인구 대비 이동이 적은 동네가 진짜 사각지대입니다.
+          - generic [ref=f2e382]:
+            - generic [ref=f2e383]:
+              - generic [ref=f2e384]: 반송2동
+              - generic [ref=f2e385]: 숨은수요 1위
+            - paragraph [ref=f2e386]: 반송2동은(는) 등록장애인 2,591명(인구 1천명당 130.8명), 65세 이상 41%지만 장애인 1인당 휠체어 이동은 연 0.86건 — 숨은수요 1위. 수요가 낮은 게 아니라 발현되지 못하고 있습니다.
+            - generic [ref=f2e387]:
+              - generic [ref=f2e388]:
+                - generic [ref=f2e389]: 등록장애인
+                - generic [ref=f2e390]: 2,591
+                - generic [ref=f2e391]: 심한장애 1,132
+              - generic [ref=f2e392]:
+                - generic [ref=f2e393]: 1천명당
+                - generic [ref=f2e394]: "130.8"
+                - generic [ref=f2e395]: 65+ 41%
+              - generic [ref=f2e396]:
+                - generic [ref=f2e397]: 1인당 이동
+                - generic [ref=f2e398]: 0.86건
+                - generic [ref=f2e399]: 연간 휠체어
+          - generic [ref=f2e400]:
+            - heading "장애인 밀도 vs 수요 발현율" [level=3] [ref=f2e401]
+            - paragraph [ref=f2e402]: 좌상단 = 장애인은 많은데 이동은 적은 곳 — 숨은 수요
+            - application [ref=f2e406]:
+              - generic [ref=f2e467]:
+                - generic [ref=f2e468]:
+                  - generic [ref=f2e469]: "0"
+                  - generic [ref=f2e471]: "3"
+                  - generic [ref=f2e473]: "6"
+                  - generic [ref=f2e475]: "9"
+                  - generic [ref=f2e477]: "12"
+                - generic [ref=f2e479]: 장애인 1인당 이동(건/년)
+                - generic [ref=f2e480]:
+                  - generic [ref=f2e481]: "0"
+                  - generic [ref=f2e483]: "35"
+                  - generic [ref=f2e485]: "70"
+                  - generic [ref=f2e487]: "105"
+                  - generic [ref=f2e489]: "140"
+                - generic [ref=f2e491]:
+                  - generic [ref=f2e492]: 좌4동
+                  - generic [ref=f2e493]: 반송2동
+                  - generic [ref=f2e494]: 반여4동
+                  - generic [ref=f2e495]: 반여3동
+                  - generic [ref=f2e496]: 반여2동
+                  - generic [ref=f2e497]: 좌1동
+                  - generic [ref=f2e498]: 재송2동
+                  - generic [ref=f2e499]: 좌3동
+                  - generic [ref=f2e500]: 우3동
+                  - generic [ref=f2e501]: 좌2동
+                  - generic [ref=f2e502]: 우1동
+                  - generic [ref=f2e503]: 반송1동
+                  - generic [ref=f2e504]: 반여1동
+                  - generic [ref=f2e505]: 중1동
+                  - generic [ref=f2e506]: 송정동
+                  - generic [ref=f2e507]: 중2동
+                  - generic [ref=f2e508]: 재송1동
+                  - generic [ref=f2e509]: 우2동
+          - generic [ref=f2e510]:
+            - heading "숨은수요 랭킹" [level=3] [ref=f2e511]
+            - generic [ref=f2e512]:
+              - button "1 반송2동 장애인 2,591명 · 이동 0.86건/인" [ref=f2e513] [cursor=pointer]:
+                - generic [ref=f2e514]: "1"
+                - generic [ref=f2e515]: 반송2동
+                - generic [ref=f2e516]: 장애인 2,591명 · 이동 0.86건/인
+              - button "2 반송1동 장애인 1,105명 · 이동 0.54건/인" [ref=f2e517] [cursor=pointer]:
+                - generic [ref=f2e518]: "2"
+                - generic [ref=f2e519]: 반송1동
+                - generic [ref=f2e520]: 장애인 1,105명 · 이동 0.54건/인
+              - button "3 반여3동 장애인 655명 · 이동 0.3건/인" [ref=f2e521] [cursor=pointer]:
+                - generic [ref=f2e522]: "3"
+                - generic [ref=f2e523]: 반여3동
+                - generic [ref=f2e524]: 장애인 655명 · 이동 0.3건/인
+              - button "4 반여2동 장애인 830명 · 이동 0.32건/인" [ref=f2e525] [cursor=pointer]:
+                - generic [ref=f2e526]: "4"
+                - generic [ref=f2e527]: 반여2동
+                - generic [ref=f2e528]: 장애인 830명 · 이동 0.32건/인
+              - button "5 송정동 장애인 721명 · 이동 1.55건/인" [ref=f2e529] [cursor=pointer]:
+                - generic [ref=f2e530]: "5"
+                - generic [ref=f2e531]: 송정동
+                - generic [ref=f2e532]: 장애인 721명 · 이동 1.55건/인
+              - button "6 재송2동 장애인 1,166명 · 이동 0.76건/인" [ref=f2e533] [cursor=pointer]:
+                - generic [ref=f2e534]: "6"
+                - generic [ref=f2e535]: 재송2동
+                - generic [ref=f2e536]: 장애인 1,166명 · 이동 0.76건/인
+              - button "7 좌3동 장애인 675명 · 이동 0.56건/인" [ref=f2e537] [cursor=pointer]:
+                - generic [ref=f2e538]: "7"
+                - generic [ref=f2e539]: 좌3동
+                - generic [ref=f2e540]: 장애인 675명 · 이동 0.56건/인
+              - button "8 반여4동 장애인 640명 · 이동 1.02건/인" [ref=f2e541] [cursor=pointer]:
+                - generic [ref=f2e542]: "8"
+                - generic [ref=f2e543]: 반여4동
+                - generic [ref=f2e544]: 장애인 640명 · 이동 1.02건/인
+              - button "9 중2동 장애인 558명 · 이동 0.53건/인" [ref=f2e545] [cursor=pointer]:
+                - generic [ref=f2e546]: "9"
+                - generic [ref=f2e547]: 중2동
+                - generic [ref=f2e548]: 장애인 558명 · 이동 0.53건/인
+              - button "10 좌2동 장애인 973명 · 이동 0.86건/인" [ref=f2e549] [cursor=pointer]:
+                - generic [ref=f2e550]: "10"
+                - generic [ref=f2e551]: 좌2동
+                - generic [ref=f2e552]: 장애인 973명 · 이동 0.86건/인
+    - generic [ref=f2e334]:
+      - generic [ref=f2e335]:
+        - generic [ref=f2e336]: 등록장애인
+        - generic [ref=f2e337]: 17,293명
+        - generic [ref=f2e338]: 해운대구 (2025.12)
+      - generic [ref=f2e339]:
+        - generic [ref=f2e340]: 심한 장애
+        - generic [ref=f2e341]: 6,467명
+        - generic [ref=f2e342]: 전체의 37%
+      - generic [ref=f2e343]:
+        - generic [ref=f2e344]: 65세 이상 장애인
+        - generic [ref=f2e345]: 59%
+        - generic [ref=f2e346]: 장애와 고령화의 중첩
+      - generic [ref=f2e347]:
+        - generic [ref=f2e348]: 65세 이상 인구
+        - generic [ref=f2e349]: 24.0%
+        - generic [ref=f2e350]: 주민 371,470명 중 (2026.03)
+  - generic [ref=f2e553]: "35"

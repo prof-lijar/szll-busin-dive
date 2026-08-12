@@ -1,0 +1,268 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]: SZLL WayBusan Accessibility
+    - navigation [ref=e11]:
+      - button "Home" [ref=e12] [cursor=pointer]
+      - button "Explore" [ref=e17] [cursor=pointer]
+      - button "AI Planner" [ref=e22] [cursor=pointer]
+      - button "Community" [ref=e26] [cursor=pointer]
+    - generic [ref=e33]:
+      - button "Saved Travel Plans" [ref=e34] [cursor=pointer]
+      - button "3" [ref=e37] [cursor=pointer]
+      - generic [ref=e42] [cursor=pointer]: JS
+  - main [ref=e43]:
+    - generic [ref=e45]:
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]: Barrier-Free Busan Travel Platform
+          - generic [ref=e54]:
+            - heading "Explore Busan Step-Free & Accessible" [level=1] [ref=e55]
+            - paragraph [ref=e56]: Discover 100% verified barrier-free beach boardwalks, wheelchair-accessible cultural spots, and step-free dining across Busan.
+          - generic [ref=e57]:
+            - generic [ref=e58]:
+              - generic [ref=e62]: Search locations
+              - textbox "Search locations" [ref=e63]:
+                - /placeholder: Search Haeundae, Gamcheon, Accessible WCs...
+            - button "Search" [ref=e64] [cursor=pointer]
+          - generic [ref=e67]:
+            - generic [ref=e68]: "Popular:"
+            - button "Gamcheon Village" [ref=e69] [cursor=pointer]
+            - button "Haeundae Beach" [ref=e73] [cursor=pointer]
+            - button "BIFF Square" [ref=e77] [cursor=pointer]
+            - button "Taejongdae Park" [ref=e81] [cursor=pointer]
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - img "Sunny Busan Coastline" [ref=e87]
+            - generic [ref=e89]:
+              - generic [ref=e90]: 📍 Busan Coastline
+              - generic [ref=e91]: ☀️ 22°C Clear
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - generic [ref=e94]: 213+
+              - generic [ref=e95]: Places
+            - generic [ref=e96]:
+              - generic [ref=e97]: 310+
+              - generic [ref=e98]: Restrooms
+            - generic [ref=e99]:
+              - generic [ref=e100]: 16+
+              - generic [ref=e101]: Chargers
+            - generic [ref=e102]:
+              - generic [ref=e103]: 348+
+              - generic [ref=e104]: Parking
+      - generic [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - generic [ref=e108]: Recommended Activities
+            - heading "Upcoming Accessible Events in Busan" [level=2] [ref=e111]
+          - generic [ref=e112]:
+            - button "Previous event" [ref=e113] [cursor=pointer]
+            - button "Next event" [ref=e116] [cursor=pointer]
+        - generic [ref=e119]:
+          - img "Haeundae Summer Barrier-Free Festival" [ref=e120]
+          - generic [ref=e122]:
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - generic [ref=e125]: 100% Barrier-Free
+                - generic [ref=e129]: Aug 15 - Aug 20, 2026
+                - generic [ref=e132]: Haeundae Beach Plaza
+              - heading "Haeundae Summer Barrier-Free Festival" [level=3] [ref=e136]
+              - paragraph [ref=e137]: Enjoy beachside live music, free beach wheelchair rentals, smooth mat access into the water, and accessible food stalls.
+            - button "Explore Event Locations" [ref=e138] [cursor=pointer]
+          - generic [ref=e142]:
+            - 'button "Show event: Haeundae Summer Barrier-Free Festival" [ref=e143] [cursor=pointer]'
+            - 'button "Show event: Busan International Film Festival Screenings" [ref=e144] [cursor=pointer]'
+            - 'button "Show event: Gwangalli Ocean Light & Drone Show" [ref=e145] [cursor=pointer]'
+      - generic [ref=e146]:
+        - generic [ref=e147]:
+          - generic [ref=e148]:
+            - generic [ref=e149]: Curated Itineraries
+            - heading "Popular Barrier-Free Routes in Busan" [level=2] [ref=e154]
+            - paragraph [ref=e155]: Pre-tested accessible walking and transit loops with zero stair bottlenecks
+          - button "Open AI Planner" [ref=e156] [cursor=pointer]
+        - generic [ref=e159]:
+          - generic [ref=e160] [cursor=pointer]:
+            - generic [ref=e161]:
+              - img "Haeundae Ocean Boardwalk Loop" [ref=e162]
+              - generic [ref=e164]: Coastal Scenic Trail
+              - generic [ref=e165]: Barrier-Free Route
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - heading "Haeundae Ocean Boardwalk Loop" [level=3] [ref=e171]
+                - generic [ref=e172]:
+                  - generic [ref=e173]: 1.5 km
+                  - generic [ref=e176]: •
+                  - generic [ref=e177]: 45 mins
+                - paragraph [ref=e181]: 100% step-free continuous wooden promenade offering panoramic ocean views and zero-incline paths.
+                - generic [ref=e182]:
+                  - generic [ref=e183]: "Key Route Stops (4):"
+                  - generic [ref=e184]:
+                    - generic [ref=e185]:
+                      - generic [ref=e186]: "1"
+                      - text: Haeundae Square
+                    - generic [ref=e187]:
+                      - generic [ref=e188]: "2"
+                      - text: Boardwalk Deck
+                    - generic [ref=e189]:
+                      - generic [ref=e190]: "3"
+                      - text: Nurimaru House
+                    - generic [ref=e191]:
+                      - generic [ref=e192]: "4"
+                      - text: Dongbaek Park
+              - button "View Full Route Itinerary" [ref=e193]
+          - generic [ref=e197] [cursor=pointer]:
+            - generic [ref=e198]:
+              - img "Gamcheon Hillside Culture Trail" [ref=e199]
+              - generic [ref=e201]: Art & Heritage
+              - generic [ref=e202]: Barrier-Free Route
+            - generic [ref=e206]:
+              - generic [ref=e207]:
+                - heading "Gamcheon Hillside Culture Trail" [level=3] [ref=e208]
+                - generic [ref=e209]:
+                  - generic [ref=e210]: 2.2 km
+                  - generic [ref=e213]: •
+                  - generic [ref=e214]: 1 hr 15 mins
+                - paragraph [ref=e218]: Curated smooth paved route with elevator gallery bypasses for steep steps.
+                - generic [ref=e219]:
+                  - generic [ref=e220]: "Key Route Stops (5):"
+                  - generic [ref=e221]:
+                    - generic [ref=e222]:
+                      - generic [ref=e223]: "1"
+                      - text: Main Village Depot
+                    - generic [ref=e224]:
+                      - generic [ref=e225]: "2"
+                      - text: Elevator Art Gallery
+                    - generic [ref=e226]:
+                      - generic [ref=e227]: "3"
+                      - text: Peace House Deck
+                    - generic [ref=e228]:
+                      - generic [ref=e229]: "4"
+                      - text: Observatory
+              - button "View Full Route Itinerary" [ref=e230]
+          - generic [ref=e234] [cursor=pointer]:
+            - generic [ref=e235]:
+              - img "Nampo Gourmet & Culture Alley" [ref=e236]
+              - generic [ref=e238]: Food & Shopping
+              - generic [ref=e239]: Barrier-Free Route
+            - generic [ref=e243]:
+              - generic [ref=e244]:
+                - heading "Nampo Gourmet & Culture Alley" [level=3] [ref=e245]
+                - generic [ref=e246]:
+                  - generic [ref=e247]: 1.8 km
+                  - generic [ref=e250]: •
+                  - generic [ref=e251]: 1 hr
+                - paragraph [ref=e255]: Low-threshold street food stalls, tactile ground guidance, and high-capacity elevator towers.
+                - generic [ref=e256]:
+                  - generic [ref=e257]: "Key Route Stops (4):"
+                  - generic [ref=e258]:
+                    - generic [ref=e259]:
+                      - generic [ref=e260]: "1"
+                      - text: Jagalchi Market Sky Deck
+                    - generic [ref=e261]:
+                      - generic [ref=e262]: "2"
+                      - text: BIFF Square Stalls
+                    - generic [ref=e263]:
+                      - generic [ref=e264]: "3"
+                      - text: Gukje Alley
+                    - generic [ref=e265]:
+                      - generic [ref=e266]: "4"
+                      - text: Yongdusan Lift
+              - button "View Full Route Itinerary" [ref=e267]
+      - generic [ref=e272]:
+        - button "All" [pressed] [ref=e273] [cursor=pointer]
+        - button "Coastal Chill" [ref=e279] [cursor=pointer]
+        - button "Art & Culture" [ref=e287] [cursor=pointer]
+        - button "Cafe Hopping" [ref=e294] [cursor=pointer]
+        - button "Foodie Hunt" [ref=e300] [cursor=pointer]
+        - button "Nature Escape" [ref=e306] [cursor=pointer]
+        - button "Shopping" [ref=e312] [cursor=pointer]
+        - button "Scenic Views" [ref=e318] [cursor=pointer]
+      - generic [ref=e324]:
+        - generic [ref=e325]:
+          - generic [ref=e326]:
+            - generic [ref=e327]: Verified Places
+            - heading "Popular Destinations in Busan" [level=2] [ref=e330]
+            - paragraph [ref=e331]: Handpicked accessible spots loved by travelers
+          - generic [ref=e332]:
+            - button "View All (213)" [ref=e410] [cursor=pointer]
+            - button "View on Interactive Map" [ref=e337] [cursor=pointer]
+        - generic [ref=e341]:
+          - generic [ref=e342] [cursor=pointer]:
+            - generic [ref=e343]:
+              - img "흰여울문화마을" [ref=e411]
+              - generic [ref=e345]: Popular
+              - button [ref=e346]
+            - generic [ref=e349]:
+              - generic [ref=e350]:
+                - text: Attraction · 영도구
+                - heading "흰여울문화마을" [level=3] [ref=e412]
+                - generic [ref=e352]:
+                  - generic [ref=e353]: "4.7"
+                  - generic [ref=e356]: (140)
+              - generic [ref=e357]: 장애인 주차장(절영해안산책로 공영주차장, 유료)
+              - generic [ref=e366]:
+                - generic [ref=e367]: Verified Barrier-Free
+                - generic [ref=e371]: 영도구
+          - generic [ref=e375] [cursor=pointer]:
+            - generic [ref=e376]:
+              - img "깡깡이 예술마을" [ref=e417]
+              - generic [ref=e378]: Accessible
+              - button [ref=e379]
+            - generic [ref=e382]:
+              - generic [ref=e383]:
+                - text: Attraction · 영도구
+                - heading "깡깡이 예술마을" [level=3] [ref=e418]
+                - generic [ref=e385]:
+                  - generic [ref=e386]: "4.8"
+                  - generic [ref=e389]: (205)
+              - generic [ref=e390]: 휠체어 접근 가능
+              - generic [ref=e399]:
+                - generic [ref=e400]: Verified Barrier-Free
+                - generic [ref=e404]: 영도구
+          - generic [ref=e423] [cursor=pointer]:
+            - generic [ref=e424]:
+              - img "국립해양박물관(한,영,중간,중번,일)" [ref=e425]
+              - generic [ref=e426]: Popular
+              - button [ref=e427]
+            - generic [ref=e430]:
+              - generic [ref=e431]:
+                - text: Attraction · 영도구
+                - heading "국립해양박물관(한,영,중간,중번,일)" [level=3] [ref=e432]
+                - generic [ref=e433]:
+                  - generic [ref=e434]: "4.9"
+                  - generic [ref=e437]: (270)
+              - generic [ref=e438]: 물품보관소(1, 2층), 휠체어 무료대여, 점자 블록, 점자안내판, 안내견 동반출입, 엘리베이터, 장애인 주차장, 장애인 화장실, 4D영상관 내 휠체어석
+              - generic [ref=e443]:
+                - generic [ref=e444]: Verified Barrier-Free
+                - generic [ref=e448]: 영도구
+          - generic [ref=e452] [cursor=pointer]:
+            - generic [ref=e453]:
+              - img "태종대" [ref=e454]
+              - generic [ref=e455]: Accessible
+              - button [ref=e456]
+            - generic [ref=e459]:
+              - generic [ref=e460]:
+                - text: Attraction · 영도구
+                - heading "태종대" [level=3] [ref=e461]
+                - generic [ref=e462]:
+                  - generic [ref=e463]: "4.7"
+                  - generic [ref=e466]: (335)
+              - generic [ref=e467]: 장애인 주차장, 장애인 화장실, 안내견 동반 가능, 다누비열차 휠체어리프트 장착 차량 운행, 휠체어 무료대여(정문 관광안내센터)
+              - generic [ref=e472]:
+                - generic [ref=e473]: Verified Barrier-Free
+                - generic [ref=e477]: 영도구
+          - generic [ref=e481] [cursor=pointer]:
+            - generic [ref=e482]:
+              - img "죽성성당" [ref=e483]
+              - generic [ref=e484]: Popular
+              - button [ref=e485]
+            - generic [ref=e488]:
+              - generic [ref=e489]:
+                - text: Attraction · 기장군
+                - heading "죽성성당" [level=3] [ref=e490]
+                - generic [ref=e491]:
+                  - generic [ref=e492]: "4.8"
+                  - generic [ref=e495]: (400)
+              - generic [ref=e496]: 휠체어 접근 가능
+              - generic [ref=e501]:
+                - generic [ref=e502]: Verified Barrier-Free
+                - generic [ref=e506]: 기장군
