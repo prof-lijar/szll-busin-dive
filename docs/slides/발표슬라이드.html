@@ -119,7 +119,6 @@
 <!-- 1. 표지 -->
 <section class="slide cover">
   <div class="cover-top">
-    <div class="cover-badge">DIVE 2026 글로벌 데이터 해커톤 · 부산시설공단 × 윌체어(WillChair)</div>
     <h1>모두가 다닐 수 있는 부산의 길,<br><span class="red">데이터로 만듭니다</span></h1>
     <div style="display:flex; align-items:center; gap:18px; margin-top:30px;">
       <span style="font-size:28px; font-weight:800; letter-spacing:-0.6px;">팀 <span style="color:#ff385c;">SZLL</span></span>
@@ -505,23 +504,126 @@
   <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">18</span></div>
 </section>
 
-<!-- 18. 4-b 완성도·실현 가능성 -->
+<!-- 18. 기능⑩ AI 어시스턴트 -->
 <section class="slide">
-  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 구현 완성도 및 실현 가능성</span></div>
-  <h1 class="t">오늘 데이터를 바꿔 끼우면, <span class="hl">내일 다른 구에서</span> 돌아갑니다</h1>
-  <div class="cards" style="margin-bottom:16px;">
-    <div class="card"><div class="label">완성도</div><p class="b" style="font-size:12.5px;">동작하는 대시보드 · 전 수치 <strong>자동 검증 ALL PASS</strong> · 무서버 정적 구조 · 집계-only 개인정보 설계</p></div>
-    <div class="card"><div class="label">즉시 활용</div><p class="b" style="font-size:12.5px;"><strong>공단</strong> 의회 답변·증차 근거 / <strong>구청</strong> 공모 신청서·노유자 64곳 승강기 / <strong>윌체어</strong> 조사 동선 + SaaS 모듈</p></div>
-    <div class="card"><div class="label">확장성</div><p class="b" style="font-size:12.5px;">두리발 데이터 공공개방 → <strong>부산 16개 구·군</strong> → 전국 226개 지자체의 5~8개월 현장조사 대체</p></div>
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓐ 기능 ⑩ — AI Agent</span></div>
+  <div class="qrow"><span class="qwho">모든 실무자</span><h1 class="q">"지표를 해석할 시간이 없습니다 — 그냥 물어보면 안 되나요<span class="qm">?</span>"</h1><span class="ctrl">[<span class="dot">AI</span>] 탭</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-ai.png" alt="AI Agent"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">답</div><div class="an">AI Agent<small>에게 물어보면 됩니다</small></div><p>동을 선택하면 <strong>그 지역 데이터로</strong>, 선택 안 하면 해운대구 전체 데이터로 답합니다</p></div>
+      <div class="mini"><div class="k">추천 질문 = 세 사용자</div><p>화장실 <strong>설치 우선순위</strong>(구청) · 화장실 350m 밖 <strong>목적지</strong>(공단) · <strong>배리어프리 조사</strong> 순서(윌체어)</p></div>
+      <div class="mini dark"><div class="k">환각 없는 설계</div><p>대시보드와 <strong>같은 검증 데이터</strong>만 사용 — 근거가 없으면 지어내지 않고 <strong>"산출 불가"를 명시</strong>합니다</p></div>
+    </div>
   </div>
-  <table class="tbl" style="margin-bottom:14px;">
-    <tr><th>우선순위</th><th>지역</th><th>근거 (데이터)</th><th>개선 내용</th></tr>
-    <tr class="hot"><td>1순위</td><td>좌4동 (병원 상권)</td><td>발현 수요 1위 · 시설 1개당 283건</td><td>충전소·화장실 신설, 무장애가게 집중 조사</td></tr>
-    <tr class="hot"><td>2순위</td><td>반송·반여 벨트</td><td>숨은수요 1~4위 · 무승강기 94~98%</td><td>노유자시설 승강기, 1층 점포 전환, 충전소</td></tr>
-    <tr><td>유지</td><td>우2동·중1동 (관광지)</td><td>시설 1개당 26~33건</td><td>신규 투자 대신 정보 연결</td></tr>
-  </table>
-  <div class="callout"><strong>두리발이 데려다준 그곳에, 내릴 수 있는 도시.</strong> 우선순위는 저희가 아니라 데이터가 정했습니다.</div>
-  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL · 데이터 준수: 원본 비공개 · 개인 비식별 · 집계만 공표</span><span class="pagenum">19</span></div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">19</span></div>
+</section>
+
+<!-- 19. 페르소나 스토리 ① -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 실현 가능성 — 같은 데이터, 시민 서비스로</span></div>
+  <h1 class="t">JJ와 어머님의 <span class="hl">첫 부산의 길</span>을 만들어봅니다</h1>
+  <div style="display:flex; gap:30px; align-items:stretch;">
+    <div style="flex:none; width:300px;">
+      <div class="shot" style="height:430px;"><img src="s-jj.png" alt="JJ와 어머님" style="height:100%; object-fit:cover;"></div>
+    </div>
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:12px;">
+      <div class="card soft" style="flex:none;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="pill ink">JJ · 28세 · 부산 첫 방문</span>
+          <span class="pill gray">동행: 어머님 — 오래 걷기 어려움</span>
+        </div>
+        <p class="b">해운대도, 감천문화마을도 가보고 싶습니다. 그런데 <strong>어머님과 함께</strong>라면
+        이야기가 달라집니다 — 계단은 몇 개인지, 엘리베이터는 있는지, 쉴 곳과 화장실은 어디인지.</p>
+      </div>
+      <div style="background:#222; border-radius:14px; padding:22px 26px;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:2px; color:#ff8ba0; margin-bottom:10px;">JJ의 질문</div>
+        <div style="font-size:24px; font-weight:800; color:#fff; line-height:1.4; letter-spacing:-0.5px;">
+          "관광 정보는 넘치는데,<br><span style="color:#ff385c;">'턱 없이 갈 수 있는 곳'</span>만 모아둔 곳은 없나요?"
+        </div>
+      </div>
+      <div class="callout" style="font-size:13.5px;">
+        블로그·리뷰에는 <strong>경사로·엘리베이터·장애인 화장실 정보가 없습니다.</strong>
+        전화로 하나하나 확인하거나, 가본 곳만 가야 합니다 — 처음 온 도시에서는 그마저 불가능합니다.
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">20</span></div>
+</section>
+
+<!-- 20. 페르소나 스토리 ② — 검증된 장소 탐색 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 실현 가능성 — 같은 데이터, 시민 서비스로</span></div>
+  <div class="qrow"><span class="qwho">SZLL Way</span><h1 class="q">"턱 없이 갈 수 있는 곳"<span style="color:#ff385c;">만 모았습니다</span></h1><span class="ctrl">[<span class="dot">Explore</span>]</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-way-places.png" alt="검증된 무장애 장소"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">JJ가 받은 답</div><div class="an">213곳<small>Verified Barrier-Free</small></div><p>관광지가 아니라 <strong>검증된 무장애 장소</strong>만 — 카드마다 접근성 근거가 함께 표시됩니다</p></div>
+      <div class="mini"><div class="k">"있다/없다"가 아니라 구체적으로</div><p>장애인 주차장 · 휠체어 접근 가능 · 장애인 화장실 · <strong>휠체어 무료대여</strong> · 점자 안내판 · 안내견 동반</p></div>
+      <div class="mini dark"><div class="k">가본 사람들의 기록</div><p>평점 <strong>4.7~4.9</strong>(140~400명) — 먼저 다녀온 사람의 후기가 다음 사람의 <strong>길이 됩니다</strong></p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">21</span></div>
+</section>
+
+<!-- 21. 페르소나 스토리 ③ — 접근성 지도 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 실현 가능성 — 같은 데이터, 시민 서비스로</span></div>
+  <div class="qrow"><span class="qwho">SZLL Way</span><h1 class="q">부산 전체가 <span style="color:#ff385c;">한 장의 접근성 지도</span>가 됩니다</h1><span class="ctrl">[<span class="dot">Full Map Mode</span>]</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-way-map.png" alt="Explore Busan Accessibility 지도"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">지도에 찍힌 것</div><div class="an">1,792곳<small>Real Busan Data</small></div><p>관광지와 편의시설이 <strong>같은 지도 위에</strong> — 갈 곳과 그 주변 인프라를 함께 봅니다</p></div>
+      <div class="mini"><div class="k">6종 레이어 토글</div><p>관광지 213 · 화장실 310 · 주차장 348 · <strong>충전소 16</strong> · 승강기 584 · 무장애가게 321</p></div>
+      <div class="mini dark"><div class="k">대시보드와 같은 데이터</div><p>공공은 <strong>고칠 곳</strong>을, 시민은 <strong>갈 곳</strong>을 — 하나의 검증된 데이터가 두 화면을 움직입니다</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">22</span></div>
+</section>
+
+<!-- 22. 페르소나 스토리 ④ -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 실현 가능성 — 같은 데이터, 시민 서비스로</span></div>
+  <div class="qrow"><span class="qwho">SZLL Way</span><h1 class="q">Explore Busan, <span style="color:#ff385c;">Step-Free &amp; Accessible</span></h1><span class="ctrl" style="background:#222; border-color:#222; color:#fff; font-size:13.5px; padding:8px 18px;"><span style="color:#ff8ba0;">✦</span> Plan with <span style="color:#ff385c; font-weight:800;">AI Agent</span></span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-way-planner.png" alt="SZLL Way AI Planner"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">JJ의 2일 코스</div><div class="an">98%<small>휠체어 접근 매칭</small></div><p><strong>AI Agent</strong>가 휠체어·보행 보조 조건을 반영해 <strong>턱 없는 장소만</strong> 매칭 — 해운대 보드워크 98% · 감천문화마을 86% · 카페 100%</p></div>
+      <div class="mini"><div class="k">같은 데이터, 다른 사용자</div><p>대시보드를 움직인 <strong>화장실 310 · 주차장 348 · 충전소 16 · 무장애가게 321</strong>이 그대로 여행 코스의 근거가 됩니다</p></div>
+      <div class="mini dark"><div class="k">데이터가 만드는 선순환</div><p>공공은 <strong>어디를 고칠지</strong>, 시민은 <strong>어디로 갈지</strong> — 방문 기록과 후기가 다시 데이터가 되어 공백을 메웁니다</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">23</span></div>
+</section>
+
+<!-- 24. 페르소나 스토리 ⑤ — 커뮤니티 선순환 -->
+<section class="slide">
+  <div class="kicker">04 · 개발 내용 및 결과 <span class="sub">ⓑ 실현 가능성 — 정보 공백을 메우는 선순환</span></div>
+  <div class="qrow"><span class="qwho">SZLL Way</span><h1 class="q">다녀온 사람이 <span style="color:#ff385c;">다음 사람의 길</span>을 만듭니다</h1><span class="ctrl">[<span class="dot">Community</span>]</span></div>
+  <div class="fx">
+    <div class="img"><div class="shot"><img src="s-way-review.png" alt="커뮤니티 리뷰 · 지도 데이터 갱신"></div></div>
+    <div class="side">
+      <div class="ans"><div class="k">후기가 곧 데이터</div><div class="an">145건<small>커뮤니티 검증 · 38곳 지도 갱신</small></div><p>후기를 남기면 <strong>지도 데이터가 실시간으로 갱신</strong>됩니다 — 리뷰가 아니라 조사입니다</p></div>
+      <div class="mini"><div class="k">현장에서만 알 수 있는 것</div><p>"감천, 휠체어는 불가능한 줄 알았는데 <strong>대형 유리 엘리베이터</strong>가 생겼습니다" — 기존 데이터에 없던 변화</p></div>
+      <div class="mini dark"><div class="k">93.7% 공백의 해법</div><p>조사원 2년치를 <strong>다녀온 사람들이</strong> 함께 메웁니다 — 윌체어 조사 우선순위와 만나는 지점</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>DIVE 2026 · 부산시설공단 × 윌체어 — 팀 SZLL</span><span class="pagenum">24</span></div>
+</section>
+
+<!-- 19. 마무리 -->
+<section class="slide" style="background:#222222; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:64px;">
+  <div style="font-size:13px; font-weight:800; letter-spacing:3px; color:#ff8ba0; margin-bottom:30px;">외출완성지수 · 해운대구</div>
+  <h1 style="font-size:52px; font-weight:800; color:#ffffff; letter-spacing:-1.8px; line-height:1.28;">
+    우선순위는 저희가 아니라<br><span style="color:#ff385c;">데이터가 정했습니다</span>
+  </h1>
+  <div style="font-size:19px; color:#c9c9c9; line-height:1.75; margin-top:30px;">
+    43,891번의 이동, 6,238번의 포기,<br>그리고 아직 나서지 못한 17,293명의 기록으로.
+  </div>
+  <div style="margin-top:44px; padding-top:26px; border-top:1px solid #3a3a3a; width:520px;">
+    <div style="font-size:21px; font-weight:800; color:#ffffff; letter-spacing:-0.5px;">모두가 다닐 수 있는 부산의 길, 데이터로 만듭니다</div>
+    <div style="font-size:13px; color:#929292; margin-top:12px;">팀 SZLL · 이승연 · Zin Ko Naing · Lieng Hongky · LI JAR</div>
+  </div>
 </section>
 
 </body>
