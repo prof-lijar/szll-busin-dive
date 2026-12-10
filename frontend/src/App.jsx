@@ -6,6 +6,7 @@ import AdminLayout from "./layouts/AdminLayout"
 import { useLocale } from "./i18n/LocaleContext"
 import MainPage from "./pages/main/MainPage"
 import DashboardV2 from "./dashboard-v2"
+import ProjectHome from "./pages/ProjectHome"
 
 function LegacyShell({ title, subtitle, flush = false, children }) {
   return (
@@ -29,6 +30,9 @@ function Routes() {
 
   return (
     <>
+      <Route path="/">
+        <ProjectHome />
+      </Route>
       <Route path="/dashboard-v2">
         <DashboardV2 />
       </Route>
