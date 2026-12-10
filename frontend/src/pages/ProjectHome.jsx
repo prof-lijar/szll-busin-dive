@@ -24,10 +24,10 @@ const demos = [
 ]
 
 const team = [
-  { name: "LI JAR", role: "SOFTWARE ENGINEERING · AI RESEARCH", focus: "AI agent engineering, system architecture, data workflows" },
-  { name: "Lee Seungyeon", role: "PLANNING · DEVELOPMENT · DESIGN", focus: "Front-end behavior, visual direction, user flows" },
-  { name: "Lieng Hongky", role: "DEVELOPMENT · AI", focus: "AI prototyping, media processing, feature integration" },
-  { name: "Zin Ko Naing", role: "DEVELOPMENT · PLATFORM", focus: "Platform engineering, service integration, reliability" },
+  { name: "LI JAR", role: "SOFTWARE ENGINEERING · AI RESEARCH", focus: "AI agent engineering, system architecture, data workflows", links: [{ label: "GitHub", href: "https://github.com/prof-lijar" }, { label: "Portfolio", href: "https://lijar.skilaxy.com/" }] },
+  { name: "Lee Seungyeon", role: "PLANNING · DEVELOPMENT · DESIGN", focus: "Front-end behavior, visual direction, user flows", links: [{ label: "GitHub", href: "https://github.com/SeungYeon04" }] },
+  { name: "Lieng Hongky", role: "DEVELOPMENT · AI", focus: "AI prototyping, media processing, feature integration", links: [{ label: "GitHub", href: "https://github.com/lienghongky/" }, { label: "Portfolio", href: "https://hongky.netlify.app/" }] },
+  { name: "Zin Ko Naing", role: "DEVELOPMENT · PLATFORM", focus: "Platform engineering, service integration, reliability", links: [{ label: "Portfolio", href: "https://devzinko.site/" }] },
 ]
 
 const eventPhotos = [
@@ -126,7 +126,7 @@ export default function ProjectHome() {
         </div>
         <div className="team-roster">{team.map((member, index) => <article className="team-member" key={member.name}>
           <span className="team-index">0{index + 1}</span>
-          <div><h3>{member.name}</h3><span className="team-role">{member.role}</span></div>
+          <div className="team-member-heading"><h3>{member.name}</h3><span className="team-role">{member.role}</span><div className="team-links">{member.links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={12}/></a>)}</div></div>
           <p>{member.focus}</p>
           <span className="team-mark" aria-hidden="true">SZ</span>
         </article>)}</div>
