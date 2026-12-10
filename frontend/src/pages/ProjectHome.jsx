@@ -113,7 +113,7 @@ export default function ProjectHome() {
 
       <section className="demo-section" id="demos">
         <div className="demo-heading"><div><div className="section-kicker"><span>03</span> EXPLORE THE WORK</div><h2>직접 경험해 보세요.</h2></div><div className="demo-heading-side"><p>데이터 분석부터 여행자 화면까지,<br/>프로젝트의 두 가지 모습을 담았습니다.</p><a className="github-project-link" href="https://github.com/prof-lijar/szll-busin-dive" target="_blank" rel="noreferrer"><Github size={17}/> GitHub 저장소 <ArrowUpRight size={15}/></a></div></div>
-        <div className="demo-list">{demos.map(({ number, title, description, label, href, image, icon: Icon }) => <a className={`demo-row demo-${number}`} href={href} key={number}>
+        <div className="demo-list">{demos.map(({ number, title, description, label, href, image, icon: Icon }) => <a className={`demo-row demo-${number}`} href={href} target="_blank" rel="noopener noreferrer" key={number}>
           <div className="demo-image"><img src={image} alt=""/><div className="image-overlay"/><div className="demo-image-ui"><span>{number} / LIVE DEMO</span><Icon size={24}/></div><div className="demo-visual-label">{number === "01" ? "ACCESSIBILITY GAP" : "BARRIER-FREE BUSAN"}</div></div>
           <div className="demo-copy"><div className="demo-meta"><span>{label}</span><span>{number}</span></div><h3>{title}</h3><p>{description}</p><span className="demo-link">데모 열기 <ArrowUpRight size={16}/></span></div>
         </a>)}</div>
